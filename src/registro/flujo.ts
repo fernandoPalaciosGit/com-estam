@@ -1,0 +1,144 @@
+import type { FamiliaId } from '../data/emociones'
+import type { PreguntaId } from '../data/preguntas'
+import { proponer, sugerirRama } from '../domain/emocion'
+import type { Registro } from '../domain/registro'
+
+export const PASOS = [
+  '¿Qué pasó?',
+  '¿Dónde lo notaste?',
+  '¿Cómo era la sensación?',
+  '¿Qué te pedía el cuerpo?',
+  '¿Qué estaba en juego?',
+  'Ponle nombre',
+  '¿Qué hiciste después?',
+] as const
+
+export const ULTIMO_PASO = PASOS.length - 1
+
+export type Borrador = Omit<Registro, 'id' | 'ts' | 'n2'> & {
+  /** Presente al editar un registro existente. */
+  id?: string
+  ts?: number
+  n2: number | null
+  /** Valor de datetime-local; vacío = ahora. */
+  cuando: string
+}
+
+export interface EstadoFlujo {
+  paso: number
+  borrador: Borrador
+}
+
+export const borradorVacio = (): Borrador => ({
+  hecho: '',
+  cuerpo: [],
+  tono: '',
+  energia: '',
+  n: 5,
+  impulso: [],
+  juego: [],
+  familia: null,
+  matiz: null,
+  luego: '',
+  n2: null,
+  cuando: '',
+})
+
+export const iniciar = (r?: Registro): EstadoFlujo => ({
+  paso: 0,
+  borrador: r ? { ...structuredClone(r), cuando: '' } : borradorVacio(),
+})
+
+type Multiple = 'cuerpo' | 'impulso' | 'juego'
+type Simple = Exclude<PreguntaId, Multiple>
+
+export const MAXIMOS: Record<Multiple, number> = { cuerpo: 9, impulso: 2, juego: 2 }
+
+export type Accion =
+  | { tipo: 'hecho'; valor: string }
+  | { tipo: 'alternar'; pregunta: Multiple; id: string }
+  | { tipo: 'elegir'; pregunta: Simple; id: string }
+  | { tipo: 'intensidad'; campo: 'n' | 'n2'; valor: number }
+  | { tipo: 'candidata'; familia: FamiliaId }
+  | { tipo: 'familia'; familia: FamiliaId | null }
+  | { tipo: 'matiz'; matiz: string | null }
+  | { tipo: 'cuando'; valor: string }
+  | { tipo: 'siguiente' }
+  | { tipo: 'anterior' }
+
+export function puedeSeguir({ paso, borrador: b }: EstadoFlujo): boolean {
+  switch (paso) {
+    case 0:
+      return b.hecho.trim().length > 0
+    case 2:
+      return !!b.tono
+    case 3:
+      return b.impulso.length > 0
+    case 4:
+      return b.juego.length > 0
+    case 5:
+      return !!b.familia
+    case 6:
+      return !!b.luego
+    default:
+      return true
+  }
+}
+
+export function flujo(estado: EstadoFlujo, accion: Accion): EstadoFlujo {
+  const b = estado.borrador
+  const con = (cambios: Partial<Borrador>) => ({ ...estado, borrador: { ...b, ...cambios } })
+
+  switch (accion.tipo) {
+    case 'hecho':
+      return con({ hecho: accion.valor })
+    case 'alternar': {
+      const actual = b[accion.pregunta]
+      let nuevo = actual.includes(accion.id) ? actual.filter((x) => x !== accion.id) : [...actual, accion.id]
+      // Al pasarse del máximo se cae la elección más antigua, como en el prototipo.
+      if (nuevo.length > MAXIMOS[accion.pregunta]) nuevo = nuevo.slice(1)
+      return con({ [accion.pregunta]: nuevo })
+    }
+    case 'elegir':
+      return con({ [accion.pregunta]: b[accion.pregunta] === accion.id ? '' : accion.id })
+    case 'intensidad':
+      return con({ [accion.campo]: Math.max(0, Math.min(10, Math.round(accion.valor))) })
+    case 'candidata':
+      return con({ familia: accion.familia, matiz: sugerirRama(b.juego, accion.familia) })
+    case 'familia':
+      return con({ familia: accion.familia, matiz: null })
+    case 'matiz':
+      return con({ matiz: accion.matiz })
+    case 'cuando':
+      return con({ cuando: accion.valor })
+    case 'anterior':
+      return { ...estado, paso: Math.max(0, estado.paso - 1) }
+    case 'siguiente': {
+      if (!puedeSeguir(estado) || estado.paso >= ULTIMO_PASO) return estado
+      let borrador = b
+      if (estado.paso === 4) {
+        // Al llegar a «Ponle nombre», preselecciona la mejor candidata si la elección
+        // anterior ya no está entre las propuestas o no tenía matiz.
+        const propuestas = proponer(b)
+        if (!propuestas.some((p) => p.familia === b.familia) || !b.matiz) {
+          const familia = propuestas[0]?.familia ?? null
+          borrador = { ...b, familia, matiz: familia ? sugerirRama(b.juego, familia) : null }
+        }
+      }
+      return { paso: estado.paso + 1, borrador }
+    }
+  }
+}
+
+/** Convierte el borrador terminado en un registro para guardar. */
+export function cerrar(b: Borrador, ahora: number, nuevoId: () => string): Registro {
+  const { cuando, ...resto } = b
+  const t = cuando ? new Date(cuando).getTime() : NaN
+  return {
+    ...resto,
+    id: b.id ?? nuevoId(),
+    n2: b.n2 ?? b.n,
+    // Una fecha futura no tiene sentido en un diario: se recorta a «ahora».
+    ts: Number.isNaN(t) ? (b.ts ?? ahora) : Math.min(t, ahora),
+  }
+}

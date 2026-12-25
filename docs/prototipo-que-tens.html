@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Què tens?</title>
+<meta name="claude:search" content="Registro de emociones en español. Se responde a unas pocas preguntas sobre un momento concreto (hecho, cuerpo, tono, impulso, qué estaba en juego) y la página propone qué emoción encaja; la persona la confirma en una rueda de emociones de tres anillos y ve el proceso completo. Incluye diario privado con patrones y resumen para copiar. Rueda de colores sobre fondo berenjena. Emotion wheel, feelings tracker, diario emocional.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0f1d);--ink:light-dark(#2a1230,#f6ecf7);--soft:light-dark(#6a5570,#c3b0c8);--line:light-dark(#dccfe0,#4a3350);--fill:light-dark(#f5eef7,#2a1a2f);--plum:#33133b;--act:#ffd23f;--on:#2a1230}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:30px}h3{font-size:20px}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.w{max-width:620px;margin:auto;padding:0 18px}.soft{color:var(--soft)}
+.main{background:var(--act);color:var(--on);border:0;border-radius:14px;padding:13px 22px;font-weight:600;width:100%}
+.main:disabled{opacity:.45;cursor:default}
+.alt{background:none;border:1.5px solid var(--line);border-radius:14px;padding:10px 18px;font-weight:600}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--plum);color:#fff}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:10px}
+h1{font-size:24px}
+nav{display:flex;gap:4px}nav button{background:none;border:0;color:#e3d2e7;padding:8px 13px;border-radius:12px;font-weight:600}
+nav button[aria-current=true]{background:#fff;color:var(--plum)}
+</style>
+<header><div class="w"><h1>Què tens?</h1><nav aria-label="Secciones"><button id="n-rueda" data-go="rueda" aria-current="true">Rueda</button><button id="n-diario" data-go="diario">Diario</button></nav></div></header>
+
+<style>
+.disc{background:var(--plum);color:#fff;padding:4px 0 26px}
+.disc .w{padding:0 6px}
+svg.wheel{display:block;width:100%;max-width:430px;margin:auto;touch-action:manipulation}
+.wheel g[role=button]{cursor:pointer;outline:none}
+.wheel path,.wheel circle{stroke:var(--plum);stroke-width:2.5}
+.wheel text{fill:#2a1230;font:600 15px Figtree,sans-serif;text-anchor:middle;pointer-events:none}
+.wheel .b{font:700 16px Gabarito,sans-serif}
+.wheel g:focus-visible path,.wheel g:focus-visible circle,.wheel .on path{stroke:#fff;stroke-width:5}
+.def{max-width:430px;margin:12px auto 0;padding:0 14px;min-height:74px}
+.def b{font:700 20px Gabarito,sans-serif}
+.disc .cta{max-width:430px;margin:14px auto 0;padding:0 14px}
+</style>
+<main>
+<section id="v-rueda">
+<div class="disc"><div class="w"><div id="wheel-home"></div><div class="def" id="def-home" aria-live="polite"></div><div class="cta"><button class="main" id="start" data-act="start">Registrar un momento</button></div></div></div>
+<div class="w" style="padding-top:24px;padding-bottom:40px;display:grid;gap:10px">
+<h3>Analizar no es sentir</h3>
+<p>Aquí no hace falta explicar nada. Eliges un momento concreto, respondes a cinco preguntas cortas y la app te propone una emoción a partir de tus pistas. No la adivina: la última palabra es tuya.</p>
+<p class="soft">Suele llevar un minuto. Escribe sobre ti y deja fuera los nombres y las historias de otras personas.</p>
+</div>
+</section>
+
+<style>
+#v-flow .w{padding-top:18px;padding-bottom:40px;display:grid;gap:18px}
+.prog{display:flex;gap:5px}.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}.prog i.y{background:light-dark(#33133b,#ffd23f)}
+.opts{display:grid;gap:8px}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts button{background:var(--fill);border:2px solid transparent;border-radius:14px;padding:11px 14px;text-align:left;line-height:1.3}
+.opts.three button{text-align:center;padding:11px 6px}
+.opts button[aria-pressed=true]{background:var(--act);color:var(--on);font-weight:600}
+textarea,input[type=datetime-local]{width:100%;background:var(--fill);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:17px}
+textarea{min-height:104px;resize:vertical}
+.hint{background:#ffe9a8;color:#2a1230;border-radius:14px;padding:12px 14px}
+.lvl{display:grid;grid-template-columns:76px 1fr;align-items:center;gap:12px}.lvl output{font:700 48px/1 Gabarito,sans-serif;text-align:center}
+input[type=range]{width:100%;height:44px;accent-color:light-dark(#33133b,#ffd23f)}
+.foot{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.cand{display:flex;flex-wrap:wrap;gap:8px}.cand button{border:3px solid transparent;border-radius:14px;padding:9px 16px;color:#2a1230;font:700 18px Gabarito,sans-serif}
+.cand button[aria-pressed=true]{border-color:var(--ink)}
+.box{background:var(--plum);color:#fff;margin:0 -18px;padding:10px 0 20px}
+label.f,.f{font-weight:600}
+</style>
+<section id="v-flow" hidden><div class="w" id="flow"></div></section>
+
+<style>
+.chain{list-style:none;margin:0;padding:0;display:grid}
+.chain li{display:grid;grid-template-columns:20px 1fr;gap:14px;padding-bottom:16px;position:relative}
+.chain li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c,var(--line));margin:4px 0 0 2px;z-index:1}
+.chain li:not(:last-child)::after{content:"";position:absolute;left:9px;top:10px;bottom:-8px;width:2px;background:var(--line)}
+.chain small{display:block;color:var(--soft);font-size:14px}.chain b{font:700 22px/1.2 Gabarito,sans-serif}
+.say{border-radius:18px;padding:18px;color:#2a1230;display:grid;gap:12px}.say p{font-size:18px;overflow-wrap:anywhere}
+.say button{background:#2a1230;color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:600;justify-self:start}
+#v-diario .w{padding-top:22px;padding-bottom:48px;display:grid;gap:26px}
+.bar{display:grid;grid-template-columns:112px 1fr 26px;gap:10px;align-items:center;margin-top:8px}.bar i{display:block;height:22px;border-radius:6px}
+.bar span:last-child{text-align:right;font-weight:600}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:grid;grid-template-columns:16px 1fr auto;gap:12px;padding:14px 0;cursor:pointer;list-style:none;align-items:baseline}
+summary::-webkit-details-marker{display:none}summary i{width:16px;height:16px;border-radius:50%;align-self:center}
+summary span{overflow-wrap:anywhere}summary b{font:700 18px Gabarito,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:16px}
+#toast{position:fixed;left:16px;right:16px;bottom:18px;max-width:430px;margin:auto;background:#2a1230;color:#fff;border:1px solid #6d4b75;border-radius:14px;padding:8px 8px 8px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;z-index:9}
+#toast button{background:none;border:0;color:#ffd23f;font-weight:600;padding:8px 12px}
+</style>
+<section id="v-diario" hidden><div class="w" id="diary"></div></section>
+</main>
+<div id="toast" role="status" hidden></div>
+
+<script>{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// familia: color, definición, qué suele pedir, ramas [nombre, definición, matiz, matiz]
+const F={
+calma:{n:'Calma',c:'#8fd8c6',d:'No hay nada que resolver ahora mismo.',p:'quedarme un momento en ella',r:[['Serenidad','El cuerpo baja la guardia.','Alivio','Descanso'],['Aceptación','Dejo de pelear con lo que hay.','Seguridad','Esperanza'],['Vínculo','Me siento cerca de alguien.','Ternura','Cercanía']]},
+alegria:{n:'Alegría',c:'#ffd23f',d:'Algo bueno pasa y quiero que siga.',p:'compartirla con alguien',r:[['Ilusión','Me atrae lo que viene.','Entusiasmo','Curiosidad'],['Disfrute','Lo paso bien en el presente.','Diversión','Gratitud'],['Orgullo','Reconozco algo mío que vale.','Logro','Confianza']]},
+desconcierto:{n:'Desconcierto',c:'#ffa45f',d:'Lo que pasa no encaja con lo que esperaba.',p:'tiempo y una pregunta, antes que una explicación',r:[['Confusión','Pierdo el hilo o no sé dónde estoy.','Extrañeza','Bloqueo'],['Ambivalencia','Siento dos cosas opuestas a la vez.','Indecisión','Contradicción'],['Sorpresa','Algo llega sin avisar.','Asombro','Sobresalto']]},
+miedo:{n:'Miedo',c:'#b9a3f7',d:'Algo que me importa puede salir dañado.',p:'decir en voz alta qué temo que pase',r:[['Inquietud','Anticipo algo que aún no ha ocurrido.','Preocupación','Nervios'],['Inseguridad','Dudo de si estoy a la altura.','Duda','Inferioridad'],['Peligro','Percibo una amenaza cercana.','Alarma','Pánico']]},
+enfado:{n:'Enfado',c:'#ff7a68',d:'Algo cruza un límite o me bloquea el paso.',p:'poner un límite o pedir algo concreto',r:[['Irritación','Algo me roza y me sobra.','Impaciencia','Fastidio'],['Frustración','Quiero llegar y no puedo.','Impotencia','Decepción'],['Agravio','Siento que me han tratado mal.','Rencor','Rabia']]},
+rechazo:{n:'Rechazo',c:'#acd354',d:'Quiero distancia de algo o de alguien.',p:'distancia de la conducta, sin despreciar a la persona',r:[['Aversión','El cuerpo se aparta solo.','Asco','Repulsión'],['Desagrado','Juzgo que eso no está bien.','Desdén','Desconfianza'],['Agobio','Es demasiado y necesito aire.','Hartazgo','Saturación']]},
+verguenza:{n:'Vergüenza',c:'#ff9fc6',d:'Temo lo que se ve, o lo que veo, de mí.',p:'contárselo a alguien de confianza en vez de esconderlo',r:[['Exposición','Me han visto como no quería.','Apuro','Ridículo'],['Indignidad','Siento que el fallo soy yo.','Humillación','Autodesprecio'],['Culpa','Hice, o no hice, algo que me pesa.','Pesar','Mala conciencia']]},
+tristeza:{n:'Tristeza',c:'#7fbcf5',d:'Falta algo o alguien que me importa.',p:'compañía y consuelo, sin prisa por arreglarlo',r:[['Desánimo','No encuentro fuerzas ni motivo.','Vacío','Apatía'],['Soledad','Me falta alguien con quien estar.','Aislamiento','Abandono'],['Pérdida','Algo se ha ido o se ha roto.','Pena','Nostalgia']]}};
+const K=Object.keys(F);
+// opciones: [id, texto, frase, pesos, rama sugerida]
+const Q={
+cuerpo:[['cara','Calor en la cara','calor en la cara',{verguenza:2,enfado:1}],['pecho','Presión en el pecho','presión en el pecho',{miedo:2,tristeza:1}],['estomago','Nudo en el estómago','un nudo en el estómago',{miedo:2,verguenza:1,rechazo:1}],['garganta','Nudo en la garganta','un nudo en la garganta',{tristeza:2,verguenza:1}],['mandibula','Mandíbula o puños tensos','la mandíbula o los puños tensos',{enfado:2}],['piernas','Piernas inquietas','las piernas inquietas',{miedo:1,enfado:1,alegria:1}],['peso','Peso, cansancio','peso y cansancio',{tristeza:2}],['cabeza','Cabeza nublada','la cabeza nublada',{desconcierto:2,miedo:1}],['arcada','Ganas de apartarme','ganas de apartarme',{rechazo:2}],['suelto','Cuerpo suelto','el cuerpo suelto',{calma:2,alegria:1}]],
+tono:[['mal','Desagradable','',{miedo:1,verguenza:1,enfado:1,tristeza:1,rechazo:1,calma:-5,alegria:-5}],['mezcla','Mezcla','',{desconcierto:1}],['bien','Agradable','',{alegria:3,calma:3,miedo:-3,verguenza:-3,enfado:-3,tristeza:-3,rechazo:-3}]],
+energia:[['alta','Acelerado','',{miedo:1,enfado:1,alegria:1}],['media','Normal','',{}],['baja','Apagado','',{tristeza:1,calma:1,verguenza:.5}]],
+impulso:[['esconder','Esconderme, que no me miraran','esconderme',{verguenza:3,miedo:1}],['huir','Irme de allí','irme de allí',{miedo:3,rechazo:1}],['explicar','Explicarme o justificarme','explicarme',{verguenza:2,miedo:1.5}],['atacar','Contestar, atacar','contestar o atacar',{enfado:3}],['juzgar','Juzgar a quien tenía delante','juzgar a quien tenía delante',{rechazo:2.5,verguenza:1,enfado:1}],['parar','No hacer nada, quedarme quieto','quedarme quieto',{tristeza:2,desconcierto:2}],['llorar','Llorar o que me abrazaran','llorar o que me abrazaran',{tristeza:3}],['reparar','Pedir perdón, arreglarlo','arreglarlo',{verguenza:3}],['aliviar','Aliviarme rápido con lo que fuera','aliviarme rápido',{miedo:1,tristeza:1,verguenza:1}],['acercar','Acercarme, quedarme cerca','acercarme',{calma:3,alegria:1}],['celebrar','Seguir, contarlo, celebrar','celebrarlo',{alegria:3}]],
+juego:[['visto','Me vieron como no quería que me vieran','me vieron como no quería',{verguenza:4},0],['reflejo','Me reconocí en algo que no me gusta','me reconocí en algo que no me gusta',{verguenza:3,miedo:2,rechazo:2},1],['altura','Podía no estar a la altura','podía no estar a la altura',{miedo:4,verguenza:1},1],['peligro','Algo podía salir mal','algo podía salir mal',{miedo:4},0],['falta','Hice, o no hice, algo que me pesa','me pesaba algo mío',{verguenza:4},2],['injusto','Me pareció injusto conmigo','me pareció injusto',{enfado:4},2],['bloqueo','Quería algo y no podía conseguirlo','quería algo y no podía',{enfado:4,tristeza:1},1],['perdida','Perdí algo, o me faltaba','me faltaba algo',{tristeza:4},2],['solo','Estaba solo con ello','estaba solo con ello',{tristeza:4,miedo:1},1],['inaceptable','Vi algo que me parece inaceptable','vi algo inaceptable',{rechazo:4,enfado:1.5},1],['nose','No entendía qué estaba pasando','no entendía qué pasaba',{desconcierto:4},0],['logro','Algo me salió bien','algo me salió bien',{alegria:4},2],['salvo','Me sentí a salvo o acompañado','me sentí acompañado',{calma:4},2]],
+luego:[['dije','Lo dije o pedí ayuda','decirlo o pedir ayuda'],['estuve','Me quedé con la sensación hasta que bajó','quedarme con la sensación'],['explique','Lo expliqué o lo analicé','explicarlo o analizarlo'],['calle','Me callé','callarme'],['vueltas','Le di vueltas una y otra vez','darle vueltas'],['aisle','Me aislé','aislarme'],['refugio','Me metí en el trabajo, un libro o a correr','meterme en el trabajo, un libro o a correr'],['rapido','Busqué un alivio rápido','buscar un alivio rápido'],['discuti','Discutí','discutir'],['aun','Aún no he hecho nada','nada todavía']]};
+const opt=(q,id)=>Q[q].find(o=>o[0]===id),phr=(q,a)=>(a||[]).map(i=>opt(q,i)?.[2]).filter(Boolean).join(' y ');
+
+const pt=(r,a)=>{const t=(a-90)*Math.PI/180;return[200+r*Math.cos(t),200+r*Math.sin(t)]};
+const seg=(r0,r1,a0,a1)=>{const l=a1-a0>180?1:0,f=p=>p.map(v=>v.toFixed(1)).join(' ');return`M${f(pt(r1,a0))}A${r1} ${r1} 0 ${l} 1 ${f(pt(r1,a1))}L${f(pt(r0,a1))}A${r0} ${r0} 0 ${l} 0 ${f(pt(r0,a0))}Z`};
+const tint=(c,p)=>`color-mix(in oklab,${c} ${p}%,#fff)`;
+const lab=(t,r,a,c='')=>{const[x,y]=pt(r,a),w=t.includes(' ')&&t.length>9?[t.slice(0,t.lastIndexOf(' ')),t.slice(t.lastIndexOf(' ')+1)]:[t];return w.map((s,i)=>`<text class="${c}" x="${x.toFixed(1)}" y="${(y+5+(i-(w.length-1)/2)*17).toFixed(1)}">${s}</text>`).join('')};
+const btn=(d,l,on,h)=>`<g role="button" tabindex="0" data-w="${d}" aria-label="${l}" ${on?'class="on" aria-pressed="true"':''}>${h}</g>`;
+function wheel(fam,pick){
+ let h='',top='';
+ if(!fam)K.forEach((k,i)=>{const f=F[k],a=i*45-22.5;let g='';
+  for(let j=0;j<3;j++)g+=`<path d="${seg(134,166,a+j*15,a+j*15+15)}" style="fill:${tint(f.c,72-j*9)}"/>`;
+  for(let j=0;j<6;j++)g+=`<path d="${seg(166,197,a+j*7.5,a+j*7.5+7.5)}" style="fill:${tint(f.c,50-j*5)}"/>`;
+  h+=btn('f:'+k,f.n,0,`<path d="${seg(26,134,a,a+45)}" style="fill:${f.c}"/>${g}${lab(f.n,i%4===2?80:90,i*45,'b')}`)});
+ else{const f=F[fam];f.r.forEach((r,j)=>{const a=j*120-30,put=(n,s)=>{if(pick===n)top+=s;else h+=s};
+  put(r[0],btn('p:'+r[0],r[0],pick===r[0],`<path d="${seg(50,114,a,a+120)}" style="fill:${tint(f.c,80)}"/>${lab(r[0],j===2?82:80,j===2?270:a+60,'b')}`));
+  [2,3].forEach((q,i)=>put(r[q],btn('p:'+r[q],r[q],pick===r[q],`<path d="${seg(114,197,a+i*60,a+i*60+60)}" style="fill:${tint(f.c,48)}"/>${lab(r[q],155,a+30+i*60)}`)))});
+  h+=top+btn('back','Volver a la rueda entera',0,`<circle cx="200" cy="200" r="49" style="fill:${f.c}"/>${lab(f.n,0,0,'b')}<text x="200" y="224" style="font-size:13px;font-weight:500">volver</text>`)}
+ return`<svg class="wheel" viewBox="0 0 400 400" role="group" aria-label="Rueda de emociones">${h}</svg>`}
+const branch=(fam,p)=>F[fam]?.r.find(r=>r[0]===p||r[2]===p||r[3]===p);
+const defn=(fam,p)=>{if(!fam)return'<b>¿Qué familia se acerca más?</b><br>Toca un color para abrir sus matices.';const r=branch(fam,p);return r?`<b>${p}</b><br>${r[1]}${p!==r[0]?` Es un matiz de ${r[0].toLowerCase()}.`:''}`:`<b>${F[fam].n}</b><br>${F[fam].d}`};
+
+let view='rueda',home={fam:null,pick:null},step=0,D=null,log=[],ready=false,db=null,uid=null,saved=null,loadErr='';
+const blank=()=>({hecho:'',cuerpo:[],tono:'',energia:'',n:5,impulso:[],juego:[],fam:null,pick:null,luego:'',n2:null,cuando:''});
+const keep=()=>{try{D?sessionStorage.setItem('pn',JSON.stringify({D,step})):sessionStorage.removeItem('pn')}catch{}};
+try{const s=JSON.parse(sessionStorage.getItem('pn')||'null');if(s?.D){D=s.D;step=s.step}}catch{}
+
+function rank(){const sc={},why={};K.forEach(k=>{sc[k]=0;why[k]=[]});
+ const add=(q,id)=>{const o=opt(q,id);if(!o)return;for(const k in o[3]){sc[k]+=o[3][k];if(o[3][k]>=1&&o[2])why[k].push(o[2])}};
+ D.cuerpo.forEach(i=>add('cuerpo',i));add('tono',D.tono);add('energia',D.energia);D.impulso.forEach(i=>add('impulso',i));D.juego.forEach(i=>add('juego',i));
+ return K.map(k=>({k,s:sc[k],w:why[k]})).filter(x=>x.s>0&&x.w.length).sort((a,b)=>b.s-a.s).slice(0,3)}
+const sug=k=>{for(const i of D.juego){const o=opt('juego',i);if(o){const t=Object.entries(o[3]).sort((a,b)=>b[1]-a[1])[0][0];if(t===k)return F[k].r[o[4]][0]}}return null};
+
+const opts=(q,cls='',max=1)=>`<div class="opts ${cls}" role="group">${Q[q].map(o=>{const v=D[q],on=Array.isArray(v)?v.includes(o[0]):v===o[0];return`<button data-q="${q}" data-v="${o[0]}" data-max="${max}" aria-pressed="${on}">${o[1]}</button>`}).join('')}</div>`;
+const lvl=(id,v)=>`<div class="lvl"><output id="o-${id}">${v}</output><input type="range" id="${id}" min="0" max="10" value="${v}" aria-label="Intensidad de 0 a 10"></div>`;
+const T=['¿Qué pasó?','¿Dónde lo notaste?','¿Cómo era la sensación?','¿Qué te pedía el cuerpo?','¿Qué estaba en juego?','Ponle nombre','¿Qué hiciste después?'];
+const narr=t=>/\b(porque|ya que|es que|creo que|debido a|quiz[aá]s?|en el fondo)\b/i.test(t)||t.length>160;
+function flow(top){
+ let b='',ok=true,next='Seguir';
+ if(step===0){b=`<p class="soft">Un hecho que se podría grabar con una cámara. Una frase basta.</p><textarea id="hecho" maxlength="280" aria-label="Qué pasó" placeholder="Me preguntaron en grupo y perdí el hilo">${esc(D.hecho)}</textarea><p class="hint" id="narr" ${narr(D.hecho)?'':'hidden'}>Esto ya es una explicación. ¿Puedes dejar solo lo que pasó?</p>`;ok=D.hecho.trim()}
+ if(step===1){b=`<p class="soft">Marca todas las que quieras. Si no notaste nada, sigue: también es un dato.</p>${opts('cuerpo','two',9)}`}
+ if(step===2){b=`${opts('tono','three')}<p class="f">¿Y la energía?</p>${opts('energia','three')}<p class="f">Intensidad, de 0 a 10</p>${lvl('n',D.n)}`;ok=D.tono}
+ if(step===3){b=`<p class="soft">El impulso, no lo que hiciste. Hasta dos.</p>${opts('impulso','',2)}`;ok=D.impulso.length}
+ if(step===4){b=`<p class="soft">Lo que más se acerque. Hasta dos.</p>${opts('juego','',2)}`;ok=D.juego.length;next='Ver qué encaja'}
+ if(step===5){const r=rank(),x=r.find(x=>x.k===D.fam);
+  b=`${r.length?`<p>Según tus pistas, por orden:</p><div class="cand">${r.map(x=>`<button data-cand="${x.k}" style="background:${F[x.k].c}" aria-pressed="${D.fam===x.k}">${F[x.k].n}</button>`).join('')}</div>`:'<p>Tus pistas no apuntan a nada claro. Busca en la rueda.</p>'}
+  ${x?`<p><b>Pistas:</b> ${x.w.join(' · ')}.</p>`:''}
+  <div class="box">${wheel(D.fam,D.pick)}<div class="def" aria-live="polite">${defn(D.fam,D.pick)}</div></div><p class="soft">Elige el matiz que te haga pensar «sí, era eso». Si ninguno encaja, toca el centro y busca en otra familia.</p>`;ok=D.fam;next=D.pick?`Era ${D.pick.toLowerCase()}`:D.fam?`Era ${F[D.fam].n.toLowerCase()}`:'Elige una'}
+ if(step===6){b=`${opts('luego')}<p class="f">¿Cuánta intensidad queda ahora?</p>${lvl('n2',D.n2??D.n)}<label class="f" for="cuando">¿Cuándo fue? <span class="soft" style="font-weight:400">Déjalo vacío si ha sido ahora</span></label><input type="datetime-local" id="cuando" value="${esc(D.cuando)}">`;ok=D.luego;next='Guardar'}
+ $('#flow').innerHTML=`<div class="prog" role="img" aria-label="Paso ${step+1} de 7">${T.map((_,i)=>`<i class="${i<=step?'y':''}"></i>`).join('')}</div><h2 id="q" tabindex="-1" style="outline:none">${T[step]}</h2>${b}<div class="foot"><button class="alt" data-act="prev">${step?'Atrás':'Cancelar'}</button><button class="main" id="next" data-act="next" ${ok?'':'disabled'}>${next}</button></div>`;
+ if(top){scrollTo(0,0);$('#q').focus({preventScroll:true})}keep()}
+
+const name=e=>e.pick||F[e.fam]?.n||'Sin nombre',low=s=>s.toLowerCase();
+const when=t=>new Date(t).toLocaleString('es-ES',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const sentence=e=>{const h=e.hecho.trim().replace(/[.\s]+$/,'');return`${h}. Sentí ${low(F[e.fam].n)}${e.pick?` (${low(e.pick)})`:''}, ${e.n} de 10.${e.cuerpo?.length?` Noté ${phr('cuerpo',e.cuerpo)}.`:' En el cuerpo no noté nada.'} Quería ${phr('impulso',e.impulso)}, y lo que hice fue ${opt('luego',e.luego)?.[2]}. Lo que suele pedir esta emoción es ${needs(e)}.`};
+const needs=e=>branch(e.fam,e.pick)?.[0]==='Culpa'?'reconocerlo y reparar lo que se pueda':F[e.fam]?.p;
+const chain=e=>{const c=F[e.fam]?.c;return`<ol class="chain"><li><div><small>Pasó</small><span style="overflow-wrap:anywhere">${esc(e.hecho)}</span></div></li><li><div><small>El cuerpo avisó</small>${phr('cuerpo',e.cuerpo)||'No noté nada'}</div></li><li><div><small>Estaba en juego</small>${phr('juego',e.juego)}</div></li><li style="--c:${c}"><div><small>Sentí</small><b>${F[e.fam]?.n}</b>${e.pick?` · ${low(e.pick)}`:''}, ${+e.n} de 10</div></li><li><div><small>El impulso era</small>${phr('impulso',e.impulso)}</div></li><li><div><small>Lo que hice</small>${opt('luego',e.luego)?.[2]||''}</div></li><li style="--c:${c}"><div><small>Cómo quedó</small>${+e.n2} de 10${e.n2<e.n?', bajó':e.n2>e.n?', subió':', igual'}</div></li></ol>`};
+const say=e=>`<div class="say" style="background:${F[e.fam]?.c}"><p>${esc(sentence(e))}</p><button data-copy="${esc(e.id)}">Copiar para decirlo</button></div>`;
+const urgent=e=>e.impulso?.includes('aliviar')||e.luego==='rapido'||e.n2>=8?`<p class="hint"><b>Esto no es para guardarlo solo aquí.</b> Llama o busca ahora a tu persona de apoyo y léele la frase. Si corres peligro, 112.</p>`:'';
+function done(){const e=saved;$('#flow').innerHTML=`<h2 id="q" tabindex="-1" style="outline:none">Así fue el proceso</h2>${urgent(e)}${chain(e)}${say(e)}${db?'':'<p class="hint">No he podido conectar con tu diario, así que este registro se perderá al cerrar. Copia la frase.</p>'}<button class="alt" data-go="diario">Ir al diario</button>`;scrollTo(0,0);$('#q').focus({preventScroll:true})}
+
+function diary(){
+ const open=new Set([...document.querySelectorAll('#diary details[open]')].map(d=>d.dataset.id));
+ if(!log.length){$('#diary').innerHTML=ready||loadErr?`<div style="display:grid;gap:14px"><h2>${loadErr?'Diario sin conexión':'Aún no hay momentos'}</h2><p>${loadErr||'Empieza por el último en que te quedaste sin palabras. Con tres registros verás qué emociones se repiten y qué haces con ellas.'}</p><button class="main" data-act="start">Registrar un momento</button></div>`:'<p>Cargando tu diario…</p>';return}
+ const cnt=K.map(k=>[k,log.filter(e=>e.fam===k).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),mx=cnt[0]?.[1]||1;
+ const acts=Q.luego.map(o=>{const l=log.filter(e=>e.luego===o[0]&&o[0]!=='aun');return[o[1],l.length,l.reduce((s,e)=>s+(e.n2-e.n),0)/(l.length||1)]}).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,4);
+ const f=v=>Math.abs(v)<.05?'no cambia':(v<0?'baja ':'sube ')+Math.abs(v).toLocaleString('es-ES',{maximumFractionDigits:1});
+ $('#diary').innerHTML=`${log.length>2?`<div><h2>${cnt[1]?.[1]===mx?'Tus emociones hasta ahora':`Lo que más aparece es ${low(F[cnt[0][0]].n)}`}</h2>${cnt.map(([k,c])=>`<div class="bar"><span>${F[k].n}</span><i style="width:${c/mx*100}%;background:${F[k].c}"></i><span>${c}</span></div>`).join('')}</div><div><h3>Qué haces después, y cómo cambia la intensidad</h3>${acts.map(a=>`<p style="display:flex;justify-content:space-between;gap:16px;margin-top:10px"><span>${a[0]} <span class="soft">(${a[1]})</span></span><b style="white-space:nowrap">${f(a[2])}</b></p>`).join('')}</div>`:`<div><h2>Tu diario</h2><p class="soft" style="margin-top:8px">Con tres registros empiezan a verse patrones.</p></div>`}
+ <div><h3 style="margin-bottom:12px">Momentos</h3>${log.map(e=>`<details data-id="${esc(e.id)}" ${open.has(e.id)?'open':''}><summary><i style="background:${F[e.fam]?.c}"></i><span><b>${name(e)}</b><br>${esc(e.hecho)}</span><span class="soft" style="font-size:14px;text-align:right">${when(e.ts)}</span></summary>${chain(e)}${say(e)}<div class="row" style="padding-top:12px"><button class="alt" data-edit="${esc(e.id)}">Editar</button><button class="alt" data-del="${esc(e.id)}">Borrar</button></div></details>`).join('')}</div>
+ <button class="alt" data-act="week">Copiar los últimos 7 días</button>`}
+
+let tt;function toast(t,label,fn){const el=$('#toast');el.innerHTML=`<span>${t}</span>${label?`<button>${label}</button>`:''}`;el.hidden=false;if(label)el.querySelector('button').onclick=()=>{el.hidden=true;fn()};clearTimeout(tt);tt=setTimeout(()=>el.hidden=true,label?7000:2600)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiado')}catch{toast('No se ha podido copiar. Mantén pulsado el texto.')}}
+const ref=id=>db.doc('data/users/'+uid+'/'+id);
+async function put(e){log=[e,...log.filter(x=>x.id!==e.id)].sort((a,b)=>b.ts-a.ts);if(view==='diario')diary();if(!db)return;try{await ref(e.id).set(e)}catch{toast('No se ha guardado.','Reintentar',()=>put(e))}}
+async function del(id){const e=log.find(x=>x.id===id);if(!e)return;log=log.filter(x=>x.id!==id);diary();toast('Borrado','Deshacer',()=>put(e));if(db)try{await ref(id).delete()}catch{log=[e,...log].sort((a,b)=>b.ts-a.ts);diary();toast('No se ha podido borrar.')}}
+const drawHome=()=>{$('#wheel-home').innerHTML=wheel(home.fam,home.pick);$('#def-home').innerHTML=defn(home.fam,home.pick);$('#start').textContent=D?'Seguir con el registro':'Registrar un momento'};
+function go(v){view=v;['rueda','flow','diario'].forEach(s=>$('#v-'+s).hidden=s!==v);['rueda','diario'].forEach(s=>$('#n-'+s).setAttribute('aria-current',s===v));if(v==='rueda')drawHome();if(v==='diario')diary();scrollTo(0,0)}
+
+function turn(w){const s=view==='flow'?D:home,[t,v]=w.split(':');if(t==='back'){s.fam=s.pick=null}else if(t==='f'){s.fam=v;s.pick=null}else s.pick=s.pick===v?null:v;view==='flow'?flow():drawHome();document.querySelector(`#v-${view} [data-w="${t==='f'?'back':w}"]`)?.focus({preventScroll:true})}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button,[data-w]');if(!b)return;const d=b.dataset;
+ if(d.w)return turn(d.w);if(d.go)return go(d.go);
+ if(d.q){const v=D[d.q];if(Array.isArray(v)){const i=v.indexOf(d.v);i>=0?v.splice(i,1):v.push(d.v);if(v.length>+d.max)v.shift()}else D[d.q]=v===d.v?'':d.v;flow();$(`[data-q="${d.q}"][data-v="${d.v}"]`)?.focus({preventScroll:true});return}
+ if(d.cand){D.fam=d.cand;D.pick=sug(d.cand);return flow()}
+ if(d.copy)return copy(sentence(d.copy===saved?.id?saved:log.find(e=>e.id===d.copy)));
+ if(d.edit){D={...blank(),...structuredClone(log.find(e=>e.id===d.edit))};D.cuando='';step=0;go('flow');return flow(1)}
+ if(d.del)return del(d.del);
+ if(d.act==='start'){if(!D){D=blank();step=0}go('flow');return flow(1)}
+ if(d.act==='prev'){if(step){step--;return flow(1)}D=null;keep();return go('rueda')}
+ if(d.act==='next'){if(step===4){const r=rank();if(!r.some(x=>x.k===D.fam)||!D.pick){D.fam=r[0]?.k||null;D.pick=D.fam?sug(D.fam):null}}
+  if(step<6){step++;return flow(1)}
+  const{cuando,...e}=D;e.n2=D.n2??D.n;const t=cuando?new Date(cuando).getTime():NaN;e.ts=isNaN(t)?(D.ts||Date.now()):t;e.id=D.id||'m'+Date.now().toString(36);saved=e;D=null;keep();put(e);return done()}
+ if(d.act==='week'){const l=log.filter(e=>e.ts>Date.now()-6048e5);return l.length?copy(l.map(e=>when(e.ts)+'\n'+sentence(e)).join('\n\n')):toast('No hay registros en los últimos 7 días.')}});
+document.addEventListener('keydown',e=>{const w=e.target.closest?.('[data-w]');if(w&&(e.key==='Enter'||e.key===' ')){e.preventDefault();turn(w.dataset.w)}});
+document.addEventListener('input',e=>{const t=e.target;if(!D)return;if(t.id==='hecho'){D.hecho=t.value;$('#next').disabled=!t.value.trim();$('#narr').hidden=!narr(t.value)}if(t.id==='n'||t.id==='n2'){D[t.id]=+t.value;$('#o-'+t.id).textContent=t.value}if(t.id==='cuando')D.cuando=t.value;keep()});
+
+drawHome();
+(async()=>{const late=setTimeout(()=>{if(!ready){loadErr='No consigo conectar con tu diario. Comprueba la conexión y vuelve a abrir la página.';if(view==='diario')diary()}},10000);
+ try{const u=await window.claude?.use('user');uid=await u?.id();const d=await window.claude?.use('db');if(!d||!uid)throw 0;db=d;
+  db.collection('data/users/'+uid).onSnapshot(s=>{clearTimeout(late);ready=true;loadErr='';log=s.docs.map(x=>({...x.data(),id:x.id})).filter(e=>F[e.fam]).sort((a,b)=>b.ts-a.ts);if(view==='diario')diary()},()=>{loadErr='No he podido leer tu diario. Vuelve a abrir la página.';if(view==='diario')diary()})}
+ catch{clearTimeout(late);loadErr='No consigo conectar con tu diario. Abre la página con tu sesión de Claude iniciada.';if(view==='diario')diary()}})();
+}</script>
+</body></html>

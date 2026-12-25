@@ -1,0 +1,2996 @@
+[
+ {
+  "pistas": {
+   "cuerpo": [
+    "estomago"
+   ],
+   "tono": "mezcla",
+   "energia": "baja",
+   "impulso": [
+    "acercar",
+    "celebrar"
+   ],
+   "juego": [
+    "salvo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "calma",
+    "puntos": 8,
+    "pistas": [
+     "acercarme",
+     "me sentí acompañado"
+    ]
+   },
+   {
+    "familia": "alegria",
+    "puntos": 4,
+    "pistas": [
+     "acercarme",
+     "celebrarlo"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 2,
+    "pistas": [
+     "un nudo en el estómago"
+    ]
+   }
+  ],
+  "sugerida": "Vínculo",
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 7,
+   "n2": 2,
+   "familia": "calma",
+   "matiz": "Vínculo",
+   "luego": "explique"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí calma (vínculo), 7 de 10. Noté un nudo en el estómago. Quería acercarme y celebrarlo, y lo que hice fue explicarlo o analizarlo. Lo que suele pedir esta emoción es quedarme un momento en ella.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "cara",
+    "mandibula"
+   ],
+   "tono": "mal",
+   "energia": "alta",
+   "impulso": [
+    "aliviar",
+    "reparar"
+   ],
+   "juego": [
+    "solo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "verguenza",
+    "puntos": 7,
+    "pistas": [
+     "calor en la cara",
+     "aliviarme rápido",
+     "arreglarlo"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 6,
+    "pistas": [
+     "aliviarme rápido",
+     "estaba solo con ello"
+    ]
+   },
+   {
+    "familia": "enfado",
+    "puntos": 5,
+    "pistas": [
+     "calor en la cara",
+     "la mandíbula o los puños tensos"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 7,
+   "n2": 2,
+   "familia": "verguenza",
+   "matiz": null,
+   "luego": "vueltas"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí vergüenza, 7 de 10. Noté calor en la cara y la mandíbula o los puños tensos. Quería aliviarme rápido y arreglarlo, y lo que hice fue darle vueltas. Lo que suele pedir esta emoción es contárselo a alguien de confianza en vez de esconderlo.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "cara",
+    "arcada"
+   ],
+   "tono": "mal",
+   "energia": "alta",
+   "impulso": [
+    "acercar",
+    "aliviar"
+   ],
+   "juego": [
+    "inaceptable",
+    "visto"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "verguenza",
+    "puntos": 8,
+    "pistas": [
+     "calor en la cara",
+     "aliviarme rápido",
+     "me vieron como no quería"
+    ]
+   },
+   {
+    "familia": "rechazo",
+    "puntos": 7,
+    "pistas": [
+     "ganas de apartarme",
+     "vi algo inaceptable"
+    ]
+   },
+   {
+    "familia": "enfado",
+    "puntos": 4.5,
+    "pistas": [
+     "calor en la cara",
+     "vi algo inaceptable"
+    ]
+   }
+  ],
+  "sugerida": "Exposición",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 7,
+   "n2": 1,
+   "familia": "verguenza",
+   "matiz": "Exposición",
+   "luego": "calle"
+  },
+  "frase": "Me llamó mi madre. Sentí vergüenza (exposición), 7 de 10. Noté calor en la cara y ganas de apartarme. Quería acercarme y aliviarme rápido, y lo que hice fue callarme. Lo que suele pedir esta emoción es contárselo a alguien de confianza en vez de esconderlo.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "garganta"
+   ],
+   "tono": "mal",
+   "energia": "baja",
+   "impulso": [
+    "llorar",
+    "explicar"
+   ],
+   "juego": [
+    "perdida"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "tristeza",
+    "puntos": 11,
+    "pistas": [
+     "un nudo en la garganta",
+     "llorar o que me abrazaran",
+     "me faltaba algo"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 4.5,
+    "pistas": [
+     "un nudo en la garganta",
+     "explicarme"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 2.5,
+    "pistas": [
+     "explicarme"
+    ]
+   }
+  ],
+  "sugerida": "Pérdida",
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 3,
+   "n2": 3,
+   "familia": "tristeza",
+   "matiz": "Pérdida",
+   "luego": "vueltas"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí tristeza (pérdida), 3 de 10. Noté un nudo en la garganta. Quería llorar o que me abrazaran y explicarme, y lo que hice fue darle vueltas. Lo que suele pedir esta emoción es compañía y consuelo, sin prisa por arreglarlo.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "peso",
+    "garganta"
+   ],
+   "tono": "bien",
+   "energia": "media",
+   "impulso": [
+    "explicar",
+    "esconder"
+   ],
+   "juego": [
+    "bloqueo",
+    "injusto"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "enfado",
+    "puntos": 5,
+    "pistas": [
+     "quería algo y no podía",
+     "me pareció injusto"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 3,
+    "pistas": [
+     "un nudo en la garganta",
+     "explicarme",
+     "esconderme"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 2,
+    "pistas": [
+     "peso y cansancio",
+     "un nudo en la garganta",
+     "quería algo y no podía"
+    ]
+   }
+  ],
+  "sugerida": "Frustración",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 4,
+   "n2": 4,
+   "familia": "enfado",
+   "matiz": "Frustración",
+   "luego": "explique"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí enfado (frustración), 4 de 10. Noté peso y cansancio y un nudo en la garganta. Quería explicarme y esconderme, y lo que hice fue explicarlo o analizarlo. Lo que suele pedir esta emoción es poner un límite o pedir algo concreto.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "bien",
+   "energia": "alta",
+   "impulso": [
+    "llorar",
+    "reparar"
+   ],
+   "juego": [
+    "peligro",
+    "bloqueo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "miedo",
+    "puntos": 2,
+    "pistas": [
+     "algo podía salir mal"
+    ]
+   },
+   {
+    "familia": "enfado",
+    "puntos": 2,
+    "pistas": [
+     "quería algo y no podía"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 1,
+    "pistas": [
+     "llorar o que me abrazaran",
+     "quería algo y no podía"
+    ]
+   }
+  ],
+  "sugerida": "Inquietud",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 1,
+   "n2": 6,
+   "familia": "miedo",
+   "matiz": "Inquietud",
+   "luego": "calle"
+  },
+  "frase": "Me llamó mi madre. Sentí miedo (inquietud), 1 de 10. En el cuerpo no noté nada. Quería llorar o que me abrazaran y arreglarlo, y lo que hice fue callarme. Lo que suele pedir esta emoción es decir en voz alta qué temo que pase.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "estomago",
+    "pecho"
+   ],
+   "tono": "mezcla",
+   "energia": "alta",
+   "impulso": [
+    "aliviar",
+    "juzgar"
+   ],
+   "juego": [
+    "bloqueo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "miedo",
+    "puntos": 6,
+    "pistas": [
+     "un nudo en el estómago",
+     "presión en el pecho",
+     "aliviarme rápido"
+    ]
+   },
+   {
+    "familia": "enfado",
+    "puntos": 6,
+    "pistas": [
+     "juzgar a quien tenía delante",
+     "quería algo y no podía"
+    ]
+   },
+   {
+    "familia": "rechazo",
+    "puntos": 3.5,
+    "pistas": [
+     "un nudo en el estómago",
+     "juzgar a quien tenía delante"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 3,
+   "n2": 3,
+   "familia": "miedo",
+   "matiz": null,
+   "luego": "explique"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí miedo, 3 de 10. Noté un nudo en el estómago y presión en el pecho. Quería aliviarme rápido y juzgar a quien tenía delante, y lo que hice fue explicarlo o analizarlo. Lo que suele pedir esta emoción es decir en voz alta qué temo que pase.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "estomago",
+    "peso"
+   ],
+   "tono": "mal",
+   "energia": "baja",
+   "impulso": [
+    "huir"
+   ],
+   "juego": [
+    "peligro",
+    "altura"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "miedo",
+    "puntos": 14,
+    "pistas": [
+     "un nudo en el estómago",
+     "irme de allí",
+     "algo podía salir mal",
+     "podía no estar a la altura"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 4,
+    "pistas": [
+     "peso y cansancio"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 3.5,
+    "pistas": [
+     "un nudo en el estómago",
+     "podía no estar a la altura"
+    ]
+   }
+  ],
+  "sugerida": "Inquietud",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 7,
+   "n2": 8,
+   "familia": "miedo",
+   "matiz": "Inquietud",
+   "luego": "vueltas"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí miedo (inquietud), 7 de 10. Noté un nudo en el estómago y peso y cansancio. Quería irme de allí, y lo que hice fue darle vueltas. Lo que suele pedir esta emoción es decir en voz alta qué temo que pase.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "cara"
+   ],
+   "tono": "mezcla",
+   "energia": "alta",
+   "impulso": [
+    "llorar"
+   ],
+   "juego": [
+    "logro",
+    "solo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "tristeza",
+    "puntos": 7,
+    "pistas": [
+     "llorar o que me abrazaran",
+     "estaba solo con ello"
+    ]
+   },
+   {
+    "familia": "alegria",
+    "puntos": 5,
+    "pistas": [
+     "algo me salió bien"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 2,
+    "pistas": [
+     "estaba solo con ello"
+    ]
+   }
+  ],
+  "sugerida": "Soledad",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 10,
+   "n2": 2,
+   "familia": "tristeza",
+   "matiz": "Soledad",
+   "luego": "aun"
+  },
+  "frase": "Me llamó mi madre. Sentí tristeza (soledad), 10 de 10. Noté calor en la cara. Quería llorar o que me abrazaran, y lo que hice fue nada todavía. Lo que suele pedir esta emoción es compañía y consuelo, sin prisa por arreglarlo.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "mezcla",
+   "energia": "media",
+   "impulso": [
+    "celebrar",
+    "reparar"
+   ],
+   "juego": [
+    "logro",
+    "falta"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "alegria",
+    "puntos": 7,
+    "pistas": [
+     "celebrarlo",
+     "algo me salió bien"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 7,
+    "pistas": [
+     "arreglarlo",
+     "me pesaba algo mío"
+    ]
+   }
+  ],
+  "sugerida": "Orgullo",
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 8,
+   "n2": 9,
+   "familia": "alegria",
+   "matiz": "Orgullo",
+   "luego": "aisle"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí alegría (orgullo), 8 de 10. En el cuerpo no noté nada. Quería celebrarlo y arreglarlo, y lo que hice fue aislarme. Lo que suele pedir esta emoción es compartirla con alguien.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "garganta"
+   ],
+   "tono": "bien",
+   "energia": "baja",
+   "impulso": [
+    "explicar"
+   ],
+   "juego": [
+    "visto"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "verguenza",
+    "puntos": 4.5,
+    "pistas": [
+     "un nudo en la garganta",
+     "explicarme",
+     "me vieron como no quería"
+    ]
+   }
+  ],
+  "sugerida": "Exposición",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 9,
+   "n2": 7,
+   "familia": "verguenza",
+   "matiz": "Exposición",
+   "luego": "estuve"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí vergüenza (exposición), 9 de 10. Noté un nudo en la garganta. Quería explicarme, y lo que hice fue quedarme con la sensación. Lo que suele pedir esta emoción es contárselo a alguien de confianza en vez de esconderlo.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "estomago",
+    "piernas"
+   ],
+   "tono": "mal",
+   "energia": "alta",
+   "impulso": [
+    "celebrar",
+    "acercar"
+   ],
+   "juego": [
+    "solo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "miedo",
+    "puntos": 6,
+    "pistas": [
+     "un nudo en el estómago",
+     "las piernas inquietas",
+     "estaba solo con ello"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 5,
+    "pistas": [
+     "estaba solo con ello"
+    ]
+   },
+   {
+    "familia": "enfado",
+    "puntos": 3,
+    "pistas": [
+     "las piernas inquietas"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 6,
+   "n2": 9,
+   "familia": "miedo",
+   "matiz": null,
+   "luego": "estuve"
+  },
+  "frase": "Me llamó mi madre. Sentí miedo, 6 de 10. Noté un nudo en el estómago y las piernas inquietas. Quería celebrarlo y acercarme, y lo que hice fue quedarme con la sensación. Lo que suele pedir esta emoción es decir en voz alta qué temo que pase.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "garganta"
+   ],
+   "tono": "bien",
+   "energia": "alta",
+   "impulso": [
+    "atacar"
+   ],
+   "juego": [
+    "bloqueo",
+    "perdida"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "enfado",
+    "puntos": 5,
+    "pistas": [
+     "contestar o atacar",
+     "quería algo y no podía"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 4,
+    "pistas": [
+     "un nudo en la garganta",
+     "quería algo y no podía",
+     "me faltaba algo"
+    ]
+   }
+  ],
+  "sugerida": "Frustración",
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 9,
+   "n2": 4,
+   "familia": "enfado",
+   "matiz": "Frustración",
+   "luego": "aun"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí enfado (frustración), 9 de 10. Noté un nudo en la garganta. Quería contestar o atacar, y lo que hice fue nada todavía. Lo que suele pedir esta emoción es poner un límite o pedir algo concreto.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "cara",
+    "peso"
+   ],
+   "tono": "mezcla",
+   "energia": "alta",
+   "impulso": [
+    "llorar",
+    "esconder"
+   ],
+   "juego": [
+    "bloqueo",
+    "injusto"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "enfado",
+    "puntos": 10,
+    "pistas": [
+     "calor en la cara",
+     "quería algo y no podía",
+     "me pareció injusto"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 6,
+    "pistas": [
+     "peso y cansancio",
+     "llorar o que me abrazaran",
+     "quería algo y no podía"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 5,
+    "pistas": [
+     "calor en la cara",
+     "esconderme"
+    ]
+   }
+  ],
+  "sugerida": "Frustración",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 6,
+   "n2": 8,
+   "familia": "enfado",
+   "matiz": "Frustración",
+   "luego": "discuti"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí enfado (frustración), 6 de 10. Noté calor en la cara y peso y cansancio. Quería llorar o que me abrazaran y esconderme, y lo que hice fue discutir. Lo que suele pedir esta emoción es poner un límite o pedir algo concreto.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "bien",
+   "energia": "alta",
+   "impulso": [
+    "esconder"
+   ],
+   "juego": [
+    "inaceptable",
+    "bloqueo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "enfado",
+    "puntos": 3.5,
+    "pistas": [
+     "vi algo inaceptable",
+     "quería algo y no podía"
+    ]
+   },
+   {
+    "familia": "rechazo",
+    "puntos": 1,
+    "pistas": [
+     "vi algo inaceptable"
+    ]
+   }
+  ],
+  "sugerida": "Frustración",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 1,
+   "n2": 4,
+   "familia": "enfado",
+   "matiz": "Frustración",
+   "luego": "dije"
+  },
+  "frase": "Me llamó mi madre. Sentí enfado (frustración), 1 de 10. En el cuerpo no noté nada. Quería esconderme, y lo que hice fue decirlo o pedir ayuda. Lo que suele pedir esta emoción es poner un límite o pedir algo concreto.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "mandibula",
+    "pecho"
+   ],
+   "tono": "mal",
+   "energia": "alta",
+   "impulso": [
+    "atacar",
+    "reparar"
+   ],
+   "juego": [
+    "logro"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "enfado",
+    "puntos": 7,
+    "pistas": [
+     "la mandíbula o los puños tensos",
+     "contestar o atacar"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 4,
+    "pistas": [
+     "presión en el pecho"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 4,
+    "pistas": [
+     "arreglarlo"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 6,
+   "n2": 10,
+   "familia": "enfado",
+   "matiz": null,
+   "luego": "estuve"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí enfado, 6 de 10. Noté la mandíbula o los puños tensos y presión en el pecho. Quería contestar o atacar y arreglarlo, y lo que hice fue quedarme con la sensación. Lo que suele pedir esta emoción es poner un límite o pedir algo concreto.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "mal",
+   "energia": "alta",
+   "impulso": [
+    "reparar"
+   ],
+   "juego": [
+    "visto"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "verguenza",
+    "puntos": 8,
+    "pistas": [
+     "arreglarlo",
+     "me vieron como no quería"
+    ]
+   }
+  ],
+  "sugerida": "Exposición",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 7,
+   "n2": 1,
+   "familia": "verguenza",
+   "matiz": "Exposición",
+   "luego": "dije"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí vergüenza (exposición), 7 de 10. En el cuerpo no noté nada. Quería arreglarlo, y lo que hice fue decirlo o pedir ayuda. Lo que suele pedir esta emoción es contárselo a alguien de confianza en vez de esconderlo.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "cara"
+   ],
+   "tono": "bien",
+   "energia": "alta",
+   "impulso": [
+    "atacar"
+   ],
+   "juego": [
+    "bloqueo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "enfado",
+    "puntos": 6,
+    "pistas": [
+     "calor en la cara",
+     "contestar o atacar",
+     "quería algo y no podía"
+    ]
+   }
+  ],
+  "sugerida": "Frustración",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 1,
+   "n2": 7,
+   "familia": "enfado",
+   "matiz": "Frustración",
+   "luego": "aun"
+  },
+  "frase": "Me llamó mi madre. Sentí enfado (frustración), 1 de 10. Noté calor en la cara. Quería contestar o atacar, y lo que hice fue nada todavía. Lo que suele pedir esta emoción es poner un límite o pedir algo concreto.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "pecho"
+   ],
+   "tono": "mal",
+   "energia": "baja",
+   "impulso": [
+    "esconder"
+   ],
+   "juego": [
+    "inaceptable",
+    "visto"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "verguenza",
+    "puntos": 8.5,
+    "pistas": [
+     "esconderme",
+     "me vieron como no quería"
+    ]
+   },
+   {
+    "familia": "rechazo",
+    "puntos": 5,
+    "pistas": [
+     "vi algo inaceptable"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 4,
+    "pistas": [
+     "presión en el pecho",
+     "esconderme"
+    ]
+   }
+  ],
+  "sugerida": "Exposición",
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 8,
+   "n2": 3,
+   "familia": "verguenza",
+   "matiz": "Exposición",
+   "luego": "estuve"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí vergüenza (exposición), 8 de 10. Noté presión en el pecho. Quería esconderme, y lo que hice fue quedarme con la sensación. Lo que suele pedir esta emoción es contárselo a alguien de confianza en vez de esconderlo.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "mal",
+   "energia": "media",
+   "impulso": [
+    "parar",
+    "acercar"
+   ],
+   "juego": [
+    "reflejo",
+    "solo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "tristeza",
+    "puntos": 7,
+    "pistas": [
+     "quedarme quieto",
+     "estaba solo con ello"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 4,
+    "pistas": [
+     "me reconocí en algo que no me gusta",
+     "estaba solo con ello"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 4,
+    "pistas": [
+     "me reconocí en algo que no me gusta"
+    ]
+   }
+  ],
+  "sugerida": "Soledad",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 6,
+   "n2": 5,
+   "familia": "tristeza",
+   "matiz": "Soledad",
+   "luego": "aisle"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí tristeza (soledad), 6 de 10. En el cuerpo no noté nada. Quería quedarme quieto y acercarme, y lo que hice fue aislarme. Lo que suele pedir esta emoción es compañía y consuelo, sin prisa por arreglarlo.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "suelto",
+    "piernas"
+   ],
+   "tono": "bien",
+   "energia": "baja",
+   "impulso": [
+    "parar",
+    "acercar"
+   ],
+   "juego": [
+    "salvo",
+    "nose"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "calma",
+    "puntos": 13,
+    "pistas": [
+     "el cuerpo suelto",
+     "acercarme",
+     "me sentí acompañado"
+    ]
+   },
+   {
+    "familia": "alegria",
+    "puntos": 6,
+    "pistas": [
+     "el cuerpo suelto",
+     "las piernas inquietas",
+     "acercarme"
+    ]
+   },
+   {
+    "familia": "desconcierto",
+    "puntos": 6,
+    "pistas": [
+     "quedarme quieto",
+     "no entendía qué pasaba"
+    ]
+   }
+  ],
+  "sugerida": "Vínculo",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 3,
+   "n2": 0,
+   "familia": "calma",
+   "matiz": "Vínculo",
+   "luego": "aisle"
+  },
+  "frase": "Me llamó mi madre. Sentí calma (vínculo), 3 de 10. Noté el cuerpo suelto y las piernas inquietas. Quería quedarme quieto y acercarme, y lo que hice fue aislarme. Lo que suele pedir esta emoción es quedarme un momento en ella.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "cara",
+    "peso"
+   ],
+   "tono": "mal",
+   "energia": "baja",
+   "impulso": [
+    "acercar",
+    "esconder"
+   ],
+   "juego": [
+    "reflejo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "verguenza",
+    "puntos": 9.5,
+    "pistas": [
+     "calor en la cara",
+     "esconderme",
+     "me reconocí en algo que no me gusta"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 4,
+    "pistas": [
+     "esconderme",
+     "me reconocí en algo que no me gusta"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 4,
+    "pistas": [
+     "peso y cansancio"
+    ]
+   }
+  ],
+  "sugerida": "Indignidad",
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 0,
+   "n2": 0,
+   "familia": "verguenza",
+   "matiz": "Indignidad",
+   "luego": "aisle"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí vergüenza (indignidad), 0 de 10. Noté calor en la cara y peso y cansancio. Quería acercarme y esconderme, y lo que hice fue aislarme. Lo que suele pedir esta emoción es contárselo a alguien de confianza en vez de esconderlo.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "estomago"
+   ],
+   "tono": "mezcla",
+   "energia": "baja",
+   "impulso": [
+    "atacar",
+    "acercar"
+   ],
+   "juego": [
+    "bloqueo",
+    "reflejo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "enfado",
+    "puntos": 7,
+    "pistas": [
+     "contestar o atacar",
+     "quería algo y no podía"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 4.5,
+    "pistas": [
+     "un nudo en el estómago",
+     "me reconocí en algo que no me gusta"
+    ]
+   },
+   {
+    "familia": "calma",
+    "puntos": 4,
+    "pistas": [
+     "acercarme"
+    ]
+   }
+  ],
+  "sugerida": "Frustración",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 8,
+   "n2": 5,
+   "familia": "enfado",
+   "matiz": "Frustración",
+   "luego": "aisle"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí enfado (frustración), 8 de 10. Noté un nudo en el estómago. Quería contestar o atacar y acercarme, y lo que hice fue aislarme. Lo que suele pedir esta emoción es poner un límite o pedir algo concreto.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "mal",
+   "energia": "alta",
+   "impulso": [
+    "atacar"
+   ],
+   "juego": [
+    "salvo",
+    "bloqueo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "enfado",
+    "puntos": 9,
+    "pistas": [
+     "contestar o atacar",
+     "quería algo y no podía"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 2,
+    "pistas": [
+     "quería algo y no podía"
+    ]
+   }
+  ],
+  "sugerida": "Frustración",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 1,
+   "n2": 9,
+   "familia": "enfado",
+   "matiz": "Frustración",
+   "luego": "aisle"
+  },
+  "frase": "Me llamó mi madre. Sentí enfado (frustración), 1 de 10. En el cuerpo no noté nada. Quería contestar o atacar, y lo que hice fue aislarme. Lo que suele pedir esta emoción es poner un límite o pedir algo concreto.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "suelto",
+    "piernas"
+   ],
+   "tono": "bien",
+   "energia": "alta",
+   "impulso": [
+    "celebrar"
+   ],
+   "juego": [
+    "visto",
+    "peligro"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "alegria",
+    "puntos": 9,
+    "pistas": [
+     "el cuerpo suelto",
+     "las piernas inquietas",
+     "celebrarlo"
+    ]
+   },
+   {
+    "familia": "calma",
+    "puntos": 5,
+    "pistas": [
+     "el cuerpo suelto"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 3,
+    "pistas": [
+     "las piernas inquietas",
+     "algo podía salir mal"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 1,
+   "n2": 8,
+   "familia": "alegria",
+   "matiz": null,
+   "luego": "rapido"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí alegría, 1 de 10. Noté el cuerpo suelto y las piernas inquietas. Quería celebrarlo, y lo que hice fue buscar un alivio rápido. Lo que suele pedir esta emoción es compartirla con alguien.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "cabeza",
+    "garganta"
+   ],
+   "tono": "mal",
+   "energia": "alta",
+   "impulso": [
+    "juzgar",
+    "reparar"
+   ],
+   "juego": [
+    "peligro"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "miedo",
+    "puntos": 7,
+    "pistas": [
+     "la cabeza nublada",
+     "algo podía salir mal"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 6,
+    "pistas": [
+     "un nudo en la garganta",
+     "juzgar a quien tenía delante",
+     "arreglarlo"
+    ]
+   },
+   {
+    "familia": "rechazo",
+    "puntos": 3.5,
+    "pistas": [
+     "juzgar a quien tenía delante"
+    ]
+   }
+  ],
+  "sugerida": "Inquietud",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 7,
+   "n2": 9,
+   "familia": "miedo",
+   "matiz": "Inquietud",
+   "luego": "dije"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí miedo (inquietud), 7 de 10. Noté la cabeza nublada y un nudo en la garganta. Quería juzgar a quien tenía delante y arreglarlo, y lo que hice fue decirlo o pedir ayuda. Lo que suele pedir esta emoción es decir en voz alta qué temo que pase.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "cara",
+    "mandibula"
+   ],
+   "tono": "mezcla",
+   "energia": "baja",
+   "impulso": [
+    "explicar"
+   ],
+   "juego": [
+    "solo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "tristeza",
+    "puntos": 5,
+    "pistas": [
+     "estaba solo con ello"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 4.5,
+    "pistas": [
+     "calor en la cara",
+     "explicarme"
+    ]
+   },
+   {
+    "familia": "enfado",
+    "puntos": 3,
+    "pistas": [
+     "calor en la cara",
+     "la mandíbula o los puños tensos"
+    ]
+   }
+  ],
+  "sugerida": "Soledad",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 9,
+   "n2": 5,
+   "familia": "tristeza",
+   "matiz": "Soledad",
+   "luego": "calle"
+  },
+  "frase": "Me llamó mi madre. Sentí tristeza (soledad), 9 de 10. Noté calor en la cara y la mandíbula o los puños tensos. Quería explicarme, y lo que hice fue callarme. Lo que suele pedir esta emoción es compañía y consuelo, sin prisa por arreglarlo.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "estomago",
+    "cabeza"
+   ],
+   "tono": "bien",
+   "energia": "baja",
+   "impulso": [
+    "llorar",
+    "acercar"
+   ],
+   "juego": [
+    "perdida",
+    "nose"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "calma",
+    "puntos": 7,
+    "pistas": [
+     "acercarme"
+    ]
+   },
+   {
+    "familia": "desconcierto",
+    "puntos": 6,
+    "pistas": [
+     "la cabeza nublada",
+     "no entendía qué pasaba"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 5,
+    "pistas": [
+     "llorar o que me abrazaran",
+     "me faltaba algo"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 7,
+   "n2": 1,
+   "familia": "calma",
+   "matiz": null,
+   "luego": "aisle"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí calma, 7 de 10. Noté un nudo en el estómago y la cabeza nublada. Quería llorar o que me abrazaran y acercarme, y lo que hice fue aislarme. Lo que suele pedir esta emoción es quedarme un momento en ella.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "bien",
+   "energia": "baja",
+   "impulso": [
+    "huir",
+    "reparar"
+   ],
+   "juego": [
+    "salvo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "calma",
+    "puntos": 8,
+    "pistas": [
+     "me sentí acompañado"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 0.5,
+    "pistas": [
+     "arreglarlo"
+    ]
+   }
+  ],
+  "sugerida": "Vínculo",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 10,
+   "n2": 2,
+   "familia": "calma",
+   "matiz": "Vínculo",
+   "luego": "refugio"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí calma (vínculo), 10 de 10. En el cuerpo no noté nada. Quería irme de allí y arreglarlo, y lo que hice fue meterme en el trabajo, un libro o a correr. Lo que suele pedir esta emoción es quedarme un momento en ella.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "piernas",
+    "pecho"
+   ],
+   "tono": "bien",
+   "energia": "alta",
+   "impulso": [
+    "reparar"
+   ],
+   "juego": [
+    "reflejo",
+    "perdida"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "alegria",
+    "puntos": 5,
+    "pistas": [
+     "las piernas inquietas"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 3,
+    "pistas": [
+     "las piernas inquietas",
+     "presión en el pecho",
+     "me reconocí en algo que no me gusta"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 3,
+    "pistas": [
+     "arreglarlo",
+     "me reconocí en algo que no me gusta"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 0,
+   "n2": 6,
+   "familia": "alegria",
+   "matiz": null,
+   "luego": "refugio"
+  },
+  "frase": "Me llamó mi madre. Sentí alegría, 0 de 10. Noté las piernas inquietas y presión en el pecho. Quería arreglarlo, y lo que hice fue meterme en el trabajo, un libro o a correr. Lo que suele pedir esta emoción es compartirla con alguien.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "mezcla",
+   "energia": "media",
+   "impulso": [
+    "atacar",
+    "huir"
+   ],
+   "juego": [
+    "nose"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "desconcierto",
+    "puntos": 5,
+    "pistas": [
+     "no entendía qué pasaba"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 3,
+    "pistas": [
+     "irme de allí"
+    ]
+   },
+   {
+    "familia": "enfado",
+    "puntos": 3,
+    "pistas": [
+     "contestar o atacar"
+    ]
+   }
+  ],
+  "sugerida": "Confusión",
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 1,
+   "n2": 9,
+   "familia": "desconcierto",
+   "matiz": "Confusión",
+   "luego": "aisle"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí desconcierto (confusión), 1 de 10. En el cuerpo no noté nada. Quería contestar o atacar y irme de allí, y lo que hice fue aislarme. Lo que suele pedir esta emoción es tiempo y una pregunta, antes que una explicación.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "suelto",
+    "pecho"
+   ],
+   "tono": "bien",
+   "energia": "alta",
+   "impulso": [
+    "llorar"
+   ],
+   "juego": [
+    "reflejo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "calma",
+    "puntos": 5,
+    "pistas": [
+     "el cuerpo suelto"
+    ]
+   },
+   {
+    "familia": "alegria",
+    "puntos": 5,
+    "pistas": [
+     "el cuerpo suelto"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 2,
+    "pistas": [
+     "presión en el pecho",
+     "me reconocí en algo que no me gusta"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 5,
+   "n2": 1,
+   "familia": "calma",
+   "matiz": null,
+   "luego": "vueltas"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí calma, 5 de 10. Noté el cuerpo suelto y presión en el pecho. Quería llorar o que me abrazaran, y lo que hice fue darle vueltas. Lo que suele pedir esta emoción es quedarme un momento en ella.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "peso",
+    "cabeza"
+   ],
+   "tono": "mal",
+   "energia": "media",
+   "impulso": [
+    "huir"
+   ],
+   "juego": [
+    "visto",
+    "solo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "tristeza",
+    "puntos": 7,
+    "pistas": [
+     "peso y cansancio",
+     "estaba solo con ello"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 6,
+    "pistas": [
+     "la cabeza nublada",
+     "irme de allí",
+     "estaba solo con ello"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 5,
+    "pistas": [
+     "me vieron como no quería"
+    ]
+   }
+  ],
+  "sugerida": "Soledad",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 5,
+   "n2": 7,
+   "familia": "tristeza",
+   "matiz": "Soledad",
+   "luego": "discuti"
+  },
+  "frase": "Me llamó mi madre. Sentí tristeza (soledad), 5 de 10. Noté peso y cansancio y la cabeza nublada. Quería irme de allí, y lo que hice fue discutir. Lo que suele pedir esta emoción es compañía y consuelo, sin prisa por arreglarlo.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "pecho"
+   ],
+   "tono": "mal",
+   "energia": "alta",
+   "impulso": [
+    "esconder"
+   ],
+   "juego": [
+    "reflejo",
+    "bloqueo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "miedo",
+    "puntos": 7,
+    "pistas": [
+     "presión en el pecho",
+     "esconderme",
+     "me reconocí en algo que no me gusta"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 7,
+    "pistas": [
+     "esconderme",
+     "me reconocí en algo que no me gusta"
+    ]
+   },
+   {
+    "familia": "enfado",
+    "puntos": 6,
+    "pistas": [
+     "quería algo y no podía"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 1,
+   "n2": 9,
+   "familia": "miedo",
+   "matiz": null,
+   "luego": "dije"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí miedo, 1 de 10. Noté presión en el pecho. Quería esconderme, y lo que hice fue decirlo o pedir ayuda. Lo que suele pedir esta emoción es decir en voz alta qué temo que pase.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "mezcla",
+   "energia": "alta",
+   "impulso": [
+    "esconder",
+    "parar"
+   ],
+   "juego": [
+    "altura",
+    "peligro"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "miedo",
+    "puntos": 10,
+    "pistas": [
+     "esconderme",
+     "podía no estar a la altura",
+     "algo podía salir mal"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 4,
+    "pistas": [
+     "esconderme",
+     "podía no estar a la altura"
+    ]
+   },
+   {
+    "familia": "desconcierto",
+    "puntos": 3,
+    "pistas": [
+     "quedarme quieto"
+    ]
+   }
+  ],
+  "sugerida": "Inseguridad",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 10,
+   "n2": 10,
+   "familia": "miedo",
+   "matiz": "Inseguridad",
+   "luego": "aun"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí miedo (inseguridad), 10 de 10. En el cuerpo no noté nada. Quería esconderme y quedarme quieto, y lo que hice fue nada todavía. Lo que suele pedir esta emoción es decir en voz alta qué temo que pase.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "cabeza"
+   ],
+   "tono": "mezcla",
+   "energia": "baja",
+   "impulso": [
+    "atacar",
+    "aliviar"
+   ],
+   "juego": [
+    "falta"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "verguenza",
+    "puntos": 5.5,
+    "pistas": [
+     "aliviarme rápido",
+     "me pesaba algo mío"
+    ]
+   },
+   {
+    "familia": "desconcierto",
+    "puntos": 3,
+    "pistas": [
+     "la cabeza nublada"
+    ]
+   },
+   {
+    "familia": "enfado",
+    "puntos": 3,
+    "pistas": [
+     "contestar o atacar"
+    ]
+   }
+  ],
+  "sugerida": "Culpa",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 7,
+   "n2": 10,
+   "familia": "verguenza",
+   "matiz": "Culpa",
+   "luego": "aun"
+  },
+  "frase": "Me llamó mi madre. Sentí vergüenza (culpa), 7 de 10. Noté la cabeza nublada. Quería contestar o atacar y aliviarme rápido, y lo que hice fue nada todavía. Lo que suele pedir esta emoción es reconocerlo y reparar lo que se pueda.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "mal",
+   "energia": "alta",
+   "impulso": [
+    "juzgar",
+    "reparar"
+   ],
+   "juego": [
+    "perdida",
+    "logro"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "verguenza",
+    "puntos": 5,
+    "pistas": [
+     "juzgar a quien tenía delante",
+     "arreglarlo"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 5,
+    "pistas": [
+     "me faltaba algo"
+    ]
+   },
+   {
+    "familia": "rechazo",
+    "puntos": 3.5,
+    "pistas": [
+     "juzgar a quien tenía delante"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 6,
+   "n2": 5,
+   "familia": "verguenza",
+   "matiz": null,
+   "luego": "refugio"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí vergüenza, 6 de 10. En el cuerpo no noté nada. Quería juzgar a quien tenía delante y arreglarlo, y lo que hice fue meterme en el trabajo, un libro o a correr. Lo que suele pedir esta emoción es contárselo a alguien de confianza en vez de esconderlo.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "bien",
+   "energia": "media",
+   "impulso": [
+    "atacar"
+   ],
+   "juego": [
+    "logro",
+    "perdida"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "alegria",
+    "puntos": 7,
+    "pistas": [
+     "algo me salió bien"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 1,
+    "pistas": [
+     "me faltaba algo"
+    ]
+   }
+  ],
+  "sugerida": "Orgullo",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 3,
+   "n2": 8,
+   "familia": "alegria",
+   "matiz": "Orgullo",
+   "luego": "refugio"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí alegría (orgullo), 3 de 10. En el cuerpo no noté nada. Quería contestar o atacar, y lo que hice fue meterme en el trabajo, un libro o a correr. Lo que suele pedir esta emoción es compartirla con alguien.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "bien",
+   "energia": "media",
+   "impulso": [
+    "explicar"
+   ],
+   "juego": [
+    "falta",
+    "inaceptable"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "verguenza",
+    "puntos": 3,
+    "pistas": [
+     "explicarme",
+     "me pesaba algo mío"
+    ]
+   },
+   {
+    "familia": "rechazo",
+    "puntos": 1,
+    "pistas": [
+     "vi algo inaceptable"
+    ]
+   }
+  ],
+  "sugerida": "Culpa",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 4,
+   "n2": 3,
+   "familia": "verguenza",
+   "matiz": "Culpa",
+   "luego": "aun"
+  },
+  "frase": "Me llamó mi madre. Sentí vergüenza (culpa), 4 de 10. En el cuerpo no noté nada. Quería explicarme, y lo que hice fue nada todavía. Lo que suele pedir esta emoción es reconocerlo y reparar lo que se pueda.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "mezcla",
+   "energia": "alta",
+   "impulso": [
+    "huir"
+   ],
+   "juego": [
+    "altura",
+    "reflejo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "miedo",
+    "puntos": 10,
+    "pistas": [
+     "irme de allí",
+     "podía no estar a la altura",
+     "me reconocí en algo que no me gusta"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 4,
+    "pistas": [
+     "podía no estar a la altura",
+     "me reconocí en algo que no me gusta"
+    ]
+   },
+   {
+    "familia": "rechazo",
+    "puntos": 3,
+    "pistas": [
+     "irme de allí",
+     "me reconocí en algo que no me gusta"
+    ]
+   }
+  ],
+  "sugerida": "Inseguridad",
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 3,
+   "n2": 1,
+   "familia": "miedo",
+   "matiz": "Inseguridad",
+   "luego": "aisle"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí miedo (inseguridad), 3 de 10. En el cuerpo no noté nada. Quería irme de allí, y lo que hice fue aislarme. Lo que suele pedir esta emoción es decir en voz alta qué temo que pase.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "suelto"
+   ],
+   "tono": "bien",
+   "energia": "baja",
+   "impulso": [
+    "reparar",
+    "llorar"
+   ],
+   "juego": [
+    "inaceptable",
+    "visto"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "calma",
+    "puntos": 6,
+    "pistas": [
+     "el cuerpo suelto"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 4.5,
+    "pistas": [
+     "arreglarlo",
+     "me vieron como no quería"
+    ]
+   },
+   {
+    "familia": "alegria",
+    "puntos": 4,
+    "pistas": [
+     "el cuerpo suelto"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 4,
+   "n2": 0,
+   "familia": "calma",
+   "matiz": null,
+   "luego": "dije"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí calma, 4 de 10. Noté el cuerpo suelto. Quería arreglarlo y llorar o que me abrazaran, y lo que hice fue decirlo o pedir ayuda. Lo que suele pedir esta emoción es quedarme un momento en ella.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "estomago"
+   ],
+   "tono": "bien",
+   "energia": "alta",
+   "impulso": [
+    "juzgar",
+    "reparar"
+   ],
+   "juego": [
+    "falta"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "verguenza",
+    "puntos": 6,
+    "pistas": [
+     "un nudo en el estómago",
+     "juzgar a quien tenía delante",
+     "arreglarlo",
+     "me pesaba algo mío"
+    ]
+   },
+   {
+    "familia": "rechazo",
+    "puntos": 0.5,
+    "pistas": [
+     "un nudo en el estómago",
+     "juzgar a quien tenía delante"
+    ]
+   }
+  ],
+  "sugerida": "Culpa",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 10,
+   "n2": 7,
+   "familia": "verguenza",
+   "matiz": "Culpa",
+   "luego": "aun"
+  },
+  "frase": "Me llamó mi madre. Sentí vergüenza (culpa), 10 de 10. Noté un nudo en el estómago. Quería juzgar a quien tenía delante y arreglarlo, y lo que hice fue nada todavía. Lo que suele pedir esta emoción es reconocerlo y reparar lo que se pueda.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "peso"
+   ],
+   "tono": "mezcla",
+   "energia": "media",
+   "impulso": [
+    "celebrar"
+   ],
+   "juego": [
+    "injusto"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "enfado",
+    "puntos": 4,
+    "pistas": [
+     "me pareció injusto"
+    ]
+   },
+   {
+    "familia": "alegria",
+    "puntos": 3,
+    "pistas": [
+     "celebrarlo"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 2,
+    "pistas": [
+     "peso y cansancio"
+    ]
+   }
+  ],
+  "sugerida": "Agravio",
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 3,
+   "n2": 0,
+   "familia": "enfado",
+   "matiz": "Agravio",
+   "luego": "rapido"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí enfado (agravio), 3 de 10. Noté peso y cansancio. Quería celebrarlo, y lo que hice fue buscar un alivio rápido. Lo que suele pedir esta emoción es poner un límite o pedir algo concreto.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "cabeza",
+    "peso"
+   ],
+   "tono": "mezcla",
+   "energia": "alta",
+   "impulso": [
+    "huir"
+   ],
+   "juego": [
+    "reflejo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "miedo",
+    "puntos": 7,
+    "pistas": [
+     "la cabeza nublada",
+     "irme de allí",
+     "me reconocí en algo que no me gusta"
+    ]
+   },
+   {
+    "familia": "desconcierto",
+    "puntos": 3,
+    "pistas": [
+     "la cabeza nublada"
+    ]
+   },
+   {
+    "familia": "rechazo",
+    "puntos": 3,
+    "pistas": [
+     "irme de allí",
+     "me reconocí en algo que no me gusta"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 6,
+   "n2": 9,
+   "familia": "miedo",
+   "matiz": null,
+   "luego": "explique"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí miedo, 6 de 10. Noté la cabeza nublada y peso y cansancio. Quería irme de allí, y lo que hice fue explicarlo o analizarlo. Lo que suele pedir esta emoción es decir en voz alta qué temo que pase.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "estomago",
+    "pecho"
+   ],
+   "tono": "mal",
+   "energia": "alta",
+   "impulso": [
+    "reparar",
+    "atacar"
+   ],
+   "juego": [
+    "visto",
+    "bloqueo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "enfado",
+    "puntos": 9,
+    "pistas": [
+     "contestar o atacar",
+     "quería algo y no podía"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 9,
+    "pistas": [
+     "un nudo en el estómago",
+     "arreglarlo",
+     "me vieron como no quería"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 6,
+    "pistas": [
+     "un nudo en el estómago",
+     "presión en el pecho"
+    ]
+   }
+  ],
+  "sugerida": "Frustración",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 7,
+   "n2": 3,
+   "familia": "enfado",
+   "matiz": "Frustración",
+   "luego": "aisle"
+  },
+  "frase": "Me llamó mi madre. Sentí enfado (frustración), 7 de 10. Noté un nudo en el estómago y presión en el pecho. Quería arreglarlo y contestar o atacar, y lo que hice fue aislarme. Lo que suele pedir esta emoción es poner un límite o pedir algo concreto.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "bien",
+   "energia": "media",
+   "impulso": [
+    "parar"
+   ],
+   "juego": [
+    "altura"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "desconcierto",
+    "puntos": 2,
+    "pistas": [
+     "quedarme quieto"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 1,
+    "pistas": [
+     "podía no estar a la altura"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 1,
+   "n2": 4,
+   "familia": "desconcierto",
+   "matiz": null,
+   "luego": "calle"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí desconcierto, 1 de 10. En el cuerpo no noté nada. Quería quedarme quieto, y lo que hice fue callarme. Lo que suele pedir esta emoción es tiempo y una pregunta, antes que una explicación.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "arcada",
+    "piernas"
+   ],
+   "tono": "mezcla",
+   "energia": "alta",
+   "impulso": [
+    "huir"
+   ],
+   "juego": [
+    "perdida",
+    "inaceptable"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "rechazo",
+    "puntos": 7,
+    "pistas": [
+     "ganas de apartarme",
+     "irme de allí",
+     "vi algo inaceptable"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 5,
+    "pistas": [
+     "las piernas inquietas",
+     "irme de allí"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 4,
+    "pistas": [
+     "me faltaba algo"
+    ]
+   }
+  ],
+  "sugerida": "Desagrado",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 10,
+   "n2": 2,
+   "familia": "rechazo",
+   "matiz": "Desagrado",
+   "luego": "dije"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí rechazo (desagrado), 10 de 10. Noté ganas de apartarme y las piernas inquietas. Quería irme de allí, y lo que hice fue decirlo o pedir ayuda. Lo que suele pedir esta emoción es distancia de la conducta, sin despreciar a la persona.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "garganta",
+    "cabeza"
+   ],
+   "tono": "mezcla",
+   "energia": "baja",
+   "impulso": [
+    "atacar",
+    "celebrar"
+   ],
+   "juego": [
+    "solo",
+    "salvo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "tristeza",
+    "puntos": 7,
+    "pistas": [
+     "un nudo en la garganta",
+     "estaba solo con ello"
+    ]
+   },
+   {
+    "familia": "calma",
+    "puntos": 5,
+    "pistas": [
+     "me sentí acompañado"
+    ]
+   },
+   {
+    "familia": "alegria",
+    "puntos": 3,
+    "pistas": [
+     "celebrarlo"
+    ]
+   }
+  ],
+  "sugerida": "Soledad",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 2,
+   "n2": 6,
+   "familia": "tristeza",
+   "matiz": "Soledad",
+   "luego": "calle"
+  },
+  "frase": "Me llamó mi madre. Sentí tristeza (soledad), 2 de 10. Noté un nudo en la garganta y la cabeza nublada. Quería contestar o atacar y celebrarlo, y lo que hice fue callarme. Lo que suele pedir esta emoción es compañía y consuelo, sin prisa por arreglarlo.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "cara"
+   ],
+   "tono": "mal",
+   "energia": "alta",
+   "impulso": [
+    "reparar",
+    "atacar"
+   ],
+   "juego": [
+    "nose",
+    "inaceptable"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "enfado",
+    "puntos": 7.5,
+    "pistas": [
+     "calor en la cara",
+     "contestar o atacar",
+     "vi algo inaceptable"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 6,
+    "pistas": [
+     "calor en la cara",
+     "arreglarlo"
+    ]
+   },
+   {
+    "familia": "rechazo",
+    "puntos": 5,
+    "pistas": [
+     "vi algo inaceptable"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 4,
+   "n2": 4,
+   "familia": "enfado",
+   "matiz": null,
+   "luego": "explique"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí enfado, 4 de 10. Noté calor en la cara. Quería arreglarlo y contestar o atacar, y lo que hice fue explicarlo o analizarlo. Lo que suele pedir esta emoción es poner un límite o pedir algo concreto.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "peso"
+   ],
+   "tono": "mal",
+   "energia": "baja",
+   "impulso": [
+    "llorar"
+   ],
+   "juego": [
+    "reflejo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "tristeza",
+    "puntos": 7,
+    "pistas": [
+     "peso y cansancio",
+     "llorar o que me abrazaran"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 4.5,
+    "pistas": [
+     "me reconocí en algo que no me gusta"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 3,
+    "pistas": [
+     "me reconocí en algo que no me gusta"
+    ]
+   }
+  ],
+  "sugerida": null,
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 4,
+   "n2": 3,
+   "familia": "tristeza",
+   "matiz": null,
+   "luego": "dije"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí tristeza, 4 de 10. Noté peso y cansancio. Quería llorar o que me abrazaran, y lo que hice fue decirlo o pedir ayuda. Lo que suele pedir esta emoción es compañía y consuelo, sin prisa por arreglarlo.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "garganta"
+   ],
+   "tono": "mal",
+   "energia": "alta",
+   "impulso": [
+    "atacar"
+   ],
+   "juego": [
+    "falta"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "verguenza",
+    "puntos": 6,
+    "pistas": [
+     "un nudo en la garganta",
+     "me pesaba algo mío"
+    ]
+   },
+   {
+    "familia": "enfado",
+    "puntos": 5,
+    "pistas": [
+     "contestar o atacar"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 3,
+    "pistas": [
+     "un nudo en la garganta"
+    ]
+   }
+  ],
+  "sugerida": "Culpa",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 5,
+   "n2": 7,
+   "familia": "verguenza",
+   "matiz": "Culpa",
+   "luego": "vueltas"
+  },
+  "frase": "Me llamó mi madre. Sentí vergüenza (culpa), 5 de 10. Noté un nudo en la garganta. Quería contestar o atacar, y lo que hice fue darle vueltas. Lo que suele pedir esta emoción es reconocerlo y reparar lo que se pueda.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "estomago"
+   ],
+   "tono": "bien",
+   "energia": "baja",
+   "impulso": [
+    "llorar"
+   ],
+   "juego": [
+    "logro"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "alegria",
+    "puntos": 7,
+    "pistas": [
+     "algo me salió bien"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 1,
+    "pistas": [
+     "llorar o que me abrazaran"
+    ]
+   }
+  ],
+  "sugerida": "Orgullo",
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 8,
+   "n2": 8,
+   "familia": "alegria",
+   "matiz": "Orgullo",
+   "luego": "refugio"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí alegría (orgullo), 8 de 10. Noté un nudo en el estómago. Quería llorar o que me abrazaran, y lo que hice fue meterme en el trabajo, un libro o a correr. Lo que suele pedir esta emoción es compartirla con alguien.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "mal",
+   "energia": "alta",
+   "impulso": [
+    "reparar"
+   ],
+   "juego": [
+    "nose",
+    "falta"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "verguenza",
+    "puntos": 8,
+    "pistas": [
+     "arreglarlo",
+     "me pesaba algo mío"
+    ]
+   },
+   {
+    "familia": "desconcierto",
+    "puntos": 4,
+    "pistas": [
+     "no entendía qué pasaba"
+    ]
+   }
+  ],
+  "sugerida": "Culpa",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 1,
+   "n2": 5,
+   "familia": "verguenza",
+   "matiz": "Culpa",
+   "luego": "aisle"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí vergüenza (culpa), 1 de 10. En el cuerpo no noté nada. Quería arreglarlo, y lo que hice fue aislarme. Lo que suele pedir esta emoción es reconocerlo y reparar lo que se pueda.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "cara"
+   ],
+   "tono": "mal",
+   "energia": "alta",
+   "impulso": [
+    "parar",
+    "acercar"
+   ],
+   "juego": [
+    "bloqueo",
+    "altura"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "enfado",
+    "puntos": 7,
+    "pistas": [
+     "calor en la cara",
+     "quería algo y no podía"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 6,
+    "pistas": [
+     "podía no estar a la altura"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 4,
+    "pistas": [
+     "calor en la cara",
+     "podía no estar a la altura"
+    ]
+   }
+  ],
+  "sugerida": "Frustración",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 1,
+   "n2": 8,
+   "familia": "enfado",
+   "matiz": "Frustración",
+   "luego": "dije"
+  },
+  "frase": "Me llamó mi madre. Sentí enfado (frustración), 1 de 10. Noté calor en la cara. Quería quedarme quieto y acercarme, y lo que hice fue decirlo o pedir ayuda. Lo que suele pedir esta emoción es poner un límite o pedir algo concreto.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [],
+   "tono": "mezcla",
+   "energia": "alta",
+   "impulso": [
+    "reparar"
+   ],
+   "juego": [
+    "injusto"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "enfado",
+    "puntos": 5,
+    "pistas": [
+     "me pareció injusto"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 3,
+    "pistas": [
+     "arreglarlo"
+    ]
+   }
+  ],
+  "sugerida": "Agravio",
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 5,
+   "n2": 0,
+   "familia": "enfado",
+   "matiz": "Agravio",
+   "luego": "dije"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí enfado (agravio), 5 de 10. En el cuerpo no noté nada. Quería arreglarlo, y lo que hice fue decirlo o pedir ayuda. Lo que suele pedir esta emoción es poner un límite o pedir algo concreto.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "pecho"
+   ],
+   "tono": "mezcla",
+   "energia": "media",
+   "impulso": [
+    "reparar",
+    "atacar"
+   ],
+   "juego": [
+    "bloqueo",
+    "reflejo"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "enfado",
+    "puntos": 7,
+    "pistas": [
+     "contestar o atacar",
+     "quería algo y no podía"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 6,
+    "pistas": [
+     "arreglarlo",
+     "me reconocí en algo que no me gusta"
+    ]
+   },
+   {
+    "familia": "miedo",
+    "puntos": 4,
+    "pistas": [
+     "presión en el pecho",
+     "me reconocí en algo que no me gusta"
+    ]
+   }
+  ],
+  "sugerida": "Frustración",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 4,
+   "n2": 2,
+   "familia": "enfado",
+   "matiz": "Frustración",
+   "luego": "aisle"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí enfado (frustración), 4 de 10. Noté presión en el pecho. Quería arreglarlo y contestar o atacar, y lo que hice fue aislarme. Lo que suele pedir esta emoción es poner un límite o pedir algo concreto.",
+  "urgente": false
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "suelto"
+   ],
+   "tono": "mezcla",
+   "energia": "media",
+   "impulso": [
+    "juzgar",
+    "llorar"
+   ],
+   "juego": [
+    "reflejo",
+    "logro"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "alegria",
+    "puntos": 5,
+    "pistas": [
+     "el cuerpo suelto",
+     "algo me salió bien"
+    ]
+   },
+   {
+    "familia": "rechazo",
+    "puntos": 4.5,
+    "pistas": [
+     "juzgar a quien tenía delante",
+     "me reconocí en algo que no me gusta"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 4,
+    "pistas": [
+     "juzgar a quien tenía delante",
+     "me reconocí en algo que no me gusta"
+    ]
+   }
+  ],
+  "sugerida": "Orgullo",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 6,
+   "n2": 9,
+   "familia": "alegria",
+   "matiz": "Orgullo",
+   "luego": "dije"
+  },
+  "frase": "Me llamó mi madre. Sentí alegría (orgullo), 6 de 10. Noté el cuerpo suelto. Quería juzgar a quien tenía delante y llorar o que me abrazaran, y lo que hice fue decirlo o pedir ayuda. Lo que suele pedir esta emoción es compartirla con alguien.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "garganta",
+    "cabeza"
+   ],
+   "tono": "bien",
+   "energia": "media",
+   "impulso": [
+    "esconder"
+   ],
+   "juego": [
+    "nose"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "desconcierto",
+    "puntos": 6,
+    "pistas": [
+     "la cabeza nublada",
+     "no entendía qué pasaba"
+    ]
+   },
+   {
+    "familia": "verguenza",
+    "puntos": 1,
+    "pistas": [
+     "un nudo en la garganta",
+     "esconderme"
+    ]
+   }
+  ],
+  "sugerida": "Confusión",
+  "registro": {
+   "hecho": "Me preguntaron en grupo y perdí el hilo",
+   "n": 4,
+   "n2": 9,
+   "familia": "desconcierto",
+   "matiz": "Confusión",
+   "luego": "refugio"
+  },
+  "frase": "Me preguntaron en grupo y perdí el hilo. Sentí desconcierto (confusión), 4 de 10. Noté un nudo en la garganta y la cabeza nublada. Quería esconderme, y lo que hice fue meterme en el trabajo, un libro o a correr. Lo que suele pedir esta emoción es tiempo y una pregunta, antes que una explicación.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "suelto",
+    "piernas"
+   ],
+   "tono": "bien",
+   "energia": "alta",
+   "impulso": [
+    "aliviar"
+   ],
+   "juego": [
+    "perdida",
+    "logro"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "alegria",
+    "puntos": 10,
+    "pistas": [
+     "el cuerpo suelto",
+     "las piernas inquietas",
+     "algo me salió bien"
+    ]
+   },
+   {
+    "familia": "calma",
+    "puntos": 5,
+    "pistas": [
+     "el cuerpo suelto"
+    ]
+   },
+   {
+    "familia": "tristeza",
+    "puntos": 2,
+    "pistas": [
+     "aliviarme rápido",
+     "me faltaba algo"
+    ]
+   }
+  ],
+  "sugerida": "Orgullo",
+  "registro": {
+   "hecho": "Discutí con mi hermano por la cena. ",
+   "n": 10,
+   "n2": 2,
+   "familia": "alegria",
+   "matiz": "Orgullo",
+   "luego": "rapido"
+  },
+  "frase": "Discutí con mi hermano por la cena. Sentí alegría (orgullo), 10 de 10. Noté el cuerpo suelto y las piernas inquietas. Quería aliviarme rápido, y lo que hice fue buscar un alivio rápido. Lo que suele pedir esta emoción es compartirla con alguien.",
+  "urgente": true
+ },
+ {
+  "pistas": {
+   "cuerpo": [
+    "arcada"
+   ],
+   "tono": "mezcla",
+   "energia": "media",
+   "impulso": [
+    "huir",
+    "explicar"
+   ],
+   "juego": [
+    "injusto",
+    "altura"
+   ]
+  },
+  "rank": [
+   {
+    "familia": "miedo",
+    "puntos": 8.5,
+    "pistas": [
+     "irme de allí",
+     "explicarme",
+     "podía no estar a la altura"
+    ]
+   },
+   {
+    "familia": "enfado",
+    "puntos": 4,
+    "pistas": [
+     "me pareció injusto"
+    ]
+   },
+   {
+    "familia": "rechazo",
+    "puntos": 3,
+    "pistas": [
+     "ganas de apartarme",
+     "irme de allí"
+    ]
+   }
+  ],
+  "sugerida": "Inseguridad",
+  "registro": {
+   "hecho": "Me llamó mi madre",
+   "n": 10,
+   "n2": 3,
+   "familia": "miedo",
+   "matiz": "Inseguridad",
+   "luego": "rapido"
+  },
+  "frase": "Me llamó mi madre. Sentí miedo (inseguridad), 10 de 10. Noté ganas de apartarme. Quería irme de allí y explicarme, y lo que hice fue buscar un alivio rápido. Lo que suele pedir esta emoción es decir en voz alta qué temo que pase.",
+  "urgente": true
+ }
+]

@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+
+@theme {
+  --font-sans: Figtree, system-ui, sans-serif;
+  --font-display: Gabarito, Figtree, sans-serif;
+
+  --color-berenjena: #33133b;
+  --color-amarillo: #ffd23f;
+  --color-tinta: #2a1230;
+  --color-aviso: #ffe9a8;
+
+  /* Colores que cambian con el modo claro u oscuro del sistema. */
+  --color-fondo: light-dark(#ffffff, #1a0f1d);
+  --color-texto: light-dark(#2a1230, #f6ecf7);
+  --color-suave: light-dark(#6a5570, #c3b0c8);
+  --color-linea: light-dark(#dccfe0, #4a3350);
+  --color-relleno: light-dark(#f5eef7, #2a1a2f);
+  --color-progreso: light-dark(#33133b, #ffd23f);
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  @apply bg-fondo font-sans text-[16px] leading-normal text-texto;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  @apply font-display leading-tight text-balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-amarillo);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
