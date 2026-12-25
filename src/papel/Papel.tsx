@@ -51,7 +51,7 @@ export function Papel({ onCerrar }: { onCerrar: () => void }) {
       className="mx-auto mt-auto mb-0 w-full max-w-[620px] rounded-t-3xl bg-fondo text-texto backdrop:bg-black/55"
     >
       <div className="grid gap-4 px-4.5 pt-7 pb-6">
-        <h2 id={id} className="text-titulo">
+        <h2 id={id} className="pr-12 text-titulo">
           La rueda, en papel
         </h2>
         <p>Una hoja con más de cien palabras para nombrar lo que sientes. Imprímela, tenla a la vista o llévala al grupo.</p>
@@ -70,10 +70,11 @@ export function Papel({ onCerrar }: { onCerrar: () => void }) {
           )}
         </div>
         {error && <p role="alert">No se ha podido compartir la hoja. Vuelve a intentarlo.</p>}
-        <button type="button" className={botonSecundario} onClick={onCerrar}>
-          Ahora no
-        </button>
       </div>
+      {/* Al final, para que el foco empiece en la acción principal. */}
+      <button type="button" aria-label="Cerrar" className="absolute top-4 right-4 grid size-12 place-items-center rounded-full bg-relleno" onClick={onCerrar}>
+        <Icono trazo="M6 6l12 12M18 6 6 18" />
+      </button>
     </dialog>
   )
 }
