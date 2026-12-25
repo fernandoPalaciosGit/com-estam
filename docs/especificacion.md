@@ -19,6 +19,8 @@
 | 2026-12-25 | El aviso de pedir ayuda por intensidad alta ya no salta con calma o alegría. Sí salta siempre que hay alivio rápido. |
 | 2026-12-25 | Hoja en PDF desde el centro de la rueda. Es un archivo estático que genera `scripts/generar-hoja.mjs`. |
 | 2026-12-25 | La hoja ofrece «Descargar» y «Compartir» por separado. Desde la pantalla de inicio del iPhone solo hay «Guardar o compartir»: allí una descarga deja una vista previa sin botón de volver. |
+| 2026-12-25 | Cada pantalla y cada paso del registro ocupa una entrada del historial (`src/navegacion/`): atrás, adelante y los gestos del móvil recorren la app sin perder lo escrito. Se vuelve con la flecha de arriba a la izquierda o deslizando a la derecha; desaparecen el botón «Rueda» y el «Atrás» de abajo. |
+| 2026-12-25 | Las direcciones van tras `#` y solo dicen la pantalla, nunca la emoción ni el momento: no llegan al servidor ni al historial sincronizado del navegador. |
 
 **Com estam?** es una web app de registro emocional para un grupo familiar, hecha con React, TypeScript, Tailwind, Vite, Vitest y pnpm.
 

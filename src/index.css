@@ -27,6 +27,11 @@
   --color-sobre-accion: light-dark(#ffffff, #2a1230);
 }
 
+html {
+  /* La cabecera es fija: lo que recibe el foco no debe quedar debajo. */
+  scroll-padding-top: 72px;
+}
+
 :root {
   color-scheme: light dark;
 }

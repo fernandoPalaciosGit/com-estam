@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import type { Dispatch, SetStateAction } from 'react'
 import { FAMILIAS } from '../data/emociones'
 import { describirCambio, efectos, fechaCorta, exportarTexto, MINIMO_PATRONES, recuento, ultimaSemana } from '../domain/diario'
 import { frase, nombreEmocion } from '../domain/emocion'
@@ -11,6 +11,8 @@ export function Diario({
   registros,
   cargando,
   error,
+  abiertos,
+  setAbiertos,
   onEmpezar,
   onEditar,
   onBorrar,
@@ -20,14 +22,15 @@ export function Diario({
   registros: Registro[]
   cargando: boolean
   error: string | null
+  /** Momentos desplegados. Vive fuera para encontrarlos igual al volver. */
+  abiertos: Set<string>
+  setAbiertos: Dispatch<SetStateAction<Set<string>>>
   onEmpezar: () => void
   onEditar: (r: Registro) => void
   onBorrar: (r: Registro) => void
   onCopiar: (t: string) => void
   onAvisar: (t: string) => void
 }) {
-  const [abiertos, setAbiertos] = useState<Set<string>>(new Set())
-
   if (!registros.length) {
     if (cargando) return <p className="mx-auto max-w-[620px] px-4.5 pt-6">Cargando tu diario…</p>
     return (

@@ -11,4 +11,7 @@ HTMLDialogElement.prototype.close ??= function () {
   this.open = false
 }
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  history.replaceState(null, '', '/')
+})

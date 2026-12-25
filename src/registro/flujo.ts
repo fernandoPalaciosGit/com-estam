@@ -72,7 +72,11 @@ export type Accion =
   | { tipo: 'matiz'; matiz: string | null }
   | { tipo: 'cuando'; valor: string }
   | { tipo: 'siguiente' }
-  | { tipo: 'anterior' }
+  | { tipo: 'ir'; paso: number }
+
+/** No hay nada que conservar: se abrió el registro y no se contestó. */
+export const estaVacio = ({ borrador: b }: EstadoFlujo) =>
+  !b.id && !b.hecho.trim() && !b.cuerpo.length && !b.tono && !b.energia && !b.impulso.length && !b.juego.length
 
 /** La elección actual es la misma que se señaló al principio. */
 export const esIntuicion = (b: Borrador) =>
@@ -125,8 +129,12 @@ export function flujo(estado: EstadoFlujo, accion: Accion): EstadoFlujo {
       return con({ matiz: accion.matiz })
     case 'cuando':
       return con({ cuando: accion.valor })
-    case 'anterior':
-      return { ...estado, paso: Math.max(0, estado.paso - 1) }
+    case 'ir': {
+      if (accion.paso <= estado.paso) return { ...estado, paso: Math.max(0, accion.paso) }
+      // Hacia delante se pasa por cada paso: si algo ha cambiado, la propuesta se recalcula.
+      const e = flujo(estado, { tipo: 'siguiente' })
+      return e.paso === estado.paso ? estado : flujo(e, accion)
+    }
     case 'siguiente': {
       if (!puedeSeguir(estado) || estado.paso >= ULTIMO_PASO) return estado
       let borrador = b

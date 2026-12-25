@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import App from './App'
@@ -63,7 +63,7 @@ describe('App', () => {
     expect(enlace).toHaveAttribute('href', '/rueda-de-las-emociones.pdf')
     expect(enlace).toHaveAttribute('download')
     await u.click(screen.getByRole('button', { name: 'Ahora no' }))
-    expect(screen.queryByRole('link', { name: 'Descargar' })).not.toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByRole('link', { name: 'Descargar' })).not.toBeInTheDocument())
   })
 
   it('avisa de que el hecho se ha convertido en explicación', async () => {
@@ -82,6 +82,8 @@ describe('App', () => {
     await u.type(screen.getByRole('textbox', { name: 'Qué pasó' }), 'Llegué tarde')
     await u.click(screen.getByRole('button', { name: 'Seguir' }))
     unmount()
+    // Otra visita, desde la dirección de siempre.
+    history.replaceState(null, '', '/')
 
     render(<App repo={r} />)
     expect(await screen.findByRole('button', { name: 'Seguir con el registro' })).toBeInTheDocument()

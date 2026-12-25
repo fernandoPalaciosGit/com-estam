@@ -5,7 +5,7 @@ import { esNarrativa, proponer } from '../domain/emocion'
 import { definicion } from '../rueda/definicion'
 import { PanelDefinicion } from '../rueda/PanelDefinicion'
 import { Rueda } from '../rueda/Rueda'
-import { avisoCaja, botonPrincipal, botonSecundario, campo } from '../ui/estilos'
+import { avisoCaja, botonPrincipal, campo } from '../ui/estilos'
 import { esIntuicion, flujo, MAXIMOS, PASOS, puedeSeguir, ULTIMO_PASO, type Accion, type EstadoFlujo } from './flujo'
 import { Intensidad, Opciones } from './Opciones'
 
@@ -18,12 +18,12 @@ const ahoraLocal = () => {
 export function Registro({
   estado,
   onCambiar,
-  onCancelar,
+  onSeguir,
   onTerminar,
 }: {
   estado: EstadoFlujo
   onCambiar: (e: EstadoFlujo) => void
-  onCancelar: () => void
+  onSeguir: () => void
   onTerminar: (e: EstadoFlujo) => void
 }) {
   const { paso, borrador: b } = estado
@@ -184,15 +184,12 @@ export function Registro({
       </h2>
       {cuerpo}
       {/* Siempre a mano, aunque la lista de opciones sea larga. */}
-      <div className="sticky bottom-0 -mx-4.5 grid grid-cols-[auto_1fr] gap-2.5 bg-fondo px-4.5 pt-3 pb-4">
-        <button type="button" className={botonSecundario} onClick={() => (paso ? hacer({ tipo: 'anterior' }) : onCancelar())}>
-          {paso ? 'Atrás' : 'Cancelar'}
-        </button>
+      <div className="sticky bottom-0 -mx-4.5 bg-fondo px-4.5 pt-3 pb-4">
         <button
           type="button"
           className={botonPrincipal}
           disabled={!ok}
-          onClick={() => (paso === ULTIMO_PASO ? onTerminar(estado) : hacer({ tipo: 'siguiente' }))}
+          onClick={() => (paso === ULTIMO_PASO ? onTerminar(estado) : onSeguir())}
         >
           {siguiente}
         </button>

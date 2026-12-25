@@ -1,58 +1,114 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { FamiliaId } from './data/emociones'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { Registro as TRegistro } from './domain/registro'
 import { Diario } from './diario/Diario'
 import { diarioLocal, pedirPersistencia, type DiarioRepo } from './diario/repo'
 import { useDiario } from './diario/useDiario'
-import { cerrar, iniciar, type EstadoFlujo } from './registro/flujo'
+import { cerrar, estaVacio, flujo as avanzar, iniciar, type EstadoFlujo } from './registro/flujo'
 import { AvisoAyuda, Cadena, FraseParaDecir, Nombre } from './registro/Proceso'
 import { Registro } from './registro/Registro'
+import { INICIO, type Ruta } from './navegacion/ruta'
+import { useDeslizarAtras } from './navegacion/useDeslizarAtras'
+import { useRuta } from './navegacion/useRuta'
 import { Papel } from './papel/Papel'
 import { definicion } from './rueda/definicion'
 import { PanelDefinicion } from './rueda/PanelDefinicion'
 import { Rueda } from './rueda/Rueda'
 import { Aviso, type AvisoDatos } from './ui/Aviso'
+import { Cabecera } from './ui/Cabecera'
 import { botonClaro, botonSecundario } from './ui/estilos'
 
-type Vista = 'rueda' | 'registro' | 'hecho' | 'diario'
+const TITULOS = { rueda: 'Què tens?', hoja: 'Què tens?', registro: 'Nuevo momento', hecho: 'Tu momento', diario: 'Diario' } as const
 
 export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
   const repo = useMemo(() => repoInicial ?? diarioLocal(), [repoInicial])
   const diario = useDiario(repo)
-  const [vista, setVista] = useState<Vista>('rueda')
   const [flujo, setFlujo] = useState<EstadoFlujo | null>(null)
-  const [guardado, setGuardado] = useState<TRegistro | null>(null)
+  const flujoActual = useRef(flujo)
   const [aviso, setAviso] = useState<AvisoDatos | null>(null)
-  const [inicio, setInicio] = useState<{ familia: FamiliaId | null; palabra: string | null }>({ familia: null, palabra: null })
-  const [papel, setPapel] = useState(false)
+  const [abiertos, setAbiertos] = useState<Set<string>>(new Set())
   const cerrarAviso = useCallback(() => setAviso(null), [])
 
+  const cambiarFlujo = useCallback(
+    (e: EstadoFlujo | null) => {
+      flujoActual.current = e
+      setFlujo(e)
+      void repo.guardarBorrador(e)
+    },
+    [repo],
+  )
+
+  // Al moverse por el historial, el registro va al paso de esa entrada con todo lo contestado.
+  const alLlegar = useCallback(
+    (r: Ruta) => {
+      if (r.vista !== 'registro') return true
+      const e = flujoActual.current && avanzar(flujoActual.current, { tipo: 'ir', paso: r.paso })
+      if (e?.paso !== r.paso) return false
+      cambiarFlujo(e)
+      return true
+    },
+    [cambiarFlujo],
+  )
+  const { ruta, abrir, reemplazar, volver, salirDelRegistro } = useRuta(alLlegar)
+  const { vista } = ruta
+
+  // Al cargar: se recupera el borrador y, si se recargó en medio de un registro, su paso.
+  const rutaInicial = useRef(ruta)
   useEffect(() => {
+    let vivo = true
     void pedirPersistencia()
-    repo.leerBorrador().then((b) => b && setFlujo(b), () => {})
-  }, [repo])
+    repo
+      .leerBorrador()
+      .catch(() => null)
+      .then((b) => {
+        if (!vivo || flujoActual.current) return
+        flujoActual.current = b
+        setFlujo(b)
+        const r = rutaInicial.current
+        if (r.vista === 'registro' && !alLlegar(r)) reemplazar(b ? { vista: 'registro', paso: b.paso } : INICIO)
+      })
+    return () => {
+      vivo = false
+    }
+  }, [repo, alLlegar, reemplazar])
 
-  const cambiarFlujo = (e: EstadoFlujo | null) => {
-    setFlujo(e)
-    void repo.guardarBorrador(e)
+  useEffect(() => {
+    document.title = vista === 'rueda' || vista === 'hoja' ? 'Com estam?' : `${TITULOS[vista]} · Com estam?`
+  }, [vista])
+
+  const inicio = ruta.vista === 'rueda' ? ruta : INICIO
+  const pendiente = !!flujo && !estaVacio(flujo)
+
+  /** Una entrada por paso, para poder volver desde donde se dejó hasta el primero. */
+  const abrirRegistro = (e: EstadoFlujo) => {
+    cambiarFlujo(e)
+    for (let paso = 0; paso <= e.paso; paso++) abrir({ vista: 'registro', paso })
   }
 
-  const ir = (v: Vista) => {
-    setVista(v)
-    scrollTo(0, 0)
-  }
-
-  const empezar = () => {
+  const empezar = () =>
     // Lo señalado en la rueda no se pierde: se contrasta con las pistas al ponerle nombre.
-    if (!flujo) cambiarFlujo(iniciar(undefined, vista === 'rueda' && inicio.familia ? { familia: inicio.familia, matiz: inicio.palabra } : undefined))
-    ir('registro')
+    abrirRegistro(pendiente ? flujo : iniciar(undefined, inicio.familia ? { familia: inicio.familia, matiz: inicio.palabra } : undefined))
+
+  const seguir = () => {
+    const e = avanzar(flujo!, { tipo: 'siguiente' })
+    if (e.paso === flujo!.paso) return
+    cambiarFlujo(e)
+    abrir({ vista: 'registro', paso: e.paso })
+  }
+
+  const descartar = () => {
+    const e = flujo!
+    cambiarFlujo(null)
+    salirDelRegistro()
+    setAviso({
+      texto: e.borrador.id ? 'Cambios descartados' : 'Registro descartado',
+      accion: { etiqueta: 'Deshacer', hacer: () => abrirRegistro(e) },
+    })
   }
 
   const terminar = async (e: EstadoFlujo) => {
     const r = cerrar(e.borrador, Date.now(), () => crypto.randomUUID())
-    setGuardado(r)
+    salirDelRegistro({ vista: 'hecho', id: r.id })
     cambiarFlujo(null)
-    ir('hecho')
     try {
       await diario.guardar(r)
     } catch {
@@ -79,44 +135,42 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
   }
 
   const d = definicion(inicio.familia, inicio.palabra)
-  const navegacion = (v: 'rueda' | 'diario', texto: string) => (
-    <button
-      type="button"
-      aria-current={vista === v}
-      onClick={() => ir(v)}
-      className="min-h-11 rounded-xl px-3.5 py-2 font-semibold text-lila aria-[current=true]:bg-white aria-[current=true]:text-berenjena"
-    >
-      {texto}
-    </button>
-  )
+  const guardado = ruta.vista === 'hecho' && diario.registros.find((r) => r.id === ruta.id)
+  const enPortada = vista === 'hoja' || (vista === 'rueda' && !inicio.familia)
+  const atras = enPortada ? undefined : volver
+  const deslizar = useDeslizarAtras(atras)
+  const accionCabecera = 'min-h-11 rounded-xl px-3.5 py-2 font-semibold text-lila'
 
   return (
     <>
-      <header className="bg-berenjena text-white">
-        <div className="mx-auto flex max-w-[620px] items-center justify-between gap-3 px-4.5 pt-3.5 pb-2.5">
-          <h1 className="text-2xl">Què tens?</h1>
-          <nav aria-label="Secciones" className="flex gap-1">
-            {navegacion('rueda', 'Rueda')}
-            {navegacion('diario', 'Diario')}
-          </nav>
-        </div>
-      </header>
+      <Cabecera titulo={vista === 'registro' && flujo?.borrador.id ? 'Editar momento' : TITULOS[vista]} onVolver={atras}>
+        {(vista === 'rueda' || vista === 'hoja') && (
+          <button type="button" className={accionCabecera} onClick={() => abrir({ vista: 'diario' })}>
+            Diario
+          </button>
+        )}
+        {vista === 'registro' && pendiente && (
+          <button type="button" className={accionCabecera} onClick={descartar}>
+            {flujo.borrador.id ? 'Cancelar' : 'Descartar'}
+          </button>
+        )}
+      </Cabecera>
 
-      <main>
-        {vista === 'rueda' && (
+      <main {...deslizar} className="touch-pan-y touch-pinch-zoom">
+        {(vista === 'rueda' || vista === 'hoja') && (
           <section>
             <div className="bg-berenjena px-1.5 pt-1 pb-6.5 text-white">
               <Rueda
                 familia={inicio.familia}
                 palabra={inicio.palabra}
-                onFamilia={(familia) => setInicio({ familia, palabra: null })}
-                onPalabra={(palabra) => setInicio((s) => ({ ...s, palabra }))}
-                onHoja={() => setPapel(true)}
+                onFamilia={(familia) => (familia ? abrir({ vista: 'rueda', familia, palabra: null }) : volver())}
+                onPalabra={(palabra) => reemplazar({ ...inicio, palabra })}
+                onHoja={() => abrir({ vista: 'hoja' })}
               />
               <PanelDefinicion d={d} />
               <div className="mx-auto mt-3.5 max-w-[430px] px-4.5">
                 <button type="button" className={botonClaro} onClick={empezar}>
-                  {flujo ? 'Seguir con el registro' : inicio.familia ? `Registrar un momento de ${d.titulo.toLowerCase()}` : 'Registrar un momento'}
+                  {pendiente ? 'Seguir con el registro' : inicio.familia ? `Registrar un momento de ${d.titulo.toLowerCase()}` : 'Registrar un momento'}
                 </button>
               </div>
             </div>
@@ -138,35 +192,35 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
           <Registro
             estado={flujo}
             onCambiar={cambiarFlujo}
-            onCancelar={() => {
-              cambiarFlujo(null)
-              ir('rueda')
-            }}
+            onSeguir={seguir}
             onTerminar={terminar}
           />
         )}
 
-        {vista === 'hecho' && guardado && (
+        {guardado && (
           <section className="mx-auto grid max-w-[620px] gap-4.5 px-4.5 pt-4.5 pb-10">
             <Nombre r={guardado} />
             <AvisoAyuda r={guardado} />
             <FraseParaDecir r={guardado} onCopiar={copiar} />
             <h3 className="mt-2 text-guia">Así fue el proceso</h3>
             <Cadena r={guardado} />
-            <button type="button" className={botonSecundario} onClick={() => ir('diario')}>
+            <button type="button" className={botonSecundario} onClick={() => abrir({ vista: 'diario' })}>
               Ir al diario
             </button>
           </section>
         )}
 
+        {vista === 'hecho' && !guardado && !diario.cargando && (
+          <p className="mx-auto max-w-[620px] px-4.5 pt-6">Este momento ya no está en tu diario.</p>
+        )}
+
         {vista === 'diario' && (
           <Diario
             {...diario}
+            abiertos={abiertos}
+            setAbiertos={setAbiertos}
             onEmpezar={empezar}
-            onEditar={(r) => {
-              cambiarFlujo(iniciar(r))
-              ir('registro')
-            }}
+            onEditar={(r) => abrirRegistro(iniciar(r))}
             onBorrar={borrar}
             onCopiar={copiar}
             onAvisar={(texto) => setAviso({ texto })}
@@ -174,7 +228,7 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
         )}
       </main>
 
-      {papel && <Papel onCerrar={() => setPapel(false)} />}
+      {vista === 'hoja' && <Papel onCerrar={volver} />}
       <Aviso aviso={aviso} onCerrar={cerrarAviso} />
     </>
   )
