@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { FAMILIAS, FAMILIAS_IDS } from './emociones'
-import { PREGUNTAS } from './preguntas'
+import { HOJA } from './hoja'
+import { ordenar, PREGUNTAS } from './preguntas'
 
 describe('datos de la rueda', () => {
   it('tiene 8 familias con 3 ramas y 2 matices por rama', () => {
@@ -18,6 +19,23 @@ describe('datos de la rueda', () => {
       ...f.ramas.flatMap((r) => [r.nombre, ...r.matices]),
     ])
     expect(new Set(palabras).size).toBe(palabras.length)
+  })
+})
+
+describe('hoja de papel', () => {
+  const palabras = HOJA.flatMap((s) => s.ramas.flat())
+
+  it('tiene 6 emociones, 36 ramas que cierran el círculo y 72 matices', () => {
+    expect(HOJA).toHaveLength(6)
+    expect(HOJA.flatMap((s) => s.ramas)).toHaveLength(36)
+    expect(new Set(palabras).size).toBe(36 * 3)
+  })
+
+  it('la rueda solo cita palabras que están en la hoja, y cada una en un sitio', () => {
+    const citadas = Object.values(FAMILIAS).flatMap((f) => f.ramas.flatMap((r) => r.hoja))
+    const enHoja = palabras.map((p) => p.toLowerCase())
+    for (const c of citadas) expect(enHoja).toContain(c)
+    expect(new Set(citadas).size).toBe(citadas.length)
   })
 })
 
@@ -40,6 +58,11 @@ describe('preguntas', () => {
 
   it('cada «qué estaba en juego» sugiere una rama válida', () => {
     for (const o of PREGUNTAS.juego) expect([0, 1, 2]).toContain(o.rama)
+  })
+
+  it('con una sensación agradable, lo agradable va primero', () => {
+    expect(ordenar(PREGUNTAS.juego, 'bien').slice(0, 2).map((o) => o.id)).toEqual(['logro', 'salvo'])
+    expect(ordenar(PREGUNTAS.juego, 'mal')).toBe(PREGUNTAS.juego)
   })
 
   it('«qué hice después» no pesa en el diagnóstico', () => {

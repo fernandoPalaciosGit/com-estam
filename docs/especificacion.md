@@ -13,6 +13,11 @@
 | 2026-12-15 | Exportación del diario en texto legible (Markdown, sin cifrar), con aviso de dónde guardarlo. No hay exportación cifrada: la copia de seguridad es la sincronización con la clave de recuperación. |
 | 2026-12-25 | La fase 1 se publica en `comestam.estoyenello.app` como web estática. El origen no debe cambiar: IndexedDB y las passkeys quedan ligados a él. |
 | 2026-12-15 | Persistencia y autenticación: Cloudflare (Pages + Workers + D1) con passkeys. La passkey (extensión PRF) deriva la clave que cifra el diario en el cliente; el servidor solo guarda blobs cifrados. Sustituye a Supabase en la arquitectura. |
+| 2026-12-25 | Vocabulario contrastado con la hoja de papel (`src/data/hoja.ts`). Se mantienen las 8 familias, para no romper registros guardados, y cada rama cita las palabras equivalentes de la hoja. Se quedan fuera de la app las que no nombran una emoción (p. ej. «introvertido») o parecen mala traducción («abstinencia»). |
+| 2026-12-25 | El color queda reservado para las emociones: botones y opciones elegidas van en berenjena o blanco, nunca en amarillo (es el de Alegría). Escala de letra: 15, 17, 21 y 30. |
+| 2026-12-25 | Lo señalado en la rueda antes de registrar se conserva y se contrasta con las pistas en «Ponle nombre». Va por delante de la propuesta de la app. |
+| 2026-12-25 | El aviso de pedir ayuda por intensidad alta ya no salta con calma o alegría. Sí salta siempre que hay alivio rápido. |
+| 2026-12-25 | Hoja en PDF desde el centro de la rueda. Es un archivo estático que genera `scripts/generar-hoja.mjs`. |
 
 **Com estam?** es una web app de registro emocional para un grupo familiar, hecha con React, TypeScript, Tailwind, Vite, Vitest y pnpm.
 

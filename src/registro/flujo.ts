@@ -22,6 +22,13 @@ export type Borrador = Omit<Registro, 'id' | 'ts' | 'n2'> & {
   n2: number | null
   /** Valor de datetime-local; vacío = ahora. */
   cuando: string
+  /** Lo que se señaló en la rueda antes de empezar, para contrastarlo con las pistas. */
+  intuicion?: Intuicion
+}
+
+export interface Intuicion {
+  familia: FamiliaId
+  matiz: string | null
 }
 
 export interface EstadoFlujo {
@@ -44,9 +51,9 @@ export const borradorVacio = (): Borrador => ({
   cuando: '',
 })
 
-export const iniciar = (r?: Registro): EstadoFlujo => ({
+export const iniciar = (r?: Registro, intuicion?: Intuicion): EstadoFlujo => ({
   paso: 0,
-  borrador: r ? { ...structuredClone(r), cuando: '' } : borradorVacio(),
+  borrador: r ? { ...structuredClone(r), cuando: '' } : { ...borradorVacio(), ...(intuicion && { intuicion }) },
 })
 
 type Multiple = 'cuerpo' | 'impulso' | 'juego'
@@ -60,11 +67,16 @@ export type Accion =
   | { tipo: 'elegir'; pregunta: Simple; id: string }
   | { tipo: 'intensidad'; campo: 'n' | 'n2'; valor: number }
   | { tipo: 'candidata'; familia: FamiliaId }
+  | { tipo: 'intuicion' }
   | { tipo: 'familia'; familia: FamiliaId | null }
   | { tipo: 'matiz'; matiz: string | null }
   | { tipo: 'cuando'; valor: string }
   | { tipo: 'siguiente' }
   | { tipo: 'anterior' }
+
+/** La elección actual es la misma que se señaló al principio. */
+export const esIntuicion = (b: Borrador) =>
+  !!b.intuicion && b.familia === b.intuicion.familia && b.matiz === b.intuicion.matiz
 
 export function puedeSeguir({ paso, borrador: b }: EstadoFlujo): boolean {
   switch (paso) {
@@ -105,6 +117,8 @@ export function flujo(estado: EstadoFlujo, accion: Accion): EstadoFlujo {
       return con({ [accion.campo]: Math.max(0, Math.min(10, Math.round(accion.valor))) })
     case 'candidata':
       return con({ familia: accion.familia, matiz: sugerirRama(b.juego, accion.familia) })
+    case 'intuicion':
+      return b.intuicion ? con(b.intuicion) : estado
     case 'familia':
       return con({ familia: accion.familia, matiz: null })
     case 'matiz':
@@ -120,7 +134,9 @@ export function flujo(estado: EstadoFlujo, accion: Accion): EstadoFlujo {
         // Al llegar a «Ponle nombre», preselecciona la mejor candidata si la elección
         // anterior ya no está entre las propuestas o no tenía matiz.
         const propuestas = proponer(b)
-        if (!propuestas.some((p) => p.familia === b.familia) || !b.matiz) {
+        // Lo que la persona señaló al principio va por delante de la propuesta de la app.
+        if (b.intuicion && !b.familia) borrador = { ...b, ...b.intuicion }
+        else if (!esIntuicion(b) && (!propuestas.some((p) => p.familia === b.familia) || !b.matiz)) {
           const familia = propuestas[0]?.familia ?? null
           borrador = { ...b, familia, matiz: familia ? sugerirRama(b.juego, familia) : null }
         }
@@ -132,7 +148,7 @@ export function flujo(estado: EstadoFlujo, accion: Accion): EstadoFlujo {
 
 /** Convierte el borrador terminado en un registro para guardar. */
 export function cerrar(b: Borrador, ahora: number, nuevoId: () => string): Registro {
-  const { cuando, ...resto } = b
+  const { cuando, intuicion: _, ...resto } = b
   const t = cuando ? new Date(cuando).getTime() : NaN
   return {
     ...resto,

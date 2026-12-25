@@ -32,7 +32,7 @@ export function Diario({
     if (cargando) return <p className="mx-auto max-w-[620px] px-4.5 pt-6">Cargando tu diario…</p>
     return (
       <section className="mx-auto grid max-w-[620px] gap-3.5 px-4.5 pt-6">
-        <h2 className="text-[30px]">{error ? 'Diario sin conexión' : 'Aún no hay momentos'}</h2>
+        <h2 className="text-titulo">{error ? 'Diario sin conexión' : 'Aún no hay momentos'}</h2>
         <p>
           {error ??
             'Empieza por el último en que te quedaste sin palabras. Con tres registros verás qué emociones se repiten y qué haces con ellas.'}
@@ -71,7 +71,7 @@ export function Diario({
       {registros.length >= MINIMO_PATRONES ? (
         <>
           <div>
-            <h2 className="text-[30px]">
+            <h2 className="text-titulo">
               {empate ? 'Tus emociones hasta ahora' : `Lo que más aparece es ${FAMILIAS[cuenta[0].familia].nombre.toLowerCase()}`}
             </h2>
             {cuenta.map(({ familia, veces }) => (
@@ -83,7 +83,8 @@ export function Diario({
             ))}
           </div>
           <div>
-            <h3 className="text-xl">Qué haces después, y cómo cambia la intensidad</h3>
+            <h3 className="text-guia">Qué haces después, y cómo cambia la intensidad</h3>
+            <p className="mt-1 text-menor text-suave">Son pistas de pocos momentos, no reglas.</p>
             {efectos(registros).map((e) => (
               <p key={e.accion} className="mt-2.5 flex justify-between gap-4">
                 <span>
@@ -96,13 +97,13 @@ export function Diario({
         </>
       ) : (
         <div>
-          <h2 className="text-[30px]">Tu diario</h2>
+          <h2 className="text-titulo">Tu diario</h2>
           <p className="mt-2 text-suave">Con tres registros empiezan a verse patrones.</p>
         </div>
       )}
 
       <div>
-        <h3 className="mb-3 text-xl">Momentos</h3>
+        <h3 className="mb-3 text-guia">Momentos</h3>
         {registros.map((r) => (
           <details
             key={r.id}
@@ -121,11 +122,11 @@ export function Diario({
             <summary className="grid cursor-pointer list-none grid-cols-[16px_1fr_auto] items-baseline gap-3 py-3.5 [&::-webkit-details-marker]:hidden">
               <i className="size-4 self-center rounded-full" style={{ background: r.familia ? FAMILIAS[r.familia].color : undefined }} />
               <span className="wrap-anywhere">
-                <b className="font-display text-lg">{nombreEmocion(r)}</b>
+                <b className="font-display text-guia">{nombreEmocion(r)}</b>
                 <br />
                 {r.hecho}
               </span>
-              <span className="text-right text-sm text-suave">{fechaCorta(r.ts)}</span>
+              <span className="text-right text-menor text-suave">{fechaCorta(r.ts)}</span>
             </summary>
             <Cadena r={r} />
             <FraseParaDecir r={r} onCopiar={onCopiar} />
@@ -148,7 +149,7 @@ export function Diario({
         <button type="button" className={botonSecundario} onClick={exportar}>
           Exportar en texto
         </button>
-        <p className="text-sm text-suave">
+        <p className="text-menor text-suave">
           El fichero no va cifrado: cualquiera que lo abra puede leerlo. Guárdalo en un sitio solo tuyo y bórralo cuando
           ya no lo necesites.
         </p>

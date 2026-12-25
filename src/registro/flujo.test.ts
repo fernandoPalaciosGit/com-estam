@@ -51,6 +51,20 @@ describe('flujo de registro', () => {
     expect(e.borrador.matiz).toBe('Exposición')
   })
 
+  it('respeta lo que se señaló en la rueda antes de empezar y no lo guarda aparte', () => {
+    let e = iniciar(undefined, { familia: 'miedo', matiz: 'Nervios' })
+    e = aplicar(
+      { ...e, paso: 4 },
+      { tipo: 'alternar', pregunta: 'juego', id: 'visto' },
+      { tipo: 'siguiente' },
+    )
+    expect(e.borrador).toMatchObject({ familia: 'miedo', matiz: 'Nervios' })
+    e = flujo(e, { tipo: 'candidata', familia: 'verguenza' })
+    expect(e.borrador.matiz).toBe('Exposición')
+    expect(flujo(e, { tipo: 'intuicion' }).borrador.matiz).toBe('Nervios')
+    expect(cerrar(e.borrador, 1, () => 'n')).not.toHaveProperty('intuicion')
+  })
+
   it('cerrar usa la intensidad inicial si no se movió la final y respeta id y fecha al editar', () => {
     const b = { ...iniciar().borrador, hecho: 'x', familia: 'miedo' as const, luego: 'dije', n: 6 }
     const r = cerrar(b, 1000, () => 'nuevo')

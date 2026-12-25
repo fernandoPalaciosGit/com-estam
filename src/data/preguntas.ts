@@ -13,6 +13,13 @@ export interface Opcion {
   rama?: 0 | 1 | 2
 }
 
+/** Si la sensación era agradable, las opciones agradables van primero. */
+export const ordenar = (ops: readonly Opcion[], tono: string): readonly Opcion[] => {
+  if (tono !== 'bien') return ops
+  const grata = (o: Opcion) => +!!(o.pesos?.alegria || o.pesos?.calma)
+  return ops.toSorted((a, b) => grata(b) - grata(a))
+}
+
 export type PreguntaId = 'cuerpo' | 'tono' | 'energia' | 'impulso' | 'juego' | 'luego'
 
 export const PREGUNTAS: Record<PreguntaId, readonly Opcion[]> = {

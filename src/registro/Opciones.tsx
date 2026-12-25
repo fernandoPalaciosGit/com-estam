@@ -24,7 +24,7 @@ export function Opciones({
           type="button"
           aria-pressed={marcada(o.id)}
           onClick={() => onElegir(o.id)}
-          className={`min-h-11 rounded-2xl border-2 border-transparent bg-relleno px-3.5 py-2.5 leading-snug aria-pressed:bg-amarillo aria-pressed:font-semibold aria-pressed:text-tinta ${cols === 'tres' ? 'px-1.5 text-center' : 'text-left'}`}
+          className={`min-h-11 rounded-2xl border-2 border-transparent bg-relleno py-2.5 leading-snug aria-pressed:bg-accion aria-pressed:font-semibold aria-pressed:text-sobre-accion ${cols === 'tres' ? 'text-center text-menor' : 'px-3.5 text-left'}`}
         >
           {o.texto}
         </button>
@@ -35,7 +35,7 @@ export function Opciones({
 
 export function Intensidad({ valor, onCambiar, id }: { valor: number; onCambiar: (v: number) => void; id: string }) {
   return (
-    <div className="grid grid-cols-[76px_1fr] items-center gap-3">
+    <div className="grid grid-cols-[76px_1fr] items-center gap-x-3">
       <output htmlFor={id} className="text-center font-display text-5xl leading-none font-bold">
         {valor}
       </output>
@@ -47,8 +47,12 @@ export function Intensidad({ valor, onCambiar, id }: { valor: number; onCambiar:
         value={valor}
         aria-label="Intensidad de 0 a 10"
         onChange={(e) => onCambiar(+e.target.value)}
-        className="h-11 w-full accent-progreso"
+        className="h-11 w-full accent-accion"
       />
+      <p aria-hidden="true" className="col-start-2 flex justify-between text-menor text-suave">
+        <span>Apenas se nota</span>
+        <span>Lo llena todo</span>
+      </p>
     </div>
   )
 }

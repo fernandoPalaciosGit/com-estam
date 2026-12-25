@@ -1,11 +1,12 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { FAMILIAS } from '../data/emociones'
-import { PREGUNTAS } from '../data/preguntas'
+import { ordenar, PREGUNTAS } from '../data/preguntas'
 import { esNarrativa, proponer } from '../domain/emocion'
 import { definicion } from '../rueda/definicion'
+import { PanelDefinicion } from '../rueda/PanelDefinicion'
 import { Rueda } from '../rueda/Rueda'
 import { avisoCaja, botonPrincipal, botonSecundario, campo } from '../ui/estilos'
-import { flujo, MAXIMOS, PASOS, puedeSeguir, ULTIMO_PASO, type Accion, type EstadoFlujo } from './flujo'
+import { esIntuicion, flujo, MAXIMOS, PASOS, puedeSeguir, ULTIMO_PASO, type Accion, type EstadoFlujo } from './flujo'
 import { Intensidad, Opciones } from './Opciones'
 
 /** «Ahora» en el formato de datetime-local (hora local, sin segundos). */
@@ -80,7 +81,7 @@ export function Registro({
     cuerpo = (
       <>
         <p className="text-suave">El impulso, no lo que hiciste. Hasta {MAXIMOS.impulso}.</p>
-        <Opciones etiqueta="Impulso" opciones={PREGUNTAS.impulso} elegidas={b.impulso} onElegir={alternar('impulso')} />
+        <Opciones etiqueta="Impulso" opciones={ordenar(PREGUNTAS.impulso, b.tono)} elegidas={b.impulso} onElegir={alternar('impulso')} />
       </>
     )
 
@@ -89,7 +90,7 @@ export function Registro({
     cuerpo = (
       <>
         <p className="text-suave">Lo que más se acerque. Hasta {MAXIMOS.juego}.</p>
-        <Opciones etiqueta="Qué estaba en juego" opciones={PREGUNTAS.juego} elegidas={b.juego} onElegir={alternar('juego')} />
+        <Opciones etiqueta="Qué estaba en juego" opciones={ordenar(PREGUNTAS.juego, b.tono)} elegidas={b.juego} onElegir={alternar('juego')} />
       </>
     )
   }
@@ -101,9 +102,23 @@ export function Registro({
     siguiente = b.matiz ? `Era ${b.matiz.toLowerCase()}` : b.familia ? `Era ${FAMILIAS[b.familia].nombre.toLowerCase()}` : 'Elige una'
     cuerpo = (
       <>
+        {b.intuicion && (
+          <p>
+            Al empezar señalaste{' '}
+            <button
+              type="button"
+              aria-pressed={esIntuicion(b)}
+              onClick={() => hacer({ tipo: 'intuicion' })}
+              className="-my-2.5 py-2.5 font-semibold underline decoration-2 underline-offset-4"
+            >
+              {(b.intuicion.matiz ?? FAMILIAS[b.intuicion.familia].nombre).toLowerCase()}
+            </button>
+            . ¿Sigue encajando?
+          </p>
+        )}
         {propuestas.length ? (
           <>
-            <p>Según tus pistas, por orden:</p>
+            <p>{b.intuicion ? 'Tus pistas apuntan también aquí:' : 'Tus pistas apuntan aquí. Tú decides:'}</p>
             <div className="flex flex-wrap gap-2">
               {propuestas.map((p) => (
                 <button
@@ -112,7 +127,7 @@ export function Registro({
                   aria-pressed={b.familia === p.familia}
                   onClick={() => hacer({ tipo: 'candidata', familia: p.familia })}
                   style={{ background: FAMILIAS[p.familia].color }}
-                  className="min-h-11 rounded-2xl border-3 border-transparent px-4 py-2 font-display text-lg font-bold text-tinta aria-pressed:border-texto"
+                  className="min-h-11 rounded-2xl border-3 border-transparent px-4 py-2 font-display text-guia font-bold text-tinta aria-pressed:border-texto"
                 >
                   {FAMILIAS[p.familia].nombre}
                 </button>
@@ -124,7 +139,7 @@ export function Registro({
         )}
         {actual && (
           <p>
-            <b>Pistas:</b> {actual.pistas.join(' · ')}.
+            <b className="font-semibold">Por qué:</b> {actual.pistas.join(' · ')}.
           </p>
         )}
         <div className="-mx-4.5 bg-berenjena pt-2.5 pb-5 text-white">
@@ -134,11 +149,7 @@ export function Registro({
             onFamilia={(f) => hacer({ tipo: 'familia', familia: f })}
             onPalabra={(m) => hacer({ tipo: 'matiz', matiz: m })}
           />
-          <div aria-live="polite" className="mx-auto mt-3 min-h-18 max-w-[430px] px-3.5">
-            <b className="font-display text-xl">{d.titulo}</b>
-            <br />
-            {d.texto}
-          </div>
+          <PanelDefinicion d={d} />
         </div>
         <p className="text-suave">Elige el matiz que te haga pensar «sí, era eso». Si ninguno encaja, toca el centro y busca en otra familia.</p>
       </>
@@ -162,17 +173,18 @@ export function Registro({
 
   const ok = puedeSeguir(estado)
   return (
-    <section className="mx-auto grid max-w-[620px] gap-4.5 px-4.5 pt-4.5 pb-10">
+    <section className="mx-auto grid max-w-[620px] gap-4.5 px-4.5 pt-4.5 pb-6">
       <div role="img" aria-label={`Paso ${paso + 1} de ${PASOS.length}`} className="flex gap-1.5">
         {PASOS.map((_, i) => (
-          <i key={i} className={`h-1.5 flex-1 rounded-sm ${i <= paso ? 'bg-progreso' : 'bg-linea'}`} />
+          <i key={i} className={`h-1.5 flex-1 rounded-sm ${i <= paso ? 'bg-accion' : 'bg-linea'}`} />
         ))}
       </div>
-      <h2 ref={titulo} tabIndex={-1} className="text-[30px] outline-none">
+      <h2 ref={titulo} tabIndex={-1} className="text-titulo outline-none">
         {PASOS[paso]}
       </h2>
       {cuerpo}
-      <div className="grid grid-cols-[auto_1fr] gap-2.5">
+      {/* Siempre a mano, aunque la lista de opciones sea larga. */}
+      <div className="sticky bottom-0 -mx-4.5 grid grid-cols-[auto_1fr] gap-2.5 bg-fondo px-4.5 pt-3 pb-4">
         <button type="button" className={botonSecundario} onClick={() => (paso ? hacer({ tipo: 'anterior' }) : onCancelar())}>
           {paso ? 'Atrás' : 'Cancelar'}
         </button>

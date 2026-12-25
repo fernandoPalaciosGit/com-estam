@@ -45,6 +45,27 @@ describe('App', () => {
     expect(within(momentos).getByText('Exposición')).toBeInTheDocument()
   })
 
+  it('lleva al registro lo que se señaló en la rueda', async () => {
+    const u = userEvent.setup()
+    render(<App repo={repo()} />)
+    await u.click(screen.getByRole('button', { name: 'Miedo' }))
+    await u.click(screen.getByRole('button', { name: 'Nervios' }))
+    expect(screen.getByText('También: ansioso, preocupado.')).toBeInTheDocument()
+    await u.click(screen.getByRole('button', { name: 'Registrar un momento de nervios' }))
+    expect(screen.getByRole('heading', { name: '¿Qué pasó?' })).toBeInTheDocument()
+  })
+
+  it('ofrece la hoja de papel desde el centro de la rueda', async () => {
+    const u = userEvent.setup()
+    render(<App repo={repo()} />)
+    await u.click(screen.getByRole('button', { name: 'La rueda en papel' }))
+    const enlace = screen.getByRole('link', { name: 'Descargar la hoja' })
+    expect(enlace).toHaveAttribute('href', '/rueda-de-las-emociones.pdf')
+    expect(enlace).toHaveAttribute('download')
+    await u.click(screen.getByRole('button', { name: 'Ahora no' }))
+    expect(screen.queryByRole('link', { name: 'Descargar la hoja' })).not.toBeInTheDocument()
+  })
+
   it('avisa de que el hecho se ha convertido en explicación', async () => {
     const u = userEvent.setup()
     render(<App repo={repo()} />)

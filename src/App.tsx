@@ -5,12 +5,14 @@ import { Diario } from './diario/Diario'
 import { diarioLocal, pedirPersistencia, type DiarioRepo } from './diario/repo'
 import { useDiario } from './diario/useDiario'
 import { cerrar, iniciar, type EstadoFlujo } from './registro/flujo'
-import { AvisoAyuda, Cadena, FraseParaDecir } from './registro/Proceso'
+import { AvisoAyuda, Cadena, FraseParaDecir, Nombre } from './registro/Proceso'
 import { Registro } from './registro/Registro'
+import { Papel } from './papel/Papel'
 import { definicion } from './rueda/definicion'
+import { PanelDefinicion } from './rueda/PanelDefinicion'
 import { Rueda } from './rueda/Rueda'
 import { Aviso, type AvisoDatos } from './ui/Aviso'
-import { botonPrincipal, botonSecundario } from './ui/estilos'
+import { botonClaro, botonSecundario } from './ui/estilos'
 
 type Vista = 'rueda' | 'registro' | 'hecho' | 'diario'
 
@@ -22,6 +24,7 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
   const [guardado, setGuardado] = useState<TRegistro | null>(null)
   const [aviso, setAviso] = useState<AvisoDatos | null>(null)
   const [inicio, setInicio] = useState<{ familia: FamiliaId | null; palabra: string | null }>({ familia: null, palabra: null })
+  const [papel, setPapel] = useState(false)
   const cerrarAviso = useCallback(() => setAviso(null), [])
 
   useEffect(() => {
@@ -40,7 +43,8 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
   }
 
   const empezar = () => {
-    if (!flujo) cambiarFlujo(iniciar())
+    // Lo señalado en la rueda no se pierde: se contrasta con las pistas al ponerle nombre.
+    if (!flujo) cambiarFlujo(iniciar(undefined, vista === 'rueda' && inicio.familia ? { familia: inicio.familia, matiz: inicio.palabra } : undefined))
     ir('registro')
   }
 
@@ -80,7 +84,7 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
       type="button"
       aria-current={vista === v}
       onClick={() => ir(v)}
-      className="min-h-11 rounded-xl px-3.5 py-2 font-semibold text-[#e3d2e7] aria-[current=true]:bg-white aria-[current=true]:text-berenjena"
+      className="min-h-11 rounded-xl px-3.5 py-2 font-semibold text-lila aria-[current=true]:bg-white aria-[current=true]:text-berenjena"
     >
       {texto}
     </button>
@@ -107,26 +111,24 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
                 palabra={inicio.palabra}
                 onFamilia={(familia) => setInicio({ familia, palabra: null })}
                 onPalabra={(palabra) => setInicio((s) => ({ ...s, palabra }))}
+                onHoja={() => setPapel(true)}
               />
-              <div aria-live="polite" className="mx-auto mt-3 min-h-18 max-w-[430px] px-3.5">
-                <b className="font-display text-xl">{d.titulo}</b>
-                <br />
-                {d.texto}
-              </div>
-              <div className="mx-auto mt-3.5 max-w-[430px] px-3.5">
-                <button type="button" className={botonPrincipal} onClick={empezar}>
-                  {flujo ? 'Seguir con el registro' : 'Registrar un momento'}
+              <PanelDefinicion d={d} />
+              <div className="mx-auto mt-3.5 max-w-[430px] px-4.5">
+                <button type="button" className={botonClaro} onClick={empezar}>
+                  {flujo ? 'Seguir con el registro' : inicio.familia ? `Registrar un momento de ${d.titulo.toLowerCase()}` : 'Registrar un momento'}
                 </button>
               </div>
             </div>
             <div className="mx-auto grid max-w-[620px] gap-2.5 px-4.5 pt-6 pb-10">
-              <h3 className="text-xl">Analizar no es sentir</h3>
+              <h3 className="text-guia">Analizar no es sentir</h3>
               <p>
-                Aquí no hace falta explicar nada. Eliges un momento concreto, respondes a cinco preguntas cortas y la app te
-                propone una emoción a partir de tus pistas. No la adivina: la última palabra es tuya.
+                Aquí no hace falta explicar nada. Eliges un momento concreto y empiezas por lo que notó el cuerpo. La app te
+                propone una emoción a partir de tus pistas, pero no la adivina: la última palabra es tuya.
               </p>
               <p className="text-suave">
-                Suele llevar un minuto. Escribe sobre ti y deja fuera los nombres y las historias de otras personas.
+                Suele llevar un minuto y se queda en este dispositivo. Escribe sobre ti y deja fuera los nombres y las historias
+                de otras personas.
               </p>
             </div>
           </section>
@@ -146,10 +148,11 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
 
         {vista === 'hecho' && guardado && (
           <section className="mx-auto grid max-w-[620px] gap-4.5 px-4.5 pt-4.5 pb-10">
-            <h2 className="text-[30px]">Así fue el proceso</h2>
+            <Nombre r={guardado} />
             <AvisoAyuda r={guardado} />
-            <Cadena r={guardado} />
             <FraseParaDecir r={guardado} onCopiar={copiar} />
+            <h3 className="mt-2 text-guia">Así fue el proceso</h3>
+            <Cadena r={guardado} />
             <button type="button" className={botonSecundario} onClick={() => ir('diario')}>
               Ir al diario
             </button>
@@ -171,6 +174,7 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
         )}
       </main>
 
+      {papel && <Papel onCerrar={() => setPapel(false)} />}
       <Aviso aviso={aviso} onCerrar={cerrarAviso} />
     </>
   )

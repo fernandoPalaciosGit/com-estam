@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { FamiliaId } from '../data/emociones'
 import casos from './__fixtures__/prototipo.json'
 import {
+  cierre,
   esNarrativa,
   frase,
   necesita,
@@ -42,7 +43,10 @@ describe('igual que el prototipo (60 casos generados)', () => {
         familia: c.registro.familia as FamiliaId,
       }
       expect(frase(r)).toBe(c.frase)
-      expect(pideAyudaAhora(r)).toBe(c.urgente)
+      // Diferencia a propósito: el prototipo también alarmaba por una calma o una alegría intensas.
+      const soloPorIntensaYGrata =
+        ['calma', 'alegria'].includes(c.registro.familia) && !r.impulso.includes('aliviar') && r.luego !== 'rapido'
+      expect(pideAyudaAhora(r)).toBe(soloPorIntensaYGrata ? false : c.urgente)
     }
   })
 })
@@ -112,5 +116,18 @@ describe('pideAyudaAhora', () => {
     expect(pideAyudaAhora({ ...base, impulso: ['aliviar'] })).toBe(true)
     expect(pideAyudaAhora({ ...base, luego: 'rapido' })).toBe(true)
     expect(pideAyudaAhora({ ...base, n2: 8 })).toBe(true)
+  })
+
+  it('una alegría intensa no es una alarma', () => {
+    expect(pideAyudaAhora({ ...base, familia: 'alegria', impulso: ['celebrar'], n2: 9 })).toBe(false)
+  })
+})
+
+describe('cierre', () => {
+  it('acompaña sin poner nota', () => {
+    expect(cierre({ familia: 'miedo', n: 7, n2: 4 })).toMatch(/ha bajado/)
+    expect(cierre({ familia: 'miedo', n: 7, n2: 7 })).toMatch(/no pasa nada/)
+    expect(cierre({ familia: 'miedo', n: 5, n2: 7 })).toMatch(/a solas/)
+    expect(cierre({ familia: 'calma', n: 5, n2: 3 })).toMatch(/también cuenta/)
   })
 })

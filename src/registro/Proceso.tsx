@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { FAMILIAS } from '../data/emociones'
-import { frase, frases, opcion, pideAyudaAhora } from '../domain/emocion'
+import { cierre, frase, frases, nombreEmocion, opcion, pideAyudaAhora } from '../domain/emocion'
 import type { Registro } from '../domain/registro'
 import { avisoCaja } from '../ui/estilos'
 
@@ -11,7 +11,7 @@ function Eslabon({ titulo, color, children }: { titulo: string; color?: string; 
       className="relative grid grid-cols-[20px_1fr] gap-3.5 pb-4 before:z-[1] before:mt-1 before:ml-0.5 before:size-4 before:rounded-full before:bg-(--c,var(--color-linea)) before:content-[''] not-last:after:absolute not-last:after:top-2.5 not-last:after:-bottom-2 not-last:after:left-[9px] not-last:after:w-0.5 not-last:after:bg-linea not-last:after:content-['']"
     >
       <div>
-        <small className="block text-sm text-suave">{titulo}</small>
+        <small className="block text-menor text-suave">{titulo}</small>
         {children}
       </div>
     </li>
@@ -30,7 +30,7 @@ export function Cadena({ r }: { r: Registro }) {
       <Eslabon titulo="El cuerpo avisó">{frases('cuerpo', r.cuerpo) || 'No noté nada'}</Eslabon>
       <Eslabon titulo="Estaba en juego">{frases('juego', r.juego)}</Eslabon>
       <Eslabon titulo="Sentí" color={c}>
-        <b className="font-display text-[22px] leading-tight">{r.familia && FAMILIAS[r.familia].nombre}</b>
+        <b className="font-display text-guia leading-tight">{r.familia && FAMILIAS[r.familia].nombre}</b>
         {r.matiz && ` · ${r.matiz.toLowerCase()}`}, {r.n} de 10
       </Eslabon>
       <Eslabon titulo="El impulso era">{frases('impulso', r.impulso)}</Eslabon>
@@ -42,11 +42,22 @@ export function Cadena({ r }: { r: Registro }) {
   )
 }
 
+/** El nombre, en grande, y el cierre: lo primero que se ve al terminar. */
+export function Nombre({ r }: { r: Registro }) {
+  return (
+    <div className="grid gap-2">
+      <h2 className="text-titulo">Era {nombreEmocion(r).toLowerCase()}</h2>
+      <p>{cierre(r)}</p>
+    </div>
+  )
+}
+
 export function FraseParaDecir({ r, onCopiar }: { r: Registro; onCopiar: (t: string) => void }) {
   const texto = frase(r)
   return (
     <div className="grid gap-3 rounded-[18px] p-4.5 text-tinta" style={{ background: r.familia ? FAMILIAS[r.familia].color : undefined }}>
-      <p className="text-lg wrap-anywhere">{texto}</p>
+      <b className="font-display text-guia leading-tight">Para decírselo a alguien</b>
+      <p className="wrap-anywhere">{texto}</p>
       <button type="button" onClick={() => onCopiar(texto)} className="min-h-11 justify-self-start rounded-xl bg-tinta px-4.5 py-2.5 font-semibold text-white">
         Copiar para decirlo
       </button>
@@ -59,7 +70,11 @@ export function AvisoAyuda({ r }: { r: Registro }) {
   return (
     <p className={avisoCaja}>
       <b>Esto no es para guardarlo solo aquí.</b> Llama o busca ahora a tu persona de apoyo y léele la frase. Si corres
-      peligro, 112.
+      peligro, llama al{' '}
+      <a href="tel:112" className="font-semibold underline">
+        112
+      </a>
+      .
     </p>
   )
 }

@@ -27,6 +27,15 @@ function Envoltorio() {
   )
 }
 
+describe('definicion', () => {
+  it('acompaña el matiz con las palabras de la hoja y lo que suele pedir', () => {
+    expect(definicion('miedo', 'Nervios')).toMatchObject({ otras: 'ansioso, preocupado', pide: 'decir en voz alta qué temo que pase' })
+  })
+  it('la culpa pide reparar', () => {
+    expect(definicion('verguenza', 'Pesar').pide).toBe('reconocerlo y reparar lo que se pueda')
+  })
+})
+
 describe('Rueda', () => {
   it('muestra las 8 familias como botones', () => {
     render(<Envoltorio />)

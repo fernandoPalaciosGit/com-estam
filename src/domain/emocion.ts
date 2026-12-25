@@ -94,6 +94,16 @@ export function frase(r: Registro): string {
   return `${hecho}. Sentí ${sentido}${matiz}, ${r.n} de 10.${cuerpo} Quería ${frases('impulso', r.impulso)}, y lo que hice fue ${opcion('luego', r.luego)?.frase}. Lo que suele pedir esta emoción es ${necesita(r)}.`
 }
 
+const AGRADABLES: readonly (FamiliaId | null)[] = ['calma', 'alegria']
+
+/** Una línea para cerrar el registro sin poner nota: que no baje no es un fracaso. */
+export function cierre(r: Pick<Registro, 'familia' | 'n' | 'n2'>): string {
+  if (AGRADABLES.includes(r.familia)) return 'Esto también cuenta. Quédate un momento con ello.'
+  if (r.n2 < r.n) return 'La intensidad ha bajado. Fíjate en qué te ha ayudado.'
+  if (r.n2 > r.n) return 'Ha subido, y a veces pasa al mirar de cerca. No lo lleves a solas.'
+  return 'Sigue igual, y no pasa nada: ponerle nombre no obliga a arreglarlo.'
+}
+
 /** El registro apunta a buscar a alguien ahora, no a guardarlo solo aquí. */
-export const pideAyudaAhora = (r: Pick<Registro, 'impulso' | 'luego' | 'n2'>): boolean =>
-  r.impulso.includes('aliviar') || r.luego === 'rapido' || r.n2 >= 8
+export const pideAyudaAhora = (r: Pick<Registro, 'familia' | 'impulso' | 'luego' | 'n2'>): boolean =>
+  r.impulso.includes('aliviar') || r.luego === 'rapido' || (r.n2 >= 8 && !AGRADABLES.includes(r.familia))
