@@ -36,6 +36,11 @@ export interface EstadoFlujo {
   borrador: Borrador
 }
 
+/** Registros sin terminar: uno nuevo y, aparte, la edición de cada momento, para que ninguno pise a otro. */
+export type Borradores = Record<string, EstadoFlujo>
+export const NUEVO = 'nuevo'
+export const claveDe = (e: EstadoFlujo) => e.borrador.id ?? NUEVO
+
 export const borradorVacio = (): Borrador => ({
   hecho: '',
   cuerpo: [],
@@ -55,6 +60,9 @@ export const iniciar = (r?: Registro, intuicion?: Intuicion): EstadoFlujo => ({
   paso: 0,
   borrador: r ? { ...structuredClone(r), cuando: '' } : { ...borradorVacio(), ...(intuicion && { intuicion }) },
 })
+
+/** La edición ha cambiado algo de lo guardado. */
+export const haCambiado = (e: EstadoFlujo, r: Registro) => JSON.stringify(e.borrador) !== JSON.stringify(iniciar(r).borrador)
 
 type Multiple = 'cuerpo' | 'impulso' | 'juego'
 type Simple = Exclude<PreguntaId, Multiple>
@@ -144,7 +152,8 @@ export function flujo(estado: EstadoFlujo, accion: Accion): EstadoFlujo {
         const propuestas = proponer(b)
         // Lo que la persona señaló al principio va por delante de la propuesta de la app.
         if (b.intuicion && !b.familia) borrador = { ...b, ...b.intuicion }
-        else if (!esIntuicion(b) && (!propuestas.some((p) => p.familia === b.familia) || !b.matiz)) {
+        // Al editar, el nombre que ya se puso no se cambia solo.
+        else if (!(b.id && b.familia) && !esIntuicion(b) && (!propuestas.some((p) => p.familia === b.familia) || !b.matiz)) {
           const familia = propuestas[0]?.familia ?? null
           borrador = { ...b, familia, matiz: familia ? sugerirRama(b.juego, familia) : null }
         }

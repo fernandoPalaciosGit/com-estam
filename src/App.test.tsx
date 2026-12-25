@@ -38,7 +38,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'Así fue el proceso' })).toBeInTheDocument()
     expect(screen.getByText(/Sentí vergüenza \(exposición\)/)).toBeInTheDocument()
     expect(await r.listar()).toHaveLength(1)
-    expect(await r.leerBorrador()).toBeNull()
+    expect(await r.leerBorradores()).toEqual({})
 
     await u.click(screen.getByRole('button', { name: 'Ir al diario' }))
     const momentos = screen.getByRole('heading', { name: 'Momentos' }).parentElement!

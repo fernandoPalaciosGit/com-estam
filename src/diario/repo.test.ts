@@ -1,3 +1,4 @@
+import { openDB } from 'idb'
 import { describe, expect, it } from 'vitest'
 import type { Registro } from '../domain/registro'
 import { iniciar } from '../registro/flujo'
@@ -46,13 +47,29 @@ describe('diario local', () => {
     expect(await diarioLocal('persistente').listar()).toHaveLength(1)
   })
 
-  it('guarda y descarta el borrador', async () => {
+  it('guarda el registro nuevo y cada edición por separado', async () => {
     const repo = nuevo()
-    expect(await repo.leerBorrador()).toBeNull()
+    expect(await repo.leerBorradores()).toEqual({})
     const e = { ...iniciar(), paso: 2 }
+    const edicion = iniciar(r('a', 1))
     await repo.guardarBorrador(e)
-    expect(await repo.leerBorrador()).toEqual(e)
-    await repo.guardarBorrador(null)
-    expect(await repo.leerBorrador()).toBeNull()
+    await repo.guardarBorrador(edicion)
+    expect(await repo.leerBorradores()).toEqual({ nuevo: e, a: edicion })
+    await repo.quitarBorrador('a')
+    expect(await repo.leerBorradores()).toEqual({ nuevo: e })
+    await repo.quitarBorrador('nuevo')
+    expect(await repo.leerBorradores()).toEqual({})
+  })
+
+  it('pasa a su sitio una edición guardada como antes', async () => {
+    const nombre = `test-${n++}`
+    const repo = diarioLocal(nombre)
+    await repo.listar()
+    const edicion = iniciar(r('a', 1))
+    const db = await openDB(nombre)
+    await db.put('estado', edicion, 'borrador')
+    expect(await repo.leerBorradores()).toEqual({ a: edicion })
+    expect(await db.getAllKeys('estado')).toEqual(['edicion:a'])
+    db.close()
   })
 })

@@ -21,6 +21,7 @@
 | 2026-12-25 | La hoja ofrece «Descargar» y «Compartir» por separado. Desde la pantalla de inicio del iPhone solo hay «Guardar o compartir»: allí una descarga deja una vista previa sin botón de volver. |
 | 2026-12-25 | Cada pantalla y cada paso del registro ocupa una entrada del historial (`src/navegacion/`): atrás, adelante y los gestos del móvil recorren la app sin perder lo escrito. Se vuelve con la flecha de arriba a la izquierda o deslizando a la derecha; desaparecen el botón «Rueda» y el «Atrás» de abajo. |
 | 2026-12-25 | Las direcciones van tras `#` y solo dicen la pantalla, nunca la emoción ni el momento: no llegan al servidor ni al historial sincronizado del navegador. |
+| 2026-12-25 | El registro nuevo y la edición de cada momento se guardan por separado hasta terminarlos: editar ya no sustituye lo que estaba a medias. Al editar, la app no cambia sola la emoción elegida. Borrar un momento borra también su edición. |
 
 **Com estam?** es una web app de registro emocional para un grupo familiar, hecha con React, TypeScript, Tailwind, Vite, Vitest y pnpm.
 

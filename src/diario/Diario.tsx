@@ -13,6 +13,7 @@ export function Diario({
   error,
   abiertos,
   setAbiertos,
+  aMedias,
   onEmpezar,
   onEditar,
   onBorrar,
@@ -25,6 +26,8 @@ export function Diario({
   /** Momentos desplegados. Vive fuera para encontrarlos igual al volver. */
   abiertos: Set<string>
   setAbiertos: Dispatch<SetStateAction<Set<string>>>
+  /** Si este momento tiene una edición sin guardar. */
+  aMedias: (r: Registro) => boolean
   onEmpezar: () => void
   onEditar: (r: Registro) => void
   onBorrar: (r: Registro) => void
@@ -135,7 +138,7 @@ export function Diario({
             <FraseParaDecir r={r} onCopiar={onCopiar} />
             <div className="flex flex-wrap gap-2.5 pt-3 pb-4">
               <button type="button" className={botonSecundario} onClick={() => onEditar(r)}>
-                Editar
+                {aMedias(r) ? 'Seguir editando' : 'Editar'}
               </button>
               <button type="button" className={botonSecundario} onClick={() => onBorrar(r)}>
                 Borrar

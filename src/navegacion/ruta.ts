@@ -4,7 +4,8 @@ import { ULTIMO_PASO } from '../registro/flujo'
 export type Ruta =
   | { vista: 'rueda'; familia: FamiliaId | null; palabra: string | null }
   | { vista: 'hoja' }
-  | { vista: 'registro'; paso: number }
+  /** Con id, la edición de ese momento; sin él, el registro nuevo. */
+  | { vista: 'registro'; paso: number; id?: string }
   | { vista: 'hecho'; id: string }
   | { vista: 'diario' }
 
@@ -47,7 +48,7 @@ export function deHash(hash: string): Ruta {
 }
 
 /** A dónde se vuelve cuando no hay ninguna pantalla anterior de la app. */
-export const madre = (r: Ruta): Ruta => (r.vista === 'registro' && r.paso > 0 ? { vista: 'registro', paso: r.paso - 1 } : INICIO)
+export const madre = (r: Ruta): Ruta => (r.vista === 'registro' && r.paso > 0 ? { ...r, paso: r.paso - 1 } : INICIO)
 
 export function leerEntrada(estado: unknown): Entrada | null {
   const e = estado as Partial<Entrada> | null

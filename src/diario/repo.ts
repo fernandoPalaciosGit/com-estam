@@ -1,7 +1,7 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb'
 import { FAMILIAS } from '../data/emociones'
 import type { Registro } from '../domain/registro'
-import type { EstadoFlujo } from '../registro/flujo'
+import { claveDe, NUEVO, type Borradores, type EstadoFlujo } from '../registro/flujo'
 
 /**
  * Acceso al diario privado. Hoy vive en IndexedDB; la sincronización cifrada
@@ -12,8 +12,9 @@ export interface DiarioRepo {
   listar(): Promise<Registro[]>
   guardar(r: Registro): Promise<void>
   borrar(id: string): Promise<void>
-  leerBorrador(): Promise<EstadoFlujo | null>
-  guardarBorrador(e: EstadoFlujo | null): Promise<void>
+  leerBorradores(): Promise<Borradores>
+  guardarBorrador(e: EstadoFlujo): Promise<void>
+  quitarBorrador(clave: string): Promise<void>
 }
 
 interface Esquema extends DBSchema {
@@ -23,6 +24,9 @@ interface Esquema extends DBSchema {
 
 const NOMBRE = 'com-estam'
 const VERSION = 1
+
+const EDICION = 'edicion:'
+const enEstado = (clave: string) => (clave === NUEVO ? 'borrador' : EDICION + clave)
 
 const abrir = (nombre: string) =>
   openDB<Esquema>(nombre, VERSION, {
@@ -48,13 +52,28 @@ export function diarioLocal(nombre = NOMBRE): DiarioRepo {
     async borrar(id) {
       await (await conexion()).delete('registros', id)
     },
-    async leerBorrador() {
-      return ((await (await conexion()).get('estado', 'borrador')) as EstadoFlujo | undefined) ?? null
+    async leerBorradores() {
+      const tx = (await conexion()).transaction('estado', 'readwrite')
+      const leidos: Borradores = {}
+      for (const k of await tx.store.getAllKeys()) {
+        if (k !== 'borrador' && !k.startsWith(EDICION)) continue
+        const e = (await tx.store.get(k)) as EstadoFlujo
+        const clave = claveDe(e)
+        // Antes las ediciones ocupaban el sitio del registro nuevo: se pasan al suyo.
+        if (k !== enEstado(clave)) {
+          await tx.store.delete(k)
+          await tx.store.put(e, enEstado(clave))
+        }
+        leidos[clave] = e
+      }
+      await tx.done
+      return leidos
     },
     async guardarBorrador(e) {
-      const c = await conexion()
-      if (e) await c.put('estado', e, 'borrador')
-      else await c.delete('estado', 'borrador')
+      await (await conexion()).put('estado', e, enEstado(claveDe(e)))
+    },
+    async quitarBorrador(clave) {
+      await (await conexion()).delete('estado', enEstado(clave))
     },
   }
 }

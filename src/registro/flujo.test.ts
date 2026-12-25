@@ -65,6 +65,12 @@ describe('flujo de registro', () => {
     expect(cerrar(e.borrador, 1, () => 'n')).not.toHaveProperty('intuicion')
   })
 
+  it('al editar no cambia el nombre que ya se puso', () => {
+    const guardado = cerrar({ ...iniciar().borrador, hecho: 'x', tono: 'mal', juego: ['visto'], familia: 'tristeza', luego: 'dije' }, 1, () => 'a')
+    const e = flujo({ ...iniciar(guardado), paso: 4 }, { tipo: 'siguiente' })
+    expect(e.borrador).toMatchObject({ familia: 'tristeza', matiz: null })
+  })
+
   it('cerrar usa la intensidad inicial si no se movió la final y respeta id y fecha al editar', () => {
     const b = { ...iniciar().borrador, hecho: 'x', familia: 'miedo' as const, luego: 'dije', n: 6 }
     const r = cerrar(b, 1000, () => 'nuevo')

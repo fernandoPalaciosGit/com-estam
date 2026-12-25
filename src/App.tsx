@@ -3,7 +3,7 @@ import type { Registro as TRegistro } from './domain/registro'
 import { Diario } from './diario/Diario'
 import { diarioLocal, pedirPersistencia, type DiarioRepo } from './diario/repo'
 import { useDiario } from './diario/useDiario'
-import { cerrar, estaVacio, flujo as avanzar, iniciar, type EstadoFlujo } from './registro/flujo'
+import { cerrar, claveDe, estaVacio, flujo as avanzar, haCambiado, iniciar, NUEVO, type Borradores, type EstadoFlujo } from './registro/flujo'
 import { AvisoAyuda, Cadena, FraseParaDecir, Nombre } from './registro/Proceso'
 import { Registro } from './registro/Registro'
 import { INICIO, type Ruta } from './navegacion/ruta'
@@ -22,27 +22,39 @@ const TITULOS = { rueda: 'Què tens?', hoja: 'Què tens?', registro: 'Nuevo mome
 export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
   const repo = useMemo(() => repoInicial ?? diarioLocal(), [repoInicial])
   const diario = useDiario(repo)
-  const [flujo, setFlujo] = useState<EstadoFlujo | null>(null)
-  const flujoActual = useRef(flujo)
+  const [borradores, setBorradores] = useState<Borradores>({})
+  const borradoresActuales = useRef(borradores)
   const [aviso, setAviso] = useState<AvisoDatos | null>(null)
   const [abiertos, setAbiertos] = useState<Set<string>>(new Set())
   const cerrarAviso = useCallback(() => setAviso(null), [])
 
+  const ponerBorradores = useCallback((b: Borradores) => {
+    borradoresActuales.current = b
+    setBorradores(b)
+  }, [])
+
   const cambiarFlujo = useCallback(
-    (e: EstadoFlujo | null) => {
-      flujoActual.current = e
-      setFlujo(e)
+    (e: EstadoFlujo) => {
+      ponerBorradores({ ...borradoresActuales.current, [claveDe(e)]: e })
       void repo.guardarBorrador(e)
     },
-    [repo],
+    [repo, ponerBorradores],
   )
+
+  const quitarFlujo = (clave: string) => {
+    const { [clave]: _, ...resto } = borradoresActuales.current
+    ponerBorradores(resto)
+    void repo.quitarBorrador(clave)
+  }
 
   // Al moverse por el historial, el registro va al paso de esa entrada con todo lo contestado.
   const alLlegar = useCallback(
     (r: Ruta) => {
       if (r.vista !== 'registro') return true
-      const e = flujoActual.current && avanzar(flujoActual.current, { tipo: 'ir', paso: r.paso })
-      if (e?.paso !== r.paso) return false
+      const actual = borradoresActuales.current[r.id ?? NUEVO]
+      if (!actual) return false
+      const e = avanzar(actual, { tipo: 'ir', paso: r.paso })
+      if (e.paso !== r.paso) return false
       cambiarFlujo(e)
       return true
     },
@@ -51,53 +63,57 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
   const { ruta, abrir, reemplazar, volver, salirDelRegistro } = useRuta(alLlegar)
   const { vista } = ruta
 
-  // Al cargar: se recupera el borrador y, si se recargó en medio de un registro, su paso.
+  // Al cargar: se recupera lo que quedó sin terminar y, si se recargó en medio de un registro, su paso.
   const rutaInicial = useRef(ruta)
   useEffect(() => {
     let vivo = true
     void pedirPersistencia()
     repo
-      .leerBorrador()
-      .catch(() => null)
-      .then((b) => {
-        if (!vivo || flujoActual.current) return
-        flujoActual.current = b
-        setFlujo(b)
+      .leerBorradores()
+      .catch((): Borradores => ({}))
+      .then((leidos) => {
+        if (!vivo) return
+        ponerBorradores({ ...leidos, ...borradoresActuales.current })
         const r = rutaInicial.current
-        if (r.vista === 'registro' && !alLlegar(r)) reemplazar(b ? { vista: 'registro', paso: b.paso } : INICIO)
+        if (r.vista !== 'registro' || alLlegar(r)) return
+        const b = leidos[r.id ?? NUEVO]
+        reemplazar(b ? { ...r, paso: b.paso } : INICIO)
       })
     return () => {
       vivo = false
     }
-  }, [repo, alLlegar, reemplazar])
+  }, [repo, alLlegar, ponerBorradores, reemplazar])
 
   useEffect(() => {
     document.title = vista === 'rueda' || vista === 'hoja' ? 'Com estam?' : `${TITULOS[vista]} · Com estam?`
   }, [vista])
 
   const inicio = ruta.vista === 'rueda' ? ruta : INICIO
-  const pendiente = !!flujo && !estaVacio(flujo)
+  const nuevo = borradores[NUEVO]
+  const pendiente = !!nuevo && !estaVacio(nuevo)
+  /** El registro que hay en pantalla: el nuevo o la edición de un momento. */
+  const flujo = ruta.vista === 'registro' ? borradores[ruta.id ?? NUEVO] : undefined
 
   /** Una entrada por paso, para poder volver desde donde se dejó hasta el primero. */
   const abrirRegistro = (e: EstadoFlujo) => {
     cambiarFlujo(e)
-    for (let paso = 0; paso <= e.paso; paso++) abrir({ vista: 'registro', paso })
+    for (let paso = 0; paso <= e.paso; paso++) abrir({ vista: 'registro', paso, id: e.borrador.id })
   }
 
   const empezar = () =>
     // Lo señalado en la rueda no se pierde: se contrasta con las pistas al ponerle nombre.
-    abrirRegistro(pendiente ? flujo : iniciar(undefined, inicio.familia ? { familia: inicio.familia, matiz: inicio.palabra } : undefined))
+    abrirRegistro(pendiente ? nuevo : iniciar(undefined, inicio.familia ? { familia: inicio.familia, matiz: inicio.palabra } : undefined))
 
   const seguir = () => {
     const e = avanzar(flujo!, { tipo: 'siguiente' })
     if (e.paso === flujo!.paso) return
     cambiarFlujo(e)
-    abrir({ vista: 'registro', paso: e.paso })
+    abrir({ vista: 'registro', paso: e.paso, id: e.borrador.id })
   }
 
   const descartar = () => {
     const e = flujo!
-    cambiarFlujo(null)
+    quitarFlujo(claveDe(e))
     salirDelRegistro()
     setAviso({
       texto: e.borrador.id ? 'Cambios descartados' : 'Registro descartado',
@@ -108,7 +124,7 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
   const terminar = async (e: EstadoFlujo) => {
     const r = cerrar(e.borrador, Date.now(), () => crypto.randomUUID())
     salirDelRegistro({ vista: 'hecho', id: r.id })
-    cambiarFlujo(null)
+    quitarFlujo(claveDe(e))
     try {
       await diario.guardar(r)
     } catch {
@@ -116,10 +132,24 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
     }
   }
 
+  const aMedias = (r: TRegistro) => !!borradores[r.id] && haCambiado(borradores[r.id], r)
+
   const borrar = async (r: TRegistro) => {
     try {
       await diario.borrar(r)
-      setAviso({ texto: 'Borrado', accion: { etiqueta: 'Deshacer', hacer: () => void diario.guardar(r) } })
+      // Borrar es de verdad: tampoco queda la edición a medias, salvo que se deshaga.
+      const edicion = borradoresActuales.current[r.id]
+      quitarFlujo(r.id)
+      setAviso({
+        texto: 'Borrado',
+        accion: {
+          etiqueta: 'Deshacer',
+          hacer: () => {
+            void diario.guardar(r)
+            if (edicion) cambiarFlujo(edicion)
+          },
+        },
+      })
     } catch {
       setAviso({ texto: 'No se ha podido borrar.' })
     }
@@ -143,13 +173,13 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
 
   return (
     <>
-      <Cabecera titulo={vista === 'registro' && flujo?.borrador.id ? 'Editar momento' : TITULOS[vista]} onVolver={atras}>
+      <Cabecera titulo={flujo?.borrador.id ? 'Editar momento' : TITULOS[vista]} onVolver={atras}>
         {(vista === 'rueda' || vista === 'hoja') && (
           <button type="button" className={accionCabecera} onClick={() => abrir({ vista: 'diario' })}>
             Diario
           </button>
         )}
-        {vista === 'registro' && pendiente && (
+        {flujo && !estaVacio(flujo) && (
           <button type="button" className={accionCabecera} onClick={descartar}>
             {flujo.borrador.id ? 'Cancelar' : 'Descartar'}
           </button>
@@ -188,7 +218,7 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
           </section>
         )}
 
-        {vista === 'registro' && flujo && (
+        {flujo && (
           <Registro
             estado={flujo}
             onCambiar={cambiarFlujo}
@@ -220,7 +250,8 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
             abiertos={abiertos}
             setAbiertos={setAbiertos}
             onEmpezar={empezar}
-            onEditar={(r) => abrirRegistro(iniciar(r))}
+            aMedias={aMedias}
+            onEditar={(r) => abrirRegistro(aMedias(r) ? borradores[r.id] : iniciar(r))}
             onBorrar={borrar}
             onCopiar={copiar}
             onAvisar={(texto) => setAviso({ texto })}

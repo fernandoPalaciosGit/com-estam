@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import App from '../App'
 import { diarioLocal } from '../diario/repo'
+import { cerrar, iniciar } from '../registro/flujo'
 import { aHash, deHash, INICIO } from './ruta'
 
 let n = 0
@@ -135,6 +136,51 @@ describe('navegación', () => {
     history.back()
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     expect(boton('Miedo')).toBeInTheDocument()
+  })
+
+  it('editar no pisa el registro a medias, y la edición también se conserva', async () => {
+    const u = userEvent.setup()
+    const r = repo()
+    const guardado = (id: string, hecho: string, ts: number) =>
+      r.guardar(cerrar({ ...iniciar().borrador, hecho, tono: 'mal', impulso: ['huir'], juego: ['visto'], familia: 'miedo', luego: 'dije' }, ts, () => id))
+    await guardado('a', 'Primero', 2)
+    await guardado('b', 'Segundo', 1)
+    const { unmount } = render(<App repo={r} />)
+    await hastaElTercerPaso(u)
+    history.go(-3)
+    await u.click(await screen.findByRole('button', { name: 'Diario' }))
+    await screen.findByText('Primero', { selector: 'summary *' })
+
+    const editar = () => screen.getAllByRole('button', { name: 'Editar', hidden: true })
+    await u.click(editar()[0])
+    await u.type(screen.getByRole('textbox', { name: 'Qué pasó' }), ' cambiado')
+    await u.click(boton('Volver'))
+    await screen.findByRole('button', { name: 'Seguir editando', hidden: true })
+    // Editar otro no toca el anterior; mirarlo sin cambiar nada no deja rastro.
+    await u.click(editar()[0])
+    expect(screen.getByRole('textbox', { name: 'Qué pasó' })).toHaveValue('Segundo')
+    await u.click(boton('Volver'))
+    await screen.findByRole('button', { name: 'Seguir editando', hidden: true })
+    expect(editar()).toHaveLength(1)
+    unmount()
+
+    render(<App repo={r} />)
+    await u.click(await screen.findByRole('button', { name: 'Seguir editando', hidden: true }))
+    expect(screen.getByRole('textbox', { name: 'Qué pasó' })).toHaveValue('Primero cambiado')
+    for (const b of ['Seguir', 'Seguir', 'Seguir', 'Seguir', 'Ver qué encaja', 'Era miedo', 'Guardar']) await u.click(boton(b))
+    await waitFor(() => expect(location.hash).toBe('#/hecho'))
+    expect((await r.listar()).map((x) => x.hecho)).toEqual(['Primero cambiado', 'Segundo'])
+
+    await u.click(boton('Volver'))
+    await titulo('Momentos')
+    await u.click(boton('Volver'))
+    await u.click(await screen.findByRole('button', { name: 'Seguir con el registro' }))
+    await titulo('¿Cómo era la sensación?')
+    await u.click(boton('Volver'))
+    await u.click(await screen.findByRole('button', { name: 'Calor en la cara' }))
+    await u.click(boton('Volver'))
+    await titulo('¿Qué pasó?')
+    expect(screen.getByRole('textbox', { name: 'Qué pasó' })).toHaveValue('Perdí el hilo')
   })
 
   it('deslizar a la derecha vuelve; en vertical, desde el borde o sobre un control, no', async () => {
