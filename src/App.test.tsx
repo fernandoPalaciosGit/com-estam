@@ -62,7 +62,7 @@ describe('App', () => {
     const enlace = screen.getByRole('link', { name: 'Descargar' })
     expect(enlace).toHaveAttribute('href', '/rueda-de-las-emociones.pdf')
     expect(enlace).toHaveAttribute('download')
-    await u.click(screen.getByRole('button', { name: 'Ahora no' }))
+    await u.click(screen.getByRole('button', { name: 'Cerrar' }))
     await waitFor(() => expect(screen.queryByRole('link', { name: 'Descargar' })).not.toBeInTheDocument())
   })
 
