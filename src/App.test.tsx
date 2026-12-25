@@ -59,11 +59,11 @@ describe('App', () => {
     const u = userEvent.setup()
     render(<App repo={repo()} />)
     await u.click(screen.getByRole('button', { name: 'La rueda en papel' }))
-    const enlace = screen.getByRole('link', { name: 'Descargar la hoja' })
+    const enlace = screen.getByRole('link', { name: 'Descargar' })
     expect(enlace).toHaveAttribute('href', '/rueda-de-las-emociones.pdf')
     expect(enlace).toHaveAttribute('download')
     await u.click(screen.getByRole('button', { name: 'Ahora no' }))
-    expect(screen.queryByRole('link', { name: 'Descargar la hoja' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: 'Descargar' })).not.toBeInTheDocument()
   })
 
   it('avisa de que el hecho se ha convertido en explicación', async () => {

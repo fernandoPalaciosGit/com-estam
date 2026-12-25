@@ -18,6 +18,7 @@
 | 2026-12-25 | Lo señalado en la rueda antes de registrar se conserva y se contrasta con las pistas en «Ponle nombre». Va por delante de la propuesta de la app. |
 | 2026-12-25 | El aviso de pedir ayuda por intensidad alta ya no salta con calma o alegría. Sí salta siempre que hay alivio rápido. |
 | 2026-12-25 | Hoja en PDF desde el centro de la rueda. Es un archivo estático que genera `scripts/generar-hoja.mjs`. |
+| 2026-12-25 | La hoja ofrece «Descargar» y «Compartir» por separado. Desde la pantalla de inicio del iPhone solo hay «Guardar o compartir»: allí una descarga deja una vista previa sin botón de volver. |
 
 **Com estam?** es una web app de registro emocional para un grupo familiar, hecha con React, TypeScript, Tailwind, Vite, Vitest y pnpm.
 

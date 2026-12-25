@@ -1,37 +1,45 @@
-import { useEffect, useId, useRef, type MouseEvent } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { botonPrincipal, botonSecundario } from '../ui/estilos'
+import { compartir, HOJA, opcionesHoja, pedirHoja } from './entrega'
 
-const HOJA = '/rueda-de-las-emociones.pdf'
+const conIcono = 'flex items-center justify-center gap-2'
+
+const Icono = ({ trazo }: { trazo: string }) => (
+  <svg viewBox="0 0 24 24" className="size-6 flex-none" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={trazo} />
+  </svg>
+)
 
 /** Ofrece la hoja de papel de la rueda, desde el centro de la rueda. */
 export function Papel({ onCerrar }: { onCerrar: () => void }) {
   const ref = useRef<HTMLDialogElement>(null)
-  const fichero = useRef<File | null>(null)
+  const hoja = useRef<Promise<File> | null>(null)
+  const [error, setError] = useState(false)
   const id = useId()
+  const opciones = opcionesHoja()
 
   useEffect(() => {
     const d = ref.current!
     d.showModal()
-    // Se pide ya: Safari solo deja abrir el menú de compartir justo después del toque.
-    if (window.matchMedia?.('(pointer: coarse)').matches)
-      fetch(HOJA)
-        .then((r) => (r.ok ? r.blob() : null))
-        .then((b) => {
-          if (b) fichero.current = new File([b], HOJA.slice(1), { type: 'application/pdf' })
-        })
-        .catch(() => {})
     return () => d.close()
   }, [])
 
-  // En el móvil, el menú de compartir (imprimir, guardar, enviar) es más útil que una
-  // descarga escondida en Archivos. Si no se puede, el enlace descarga la hoja.
-  const descargar = (e: MouseEvent) => {
-    const datos = fichero.current && { files: [fichero.current] }
-    if (!datos || !navigator.canShare?.(datos)) return
-    e.preventDefault()
-    navigator.share(datos).then(onCerrar, (error: unknown) => {
-      if (!(error instanceof DOMException && error.name === 'AbortError')) location.assign(HOJA)
-    })
+  // Se pide al abrir: Safari solo deja abrir el menú de compartir justo después del toque.
+  useEffect(() => {
+    if (!opciones.compartir) return
+    hoja.current = pedirHoja()
+    hoja.current.catch(() => {})
+  }, [opciones.compartir])
+
+  const alCompartir = async () => {
+    setError(false)
+    try {
+      if (await compartir(await (hoja.current ?? pedirHoja()))) onCerrar()
+    } catch {
+      setError(true)
+      // El siguiente intento la vuelve a pedir.
+      hoja.current = null
+    }
   }
 
   return (
@@ -47,9 +55,21 @@ export function Papel({ onCerrar }: { onCerrar: () => void }) {
           La rueda, en papel
         </h2>
         <p>Una hoja con más de cien palabras para nombrar lo que sientes. Imprímela, tenla a la vista o llévala al grupo.</p>
-        <a href={HOJA} download onClick={descargar} className={`${botonPrincipal} text-center`}>
-          Descargar la hoja
-        </a>
+        <div className="grid auto-cols-fr grid-flow-col gap-2.5">
+          {opciones.descargar && (
+            <a href={HOJA} download className={`${botonPrincipal} ${conIcono}`}>
+              <Icono trazo="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16" />
+              Descargar
+            </a>
+          )}
+          {opciones.compartir && (
+            <button type="button" className={`${opciones.descargar ? botonSecundario : botonPrincipal} ${conIcono}`} onClick={alCompartir}>
+              <Icono trazo="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+              {opciones.descargar ? 'Compartir' : 'Guardar o compartir'}
+            </button>
+          )}
+        </div>
+        {error && <p role="alert">No se ha podido compartir la hoja. Vuelve a intentarlo.</p>}
         <button type="button" className={botonSecundario} onClick={onCerrar}>
           Ahora no
         </button>
