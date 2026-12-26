@@ -4,6 +4,7 @@ import { describirCambio, efectos, fechaCorta, exportarTexto, MINIMO_PATRONES, r
 import { frase, nombreEmocion } from '../domain/emocion'
 import type { Registro } from '../domain/registro'
 import { Cadena, FraseParaDecir } from '../registro/Proceso'
+import { compartir, desdeInicio, sePuedeCompartir } from '../ui/compartir'
 import { Icono } from '../ui/Icono'
 import { PieFijo } from '../ui/PieFijo'
 import { botonPrincipal, botonSecundario } from '../ui/estilos'
@@ -67,14 +68,20 @@ export function Diario({
   const cuenta = recuento(registros)
   const max = cuenta[0]?.veces ?? 1
   const empate = cuenta[1]?.veces === max
-  const exportar = () => {
+  const exportar = async () => {
     const ahora = Date.now()
-    const blob = new Blob([exportarTexto(registros, ahora)], { type: 'text/markdown;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const a = Object.assign(document.createElement('a'), {
-      href: url,
-      download: `que-tens-${new Date(ahora).toISOString().slice(0, 10)}.md`,
-    })
+    const nombre = `que-tens-${new Date(ahora).toISOString().slice(0, 10)}.md`
+    const archivo = new File([exportarTexto(registros, ahora)], nombre, { type: 'text/markdown;charset=utf-8' })
+    if (desdeInicio() && sePuedeCompartir(archivo)) {
+      try {
+        await compartir(archivo)
+      } catch {
+        onAvisar('No se ha podido exportar. Vuelve a intentarlo.')
+      }
+      return
+    }
+    const url = URL.createObjectURL(archivo)
+    const a = Object.assign(document.createElement('a'), { href: url, download: nombre })
     a.click()
     URL.revokeObjectURL(url)
   }

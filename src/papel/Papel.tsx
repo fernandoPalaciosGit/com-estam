@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Dialogo } from '../ui/Dialogo'
+import { compartir } from '../ui/compartir'
 import { Icono } from '../ui/Icono'
 import { botonPrincipal, botonSecundario } from '../ui/estilos'
-import { compartir, HOJA, opcionesHoja, pedirHoja } from './entrega'
+import { HOJA, opcionesHoja, pedirHoja } from './entrega'
 
 const conIcono = 'flex items-center justify-center gap-2'
 

@@ -37,7 +37,7 @@ El objetivo es que sea más fácil empezar una conversación. La app no la susti
 | 2026-12-26 | Se puede registrar un momento desde cualquier nivel de la rueda, no solo desde los matices: obligar a afinar llevaría a elegir una palabra que no encaja. En «Ponle nombre» se puede concretar más. |
 | 2026-12-26 | Vacío y Autodesprecio recuerdan el 024 y el 112; Pánico, la atención médica; Apatía, consultarlo si dura. |
 | 2026-12-26 | Registrar un momento es la acción principal y fija abajo en el diario y en el momento guardado; si hay uno a medias, lo retoma. Tras guardar, «Diario» va en la cabecera, como en la rueda. Si el momento pide ayuda, registrar otro deja de ser fijo y principal para no competir con el aviso. |
-| 2026-12-26 | Copiar y exportar van juntos bajo «Llévate tu diario», con un único aviso de que salen sin cifrar. «Borrar mis datos», abajo a la izquierda y en rojo como en la Rueda de la vida, pide confirmación y borra también lo que está a medias. |
+| 2026-12-26 | Copiar y exportar van juntos bajo «Llévate tu diario», con un único aviso de que salen sin cifrar. «Borrar mis datos», abajo a la izquierda y en rojo como en la Rueda de la vida, pide confirmación y borra también lo que está a medias. Desde la pantalla de inicio del iPhone, exportar abre el menú del sistema en vez de descargar, como la hoja. |
 
 ## Punto de partida
 
