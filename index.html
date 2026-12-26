@@ -3,16 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://comestam.estoyenello.app/" />
     <meta name="theme-color" content="#33133b" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap" />
     <link rel="icon" href="/icono.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icono-180.png" />
-    <meta name="description" content="Ponle nombre a lo que sientes." />
+    <meta name="description" content="Parte de una emoción grande y acércate a la palabra que encaja con lo que sientes. Tu diario se queda en tu navegador." />
+    <!-- Nombre bajo el icono al añadirla a la pantalla de inicio: el título es más largo. -->
+    <meta name="apple-mobile-web-app-title" content="Com estam?" />
     <!-- Vista previa al compartir: icono cuadrado y pequeño, con dirección absoluta. -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Estoy en ello" />
+    <meta property="og:locale" content="es_ES" />
     <meta property="og:title" content="Com estam?" />
     <meta property="og:description" content="Ponle nombre a lo que sientes." />
     <meta property="og:url" content="https://comestam.estoyenello.app/" />
@@ -21,10 +26,64 @@
     <meta property="og:image:width" content="180" />
     <meta property="og:image:height" content="180" />
     <meta name="twitter:card" content="summary" />
-    <title>Com estam?</title>
+    <title>Rueda de las emociones interactiva – Com estam?</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://comestam.estoyenello.app/#web",
+            "name": "Com estam?",
+            "url": "https://comestam.estoyenello.app/",
+            "inLanguage": "es",
+            "description": "Parte de una emoción grande y acércate a la palabra que encaja con lo que sientes. Tu diario se queda en tu navegador.",
+            "publisher": {
+              "@id": "https://estoyenello.app/#organizacion"
+            },
+            "alternateName": "Rueda de las emociones"
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://estoyenello.app/#organizacion",
+            "name": "Estoy en ello",
+            "url": "https://estoyenello.app/",
+            "logo": "https://estoyenello.app/icono-180.png"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://comestam.estoyenello.app/#app",
+            "name": "Com estam?",
+            "url": "https://comestam.estoyenello.app/",
+            "description": "Parte de una emoción grande y acércate a la palabra que encaja con lo que sientes. Tu diario se queda en tu navegador.",
+            "inLanguage": "es",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requiere JavaScript",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": 0,
+              "priceCurrency": "EUR"
+            },
+            "featureList": [
+              "Rueda de las emociones con definiciones",
+              "Registro guiado de un momento",
+              "Diario guardado en el propio navegador",
+              "Hoja de la rueda en PDF"
+            ],
+            "image": "https://comestam.estoyenello.app/icono-180.png",
+            "publisher": {
+              "@id": "https://estoyenello.app/#organizacion"
+            },
+            "alternateName": "Rueda de las emociones"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--entrada--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

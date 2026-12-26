@@ -2,4 +2,7 @@
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
+
+# La hoja transcribe un original de origen sin confirmar: no se enseña en buscadores.
+/rueda-de-las-emociones.pdf
   X-Robots-Tag: noindex

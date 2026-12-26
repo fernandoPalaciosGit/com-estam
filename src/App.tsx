@@ -19,6 +19,9 @@ import { botonClaro, botonSecundario } from './ui/estilos'
 
 const TITULOS = { rueda: 'Què tens?', hoja: 'Què tens?', registro: 'Nuevo momento', hecho: 'Tu momento', diario: 'Diario' } as const
 
+/** El mismo título que `index.html`: es el que enseñan los buscadores. */
+const TITULO_WEB = 'Rueda de las emociones interactiva – Com estam?'
+
 export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
   const repo = useMemo(() => repoInicial ?? diarioLocal(), [repoInicial])
   const diario = useDiario(repo)
@@ -85,7 +88,7 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
   }, [repo, alLlegar, ponerBorradores, reemplazar])
 
   useEffect(() => {
-    document.title = vista === 'rueda' || vista === 'hoja' ? 'Com estam?' : `${TITULOS[vista]} · Com estam?`
+    document.title = vista === 'rueda' || vista === 'hoja' ? TITULO_WEB : `${TITULOS[vista]} · Com estam?`
   }, [vista])
 
   const inicio = ruta.vista === 'rueda' ? ruta : INICIO

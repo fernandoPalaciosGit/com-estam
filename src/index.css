@@ -60,3 +60,9 @@ h3 {
     transition: none !important;
   }
 }
+
+/* Texto del HTML inicial (Entrada.tsx). Espera un poco: si la app carga rápido, no llega a verse. */
+.entrada {
+  animation: entrar 0.3s 0.8s backwards;
+}
+@keyframes entrar { from { opacity: 0; } }

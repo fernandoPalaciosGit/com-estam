@@ -16,6 +16,10 @@ pnpm dev
 pnpm test && pnpm lint && pnpm build
 ```
 
+## Buscadores y asistentes de IA
+
+Al compilar, `src/prerender.tsx` escribe `src/Entrada.tsx` en el HTML, porque muchos robots no ejecutan JavaScript. Título, descripción y datos estructurados están en `index.html`; los permisos, en `public/robots.txt`; las páginas, en `public/sitemap.xml`; el resumen para asistentes, en `public/llms.txt`.
+
 ## Publicación
 
 Cloudflare Workers sirve `dist` (`wrangler.jsonc`). Con el repositorio conectado, cada subida a `main` se publica sola:
