@@ -192,16 +192,16 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
       <main {...deslizar} className="touch-pan-y touch-pinch-zoom">
         {(vista === 'rueda' || vista === 'hoja') && (
           <section>
-            <div className="bg-berenjena px-1.5 pt-1 pb-6.5 text-white">
+            <div className="bg-berenjena px-1.5 pt-1 pb-3.5 text-white">
               <Rueda
                 familia={inicio.familia}
                 palabra={inicio.palabra}
-                onFamilia={(familia) => (familia ? abrir({ vista: 'rueda', familia, palabra: null }) : volver())}
+                onFamilia={(familia) => abrir({ vista: 'rueda', familia, palabra: null })}
                 onPalabra={(palabra) => reemplazar({ ...inicio, palabra })}
                 onHoja={() => abrir({ vista: 'hoja' })}
               />
               <PanelDefinicion d={d} />
-              <div className="mx-auto mt-3.5 max-w-[430px] px-4.5">
+              <div className="sticky bottom-0 mx-auto mt-1 max-w-[430px] bg-berenjena px-4.5 py-3 shadow-[0_0_0_2px_var(--color-berenjena)]">
                 <button type="button" className={botonClaro} onClick={empezar}>
                   {pendiente ? 'Seguir con el registro' : inicio.familia ? `Registrar un momento de ${d.titulo.toLowerCase()}` : 'Registrar un momento'}
                 </button>

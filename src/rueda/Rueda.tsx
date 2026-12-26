@@ -6,7 +6,8 @@ export interface RuedaProps {
   familia: FamiliaId | null
   /** Rama o matiz seleccionado dentro de la familia abierta. */
   palabra: string | null
-  onFamilia: (f: FamiliaId | null) => void
+  onFamilia: (f: FamiliaId) => void
+  /** Con null, el centro: se vuelve a la emoción general. */
   onPalabra: (p: string | null) => void
   /** Si está, el centro de la rueda entera ofrece la hoja de papel. */
   onHoja?: () => void
@@ -14,7 +15,7 @@ export interface RuedaProps {
 
 const PLUM = '#33133b'
 
-function Texto({ t, r, a, negrita }: { t: string; r: number; a: number; negrita?: boolean }) {
+function Texto({ t, r, a, negrita, justo }: { t: string; r: number; a: number; negrita?: boolean; /** Va en un hueco estrecho. */ justo?: boolean }) {
   return etiqueta(t, r, a).map((l) => (
     <text
       key={l.texto + l.y}
@@ -23,7 +24,7 @@ function Texto({ t, r, a, negrita }: { t: string; r: number; a: number; negrita?
       textAnchor="middle"
       fill="#2a1230"
       pointerEvents="none"
-      className={negrita ? 'font-display text-[16px] font-bold' : 'text-[16px] font-semibold'}
+      className={`${justo ? 'text-[15px]' : 'text-[16px]'} ${negrita ? 'font-display font-bold' : 'font-semibold'}`}
     >
       {l.texto}
     </text>
@@ -122,7 +123,7 @@ export function Rueda({ familia, palabra, onFamilia, onPalabra, onHoja }: RuedaP
         r.nombre,
         <Boton key={r.nombre} etiqueta={r.nombre} activo={palabra === r.nombre} onActivar={() => alternar(r.nombre)}>
           <path d={sector(50, 114, a, a + 120)} fill={tinte(f.color, 80)} stroke={PLUM} className={trazo} />
-          <Texto t={r.nombre} r={j === 2 ? 82 : 80} a={j === 2 ? 270 : a + 60} negrita />
+          <Texto t={r.nombre} r={j === 2 ? 82 : 80} a={[22, 158, 270][j]} negrita justo />
         </Boton>,
       )
       r.matices.forEach((m, i) =>
@@ -139,11 +140,11 @@ export function Rueda({ familia, palabra, onFamilia, onPalabra, onHoja }: RuedaP
       <>
         {normales}
         {encima}
-        <Boton etiqueta="Volver a la rueda entera" onActivar={() => onFamilia(null)}>
+        <Boton etiqueta={`${f.nombre}: qué es`} activo={!palabra} onActivar={() => onPalabra(null)}>
           <circle cx={200} cy={200} r={49} fill={f.color} stroke={PLUM} className={trazo} />
-          <Texto t={f.nombre} r={0} a={0} negrita />
+          <Texto t={f.nombre} r={0} a={0} negrita justo />
           <text x={200} y={224} textAnchor="middle" fill="#2a1230" className="text-[13px] font-medium" pointerEvents="none">
-            volver
+            qué es
           </text>
         </Boton>
       </>

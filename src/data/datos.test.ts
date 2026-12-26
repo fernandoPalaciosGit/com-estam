@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { DESCRIPCIONES } from './descripciones'
 import { FAMILIAS, FAMILIAS_IDS } from './emociones'
 import { HOJA } from './hoja'
 import { ordenar, PREGUNTAS } from './preguntas'
@@ -19,6 +20,33 @@ describe('datos de la rueda', () => {
       ...f.ramas.flatMap((r) => [r.nombre, ...r.matices]),
     ])
     expect(new Set(palabras).size).toBe(palabras.length)
+  })
+})
+
+describe('descripciones', () => {
+  it('cada palabra de la rueda tiene la suya, y no sobra ninguna', () => {
+    for (const id of FAMILIAS_IDS) {
+      const { ramas } = FAMILIAS[id]
+      expect(Object.keys(DESCRIPCIONES[id].ramas)).toEqual(ramas.map((r) => r.nombre))
+      expect(Object.keys(DESCRIPCIONES[id].matices)).toEqual(ramas.flatMap((r) => r.matices))
+    }
+  })
+
+  it('la clave completa la frase «Matiz si…» y el resto son frases cerradas', () => {
+    for (const d of Object.values(DESCRIPCIONES))
+      for (const m of Object.values(d.matices)) {
+        expect(m.clave).toMatch(/^si .*[^.]$/)
+        for (const t of [m.texto, m.distinto]) expect(t).toMatch(/\.$/)
+      }
+  })
+
+  it('cuando un matiz manda a mirar otra palabra, esa palabra existe', () => {
+    const rueda = Object.values(FAMILIAS).flatMap((f) => [f.nombre, ...f.ramas.flatMap((r) => [r.nombre, ...r.matices])]).map((p) => p.toLowerCase())
+    for (const d of Object.values(DESCRIPCIONES))
+      for (const m of Object.values(d.matices)) {
+        const destino = /\bmira ([^,.]+)/.exec(m.distinto)?.[1]
+        for (const p of destino?.split(' o ') ?? []) expect(rueda).toContain(p)
+      }
   })
 })
 

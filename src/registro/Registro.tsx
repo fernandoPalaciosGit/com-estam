@@ -150,8 +150,19 @@ export function Registro({
             onPalabra={(m) => hacer({ tipo: 'matiz', matiz: m })}
           />
           <PanelDefinicion d={d} />
+          {b.familia && (
+            <div className="mx-auto mt-3 max-w-[430px] px-4.5">
+              <button
+                type="button"
+                className="min-h-11 w-full rounded-2xl border-[1.5px] border-lila px-4 py-2.5 font-semibold"
+                onClick={() => hacer({ tipo: 'familia', familia: null })}
+              >
+                Buscar en otra emoción
+              </button>
+            </div>
+          )}
         </div>
-        <p className="text-suave">Elige el matiz que te haga pensar «sí, era eso». Si ninguno encaja, toca el centro y busca en otra familia.</p>
+        <p className="text-suave">Elige el matiz que te haga pensar «sí, era eso». Si ninguno encaja, busca en otra emoción.</p>
       </>
     )
   }

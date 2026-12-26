@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it } from 'vitest'
+import { DESCRIPCIONES } from '../data/descripciones'
 import type { FamiliaId } from '../data/emociones'
 import { definicion } from './definicion'
 import { Rueda } from './Rueda'
@@ -31,6 +32,9 @@ describe('definicion', () => {
   it('acompaña el matiz con las palabras de la hoja y lo que suele pedir', () => {
     expect(definicion('miedo', 'Nervios')).toMatchObject({ otras: 'ansioso, preocupado', pide: 'decir en voz alta qué temo que pase' })
   })
+  it('la rama ayuda a elegir entre sus dos matices', () => {
+    expect(definicion('desconcierto', 'Ambivalencia').elegir?.map((e) => e.matiz)).toEqual(['Indecisión', 'Contradicción'])
+  })
   it('la culpa pide reparar', () => {
     expect(definicion('verguenza', 'Pesar').pide).toBe('reconocerlo y reparar lo que se pueda')
   })
@@ -42,16 +46,18 @@ describe('Rueda', () => {
     expect(screen.getAllByRole('button')).toHaveLength(8)
   })
 
-  it('abre una familia, elige un matiz y vuelve', async () => {
+  it('abre una familia, elige un matiz y el centro vuelve a explicar la familia', async () => {
     const u = userEvent.setup()
     render(<Envoltorio />)
     await u.click(screen.getByRole('button', { name: 'Miedo' }))
     expect(screen.getAllByRole('button')).toHaveLength(10)
     await u.click(screen.getByRole('button', { name: 'Duda' }))
     expect(screen.getByRole('button', { name: 'Duda' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByText('Dudo de si estoy a la altura. Es un matiz de inseguridad.')).toBeInTheDocument()
-    await u.click(screen.getByRole('button', { name: 'Volver a la rueda entera' }))
-    expect(screen.getAllByRole('button')).toHaveLength(8)
+    expect(screen.getByText(DESCRIPCIONES.miedo.matices.Duda.texto)).toBeInTheDocument()
+    await u.click(screen.getByRole('button', { name: 'Miedo: qué es' }))
+    expect(screen.getByRole('button', { name: 'Miedo: qué es' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByText(DESCRIPCIONES.miedo.texto)).toBeInTheDocument()
+    expect(screen.getAllByRole('button')).toHaveLength(10)
   })
 
   it('se maneja con el teclado', async () => {
