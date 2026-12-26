@@ -67,7 +67,7 @@ export const FAMILIAS: Record<FamiliaId, Familia> = {
   },
   miedo: {
     nombre: 'Miedo',
-    color: '#b9a3f7',
+    color: '#8b93a5',
     definicion: 'Algo que me importa puede salir dañado.',
     pide: 'decir en voz alta qué temo que pase',
     ramas: [
@@ -89,7 +89,7 @@ export const FAMILIAS: Record<FamiliaId, Familia> = {
   },
   rechazo: {
     nombre: 'Rechazo',
-    color: '#acd354',
+    color: '#b5ad4e',
     definicion: 'Quiero distancia de algo o de alguien.',
     pide: 'distancia de la conducta, sin despreciar a la persona',
     ramas: [
