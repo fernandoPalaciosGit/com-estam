@@ -33,7 +33,8 @@ Cada persona registra en privado lo que siente y decide, cada vez, si comparte a
 - **Com estam?** (común): un tablero con lo que cada uno ha querido compartir hoy.
 
 El objetivo es que sea más fácil empezar una conversación. La app no la sustituye, no vigila a nadie y no diagnostica.
-| 2026-12-26 | La rueda explica cada emoción en tres niveles (`src/data/descripciones.ts`): la familia dice qué es y dónde se nota; la rama acota y ayuda a elegir entre sus dos matices; el matiz trae cómo suena por dentro y con qué se confunde. El centro muestra la descripción de la familia y ya no sirve para volver: en la rueda se vuelve con la flecha o deslizando, y en «Ponle nombre» con «Buscar en otra emoción». |
+| 2026-12-26 | La rueda explica cada emoción en tres niveles (`src/data/descripciones.ts`): la familia dice qué es y dónde se nota; la rama acota y ayuda a elegir entre sus dos matices; el matiz trae cómo suena por dentro y con qué se confunde. El centro muestra la descripción de la familia (con un «?» cuando hay otra palabra elegida) y ya no sirve para volver: en la rueda se vuelve con la flecha o deslizando, y en «Ponle nombre» con «Buscar en otra emoción». |
+| 2026-12-26 | Se puede registrar un momento desde cualquier nivel de la rueda, no solo desde los matices: obligar a afinar llevaría a elegir una palabra que no encaja. En «Ponle nombre» se puede concretar más. |
 | 2026-12-26 | Vacío y Autodesprecio recuerdan el 024 y el 112; Pánico, la atención médica; Apatía, consultarlo si dura. |
 
 ## Punto de partida

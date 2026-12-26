@@ -143,9 +143,12 @@ export function Rueda({ familia, palabra, onFamilia, onPalabra, onHoja }: RuedaP
         <Boton etiqueta={`${f.nombre}: qué es`} activo={!palabra} onActivar={() => onPalabra(null)}>
           <circle cx={200} cy={200} r={49} fill={f.color} stroke={PLUM} className={trazo} />
           <Texto t={f.nombre} r={0} a={0} negrita justo />
-          <text x={200} y={224} textAnchor="middle" fill="#2a1230" className="text-[13px] font-medium" pointerEvents="none">
-            qué es
-          </text>
+          {/* Solo si hay otra palabra elegida: invita a volver a la emoción general sin añadir texto. */}
+          {palabra && (
+            <text x={200} y={227} textAnchor="middle" fill="#2a1230" className="font-display text-[17px] font-bold" pointerEvents="none">
+              ?
+            </text>
+          )}
         </Boton>
       </>
     )
