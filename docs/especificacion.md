@@ -39,6 +39,7 @@ El objetivo es que sea más fácil empezar una conversación. La app no la susti
 | 2026-12-26 | Registrar un momento es la acción principal y fija abajo en el diario y en el momento guardado; si hay uno a medias, lo retoma. Tras guardar, «Diario» va en la cabecera, como en la rueda. Si el momento pide ayuda, registrar otro deja de ser fijo y principal para no competir con el aviso. |
 | 2026-12-26 | Copiar y exportar van juntos bajo «Llévate tu diario», con un único aviso de que salen sin cifrar. «Borrar mis datos», abajo a la izquierda y en rojo como en la Rueda de la vida, pide confirmación y borra también lo que está a medias. Desde la pantalla de inicio del iPhone, exportar abre el menú del sistema en vez de descargar, como la hoja. |
 | 2026-12-26 | Miedo pasa de lila a gris pizarra y Rechazo de verde lima a oliva, también en el icono y en la hoja. El miedo se asocia sobre todo con el negro, que se perdería sobre el fondo berenjena; el oliva se acerca al amarillo oscuro y al marrón del asco. El nombre va siempre junto al color. |
+| 2026-12-26 | Un momento nuevo empieza siempre en la rueda: «Registrar un momento» (diario) y «Registrar otro momento» (tras guardar) llevan a ella sin nada señalado, no a la primera pregunta. «Seguir con el registro» retoma el que está a medias en su paso, sin pasar por la rueda. |
 
 ## Punto de partida
 

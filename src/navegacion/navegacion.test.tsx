@@ -86,32 +86,62 @@ describe('navegación', () => {
     expect(boton('Registrar un momento')).toBeInTheDocument()
   })
 
-  it('registrar otro momento ocupa el sitio del anterior y el diario no se repite', async () => {
+  it('un momento nuevo empieza siempre en la rueda, sin nada señalado ni pasos acumulados', async () => {
     const u = userEvent.setup()
     const r = repo()
     render(<App repo={r} />)
+    const enLaRueda = async () => {
+      await waitFor(() => expect(history.state).toMatchObject({ i: 0, ruta: INICIO }))
+      expect(location.hash).toBe('#/')
+      expect(boton('Miedo')).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Volver' })).not.toBeInTheDocument()
+    }
+
+    // Desde el diario vacío, aunque antes se hubiera señalado una emoción.
+    await u.click(boton('Miedo'))
     await u.click(boton('Diario'))
+    await titulo('Aún no hay momentos')
+    await u.click(boton('Registrar un momento'))
+    await enLaRueda()
+
     await hastaElTercerPaso(u)
     await terminarDesdeElTercero(u)
     await waitFor(() => expect(location.hash).toBe('#/hecho'))
 
-    // Un toque sin querer se deshace volviendo al momento guardado.
+    // Tras guardar.
     await u.click(boton('Registrar otro momento'))
-    await titulo('¿Qué pasó?')
-    await u.click(boton('Volver'))
-    await titulo('Así fue el proceso')
-
-    await u.click(boton('Registrar otro momento'))
-    await u.type(screen.getByRole('textbox', { name: 'Qué pasó' }), 'Otra cosa')
-    for (const b of ['Seguir', 'Calor en la cara', 'Seguir']) await u.click(boton(b))
+    await enLaRueda()
+    await hastaElTercerPaso(u)
     await terminarDesdeElTercero(u)
     await waitFor(() => expect(location.hash).toBe('#/hecho'))
     expect(await r.listar()).toHaveLength(2)
 
+    // Desde el diario con momentos.
     await u.click(boton('Diario'))
     await titulo('Momentos')
-    await u.click(boton('Volver'))
+    await u.click(boton('Registrar un momento'))
+    await enLaRueda()
+  })
+
+  it('un registro a medias se retoma desde el diario donde se dejó', async () => {
+    const u = userEvent.setup()
+    render(<App repo={repo()} />)
+    await hastaElTercerPaso(u)
+    history.go(-3)
+    await u.click(await screen.findByRole('button', { name: 'Diario' }))
+    await titulo('Aún no hay momentos')
+    await u.click(boton('Seguir con el registro'))
+    await titulo('¿Cómo era la sensación?')
+  })
+
+  it('si la app se abrió en el diario, registrar también lleva a la rueda', async () => {
+    const u = userEvent.setup()
+    history.replaceState(null, '', '#/diario')
+    render(<App repo={repo()} />)
+    await titulo('Aún no hay momentos')
+    await u.click(boton('Registrar un momento'))
     await titulo('Què tens?')
+    expect(location.hash).toBe('#/')
   })
 
   it('al recargar sigue en la misma pantalla', async () => {

@@ -65,7 +65,7 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
     },
     [cambiarFlujo],
   )
-  const { ruta, abrir, irA, reemplazar, volver, salirDelRegistro } = useRuta(alLlegar)
+  const { ruta, abrir, irA, irAlInicio, reemplazar, volver, salirDelRegistro } = useRuta(alLlegar)
   const { vista } = ruta
 
   // Al cargar: se recupera lo que quedó sin terminar y, si se recargó en medio de un registro, su paso.
@@ -108,6 +108,9 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
   const empezar = () =>
     // Lo señalado en la rueda no se pierde: se contrasta con las pistas al ponerle nombre.
     abrirRegistro(pendiente ? nuevo : iniciar(undefined, inicio.familia ? { familia: inicio.familia, matiz: inicio.palabra } : undefined))
+
+  /** Fuera de la rueda, un momento nuevo empieza en ella; el que está a medias se retoma donde se dejó. */
+  const empezarFuera = pendiente ? empezar : irAlInicio
 
   const seguir = () => {
     const e = avanzar(flujo!, { tipo: 'siguiente' })
@@ -259,12 +262,12 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
             <Cadena r={guardado} />
             {/* Si toca pedir ayuda, llamar va antes que seguir escribiendo: la acción deja de ser fija y principal. */}
             {pideAyudaAhora(guardado) ? (
-              <button type="button" className={`${botonSecundario} mb-10`} onClick={empezar}>
+              <button type="button" className={`${botonSecundario} mb-10`} onClick={empezarFuera}>
                 {otroMomento}
               </button>
             ) : (
               <PieFijo>
-                <button type="button" className={botonPrincipal} onClick={empezar}>
+                <button type="button" className={botonPrincipal} onClick={empezarFuera}>
                   {otroMomento}
                 </button>
               </PieFijo>
@@ -282,7 +285,7 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
             abiertos={abiertos}
             setAbiertos={setAbiertos}
             pendiente={pendiente}
-            onEmpezar={empezar}
+            onEmpezar={empezarFuera}
             onBorrarTodo={borrarTodo}
             aMedias={aMedias}
             onEditar={(r) => abrirRegistro(aMedias(r) ? borradores[r.id] : iniciar(r))}

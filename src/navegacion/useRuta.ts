@@ -98,6 +98,23 @@ export function useRuta(alLlegar: (r: Ruta) => boolean) {
     [abrir, volver],
   )
 
+  /** Vuelve a la rueda sin nada señalado, en la primera entrada: lo recorrido hasta aquí no se acumula. */
+  const irAlInicio = useCallback(() => {
+    if (saltando.current) return
+    const { i } = aqui.current
+    alturas.current.delete(0)
+    if (i === 0) {
+      reemplazar(INICIO)
+      scrollTo(0, 0)
+      return
+    }
+    saltando.current = true
+    alAterrizar.current = () => reemplazar(INICIO)
+    // Se ve ya, sin esperar a que el navegador acabe de retroceder.
+    setEntrada({ ruta: INICIO, i: 0 })
+    history.go(-i)
+  }, [reemplazar])
+
   /** Sale de todos los pasos del registro a la vez y, si se indica, abre otra pantalla en su lugar. */
   const salirDelRegistro = useCallback(
     (destino?: Ruta) => {
@@ -128,5 +145,5 @@ export function useRuta(alLlegar: (r: Ruta) => boolean) {
     [abrir, reemplazar],
   )
 
-  return { ruta: entrada.ruta, abrir, irA, reemplazar, volver, salirDelRegistro }
+  return { ruta: entrada.ruta, abrir, irA, irAlInicio, reemplazar, volver, salirDelRegistro }
 }
