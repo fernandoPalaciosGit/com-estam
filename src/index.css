@@ -25,11 +25,14 @@
   /* Lo elegido y lo pulsable. No usa amarillo ni ningún otro color de la rueda: el color queda para las emociones. */
   --color-accion: light-dark(#33133b, #eadcee);
   --color-sobre-accion: light-dark(#ffffff, #2a1230);
+  /* Borrarlo todo. Más oscuro que el coral de Enfado, para que no se lea como una emoción. */
+  --color-peligro: light-dark(#b3261e, #f2b8b5);
+  --color-sobre-peligro: light-dark(#ffffff, #601410);
 }
 
 html {
-  /* La cabecera es fija: lo que recibe el foco no debe quedar debajo. */
-  scroll-padding-top: 72px;
+  /* La cabecera y el pie son fijos: lo que recibe el foco no debe quedar debajo. */
+  scroll-padding-block: 72px 88px;
 }
 
 :root {

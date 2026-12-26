@@ -5,6 +5,7 @@ import { esNarrativa, proponer } from '../domain/emocion'
 import { definicion } from '../rueda/definicion'
 import { PanelDefinicion } from '../rueda/PanelDefinicion'
 import { Rueda } from '../rueda/Rueda'
+import { PieFijo } from '../ui/PieFijo'
 import { avisoCaja, botonPrincipal, campo } from '../ui/estilos'
 import { esIntuicion, flujo, MAXIMOS, PASOS, puedeSeguir, ULTIMO_PASO, type Accion, type EstadoFlujo } from './flujo'
 import { Intensidad, Opciones } from './Opciones'
@@ -195,7 +196,7 @@ export function Registro({
       </h2>
       {cuerpo}
       {/* Siempre a mano, aunque la lista de opciones sea larga. */}
-      <div className="sticky bottom-0 -mx-4.5 bg-fondo px-4.5 pt-3 pb-4">
+      <PieFijo>
         <button
           type="button"
           className={botonPrincipal}
@@ -204,7 +205,7 @@ export function Registro({
         >
           {siguiente}
         </button>
-      </div>
+      </PieFijo>
     </section>
   )
 }

@@ -12,6 +12,8 @@ export interface DiarioRepo {
   listar(): Promise<Registro[]>
   guardar(r: Registro): Promise<void>
   borrar(id: string): Promise<void>
+  /** Vacía el diario entero, también lo que quedó a medias. */
+  borrarTodo(): Promise<void>
   leerBorradores(): Promise<Borradores>
   guardarBorrador(e: EstadoFlujo): Promise<void>
   quitarBorrador(clave: string): Promise<void>
@@ -51,6 +53,10 @@ export function diarioLocal(nombre = NOMBRE): DiarioRepo {
     },
     async borrar(id) {
       await (await conexion()).delete('registros', id)
+    },
+    async borrarTodo() {
+      const tx = (await conexion()).transaction(['registros', 'estado'], 'readwrite')
+      await Promise.all([tx.objectStore('registros').clear(), tx.objectStore('estado').clear(), tx.done])
     },
     async leerBorradores() {
       const tx = (await conexion()).transaction('estado', 'readwrite')

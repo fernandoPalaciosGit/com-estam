@@ -36,6 +36,8 @@ El objetivo es que sea más fácil empezar una conversación. La app no la susti
 | 2026-12-26 | La rueda explica cada emoción en tres niveles (`src/data/descripciones.ts`): la familia dice qué es y dónde se nota; la rama acota y ayuda a elegir entre sus dos matices; el matiz trae cómo suena por dentro y con qué se confunde. El centro muestra la descripción de la familia (con un «?» cuando hay otra palabra elegida) y ya no sirve para volver: en la rueda se vuelve con la flecha o deslizando, y en «Ponle nombre» con «Buscar en otra emoción». |
 | 2026-12-26 | Se puede registrar un momento desde cualquier nivel de la rueda, no solo desde los matices: obligar a afinar llevaría a elegir una palabra que no encaja. En «Ponle nombre» se puede concretar más. |
 | 2026-12-26 | Vacío y Autodesprecio recuerdan el 024 y el 112; Pánico, la atención médica; Apatía, consultarlo si dura. |
+| 2026-12-26 | Registrar un momento es la acción principal y fija abajo en el diario y en el momento guardado; si hay uno a medias, lo retoma. Tras guardar, «Diario» va en la cabecera, como en la rueda. Si el momento pide ayuda, registrar otro deja de ser fijo y principal para no competir con el aviso. |
+| 2026-12-26 | Copiar y exportar van juntos bajo «Llévate tu diario», con un único aviso de que salen sin cifrar. «Borrar mis datos», abajo a la izquierda y en rojo como en la Rueda de la vida, pide confirmación y borra también lo que está a medias. |
 
 ## Punto de partida
 
@@ -115,7 +117,7 @@ La caducidad debe borrar los datos de verdad, además de ocultarlos en pantalla.
 
 **Fase 3, la familia**
 - [ ] Pantalla de bienvenida que explique qué se ve y qué no.
-- [ ] Salir y borrar todos mis datos.
+- [ ] Salir y borrar todos mis datos del servidor (los del dispositivo ya se borran desde el diario).
 - [ ] Instalación en iPhone probada con cada persona.
 
 **Fuera de la v1:** notificaciones, menores, informes, IA, chat y estadísticas de grupo.

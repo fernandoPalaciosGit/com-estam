@@ -43,5 +43,10 @@ export function useDiario(repo: DiarioRepo) {
     [repo],
   )
 
-  return { registros, cargando, error, guardar, borrar }
+  const borrarTodo = useCallback(async () => {
+    await repo.borrarTodo()
+    setRegistros([])
+  }, [repo])
+
+  return { registros, cargando, error, guardar, borrar, borrarTodo }
 }

@@ -4,6 +4,7 @@ import { Diario } from './diario/Diario'
 import { diarioLocal, pedirPersistencia, type DiarioRepo } from './diario/repo'
 import { useDiario } from './diario/useDiario'
 import { cerrar, claveDe, estaVacio, flujo as avanzar, haCambiado, iniciar, NUEVO, type Borradores, type EstadoFlujo } from './registro/flujo'
+import { pideAyudaAhora } from './domain/emocion'
 import { AvisoAyuda, Cadena, FraseParaDecir, Nombre } from './registro/Proceso'
 import { Registro } from './registro/Registro'
 import { INICIO, type Ruta } from './navegacion/ruta'
@@ -15,7 +16,8 @@ import { PanelDefinicion } from './rueda/PanelDefinicion'
 import { Rueda } from './rueda/Rueda'
 import { Aviso, type AvisoDatos } from './ui/Aviso'
 import { Cabecera } from './ui/Cabecera'
-import { botonClaro, botonSecundario } from './ui/estilos'
+import { PieFijo } from './ui/PieFijo'
+import { botonClaro, botonPrincipal, botonSecundario } from './ui/estilos'
 
 const TITULOS = { rueda: 'Què tens?', hoja: 'Què tens?', registro: 'Nuevo momento', hecho: 'Tu momento', diario: 'Diario' } as const
 
@@ -63,7 +65,7 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
     },
     [cambiarFlujo],
   )
-  const { ruta, abrir, reemplazar, volver, salirDelRegistro } = useRuta(alLlegar)
+  const { ruta, abrir, irA, reemplazar, volver, salirDelRegistro } = useRuta(alLlegar)
   const { vista } = ruta
 
   // Al cargar: se recupera lo que quedó sin terminar y, si se recargó en medio de un registro, su paso.
@@ -158,6 +160,18 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
     }
   }
 
+  const borrarTodo = async () => {
+    try {
+      await diario.borrarTodo()
+      ponerBorradores({})
+      setAbiertos(new Set())
+      // Sustituye a un posible «Deshacer» anterior, que devolvería un momento ya borrado.
+      setAviso({ texto: 'Diario borrado' })
+    } catch {
+      setAviso({ texto: 'No se ha podido borrar.' })
+    }
+  }
+
   const copiar = async (t: string) => {
     try {
       await navigator.clipboard.writeText(t)
@@ -172,6 +186,7 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
   const enPortada = vista === 'hoja' || (vista === 'rueda' && !inicio.familia)
   const atras = enPortada ? undefined : volver
   const deslizar = useDeslizarAtras(atras)
+  const otroMomento = pendiente ? 'Seguir con el registro' : 'Registrar otro momento'
   const accionCabecera = 'min-h-11 rounded-xl px-3.5 py-2 font-semibold text-lila'
 
   return (
@@ -179,6 +194,11 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
       <Cabecera titulo={flujo?.borrador.id ? 'Editar momento' : TITULOS[vista]} onVolver={atras}>
         {(vista === 'rueda' || vista === 'hoja') && (
           <button type="button" className={accionCabecera} onClick={() => abrir({ vista: 'diario' })}>
+            Diario
+          </button>
+        )}
+        {vista === 'hecho' && (
+          <button type="button" className={accionCabecera} onClick={() => irA({ vista: 'diario' })}>
             Diario
           </button>
         )}
@@ -231,15 +251,24 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
         )}
 
         {guardado && (
-          <section className="mx-auto grid max-w-[620px] gap-4.5 px-4.5 pt-4.5 pb-10">
+          <section className="mx-auto grid max-w-[620px] gap-4.5 px-4.5 pt-4.5">
             <Nombre r={guardado} />
             <AvisoAyuda r={guardado} />
             <FraseParaDecir r={guardado} onCopiar={copiar} />
             <h3 className="mt-2 text-guia">Así fue el proceso</h3>
             <Cadena r={guardado} />
-            <button type="button" className={botonSecundario} onClick={() => abrir({ vista: 'diario' })}>
-              Ir al diario
-            </button>
+            {/* Si toca pedir ayuda, llamar va antes que seguir escribiendo: la acción deja de ser fija y principal. */}
+            {pideAyudaAhora(guardado) ? (
+              <button type="button" className={`${botonSecundario} mb-10`} onClick={empezar}>
+                {otroMomento}
+              </button>
+            ) : (
+              <PieFijo>
+                <button type="button" className={botonPrincipal} onClick={empezar}>
+                  {otroMomento}
+                </button>
+              </PieFijo>
+            )}
           </section>
         )}
 
@@ -252,7 +281,9 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
             {...diario}
             abiertos={abiertos}
             setAbiertos={setAbiertos}
+            pendiente={pendiente}
             onEmpezar={empezar}
+            onBorrarTodo={borrarTodo}
             aMedias={aMedias}
             onEditar={(r) => abrirRegistro(aMedias(r) ? borradores[r.id] : iniciar(r))}
             onBorrar={borrar}
@@ -263,7 +294,7 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
       </main>
 
       {vista === 'hoja' && <Papel onCerrar={volver} />}
-      <Aviso aviso={aviso} onCerrar={cerrarAviso} />
+      <Aviso aviso={aviso} sobrePie={vista === 'registro' || vista === 'hecho' || vista === 'diario'} onCerrar={cerrarAviso} />
     </>
   )
 }

@@ -16,6 +16,8 @@ export interface Entrada {
   i: number
   /** En un registro, posición de su primer paso, para poder salir de todos a la vez. */
   tramo?: number
+  /** Pantalla de la entrada anterior, para volver a ella en vez de abrirla otra vez. */
+  antes?: Ruta['vista']
 }
 
 export const INICIO: Extract<Ruta, { vista: 'rueda' }> = { vista: 'rueda', familia: null, palabra: null }

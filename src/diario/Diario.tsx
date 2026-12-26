@@ -1,11 +1,15 @@
-import type { Dispatch, SetStateAction } from 'react'
+import { useState, type Dispatch, type SetStateAction } from 'react'
 import { FAMILIAS } from '../data/emociones'
 import { describirCambio, efectos, fechaCorta, exportarTexto, MINIMO_PATRONES, recuento, ultimaSemana } from '../domain/diario'
 import { frase, nombreEmocion } from '../domain/emocion'
 import type { Registro } from '../domain/registro'
 import { Cadena, FraseParaDecir } from '../registro/Proceso'
+import { Icono } from '../ui/Icono'
+import { PieFijo } from '../ui/PieFijo'
 import { botonPrincipal, botonSecundario } from '../ui/estilos'
+import { Borrar, EnlaceBorrar } from './Borrar'
 
+const salida = `${botonSecundario} flex items-center justify-center gap-2 px-2! whitespace-nowrap max-[359px]:[&>svg]:hidden`
 
 export function Diario({
   registros,
@@ -14,9 +18,11 @@ export function Diario({
   abiertos,
   setAbiertos,
   aMedias,
+  pendiente,
   onEmpezar,
   onEditar,
   onBorrar,
+  onBorrarTodo,
   onCopiar,
   onAvisar,
 }: {
@@ -28,12 +34,22 @@ export function Diario({
   setAbiertos: Dispatch<SetStateAction<Set<string>>>
   /** Si este momento tiene una edición sin guardar. */
   aMedias: (r: Registro) => boolean
+  /** Hay un registro nuevo sin terminar. */
+  pendiente: boolean
   onEmpezar: () => void
   onEditar: (r: Registro) => void
   onBorrar: (r: Registro) => void
+  onBorrarTodo: () => void
   onCopiar: (t: string) => void
   onAvisar: (t: string) => void
 }) {
+  const [borrando, setBorrando] = useState(false)
+  const registrar = (
+    <button type="button" className={botonPrincipal} onClick={onEmpezar}>
+      {pendiente ? 'Seguir con el registro' : 'Registrar un momento'}
+    </button>
+  )
+
   if (!registros.length) {
     if (cargando) return <p className="mx-auto max-w-[620px] px-4.5 pt-6">Cargando tu diario…</p>
     return (
@@ -43,9 +59,7 @@ export function Diario({
           {error ??
             'Empieza por el último en que te quedaste sin palabras. Con tres registros verás qué emociones se repiten y qué haces con ellas.'}
         </p>
-        <button type="button" className={botonPrincipal} onClick={onEmpezar}>
-          Registrar un momento
-        </button>
+        {registrar}
       </section>
     )
   }
@@ -73,7 +87,7 @@ export function Diario({
   }
 
   return (
-    <section className="mx-auto grid max-w-[620px] gap-6.5 px-4.5 pt-5.5 pb-12">
+    <section className="mx-auto flex min-h-[calc(100dvh-64px)] max-w-[620px] flex-col gap-6.5 px-4.5 pt-5.5">
       {registros.length >= MINIMO_PATRONES ? (
         <>
           <div>
@@ -148,18 +162,37 @@ export function Diario({
         ))}
       </div>
 
-      <div className="grid gap-2.5">
-        <button type="button" className={botonSecundario} onClick={copiarSemana}>
-          Copiar los últimos 7 días
-        </button>
-        <button type="button" className={botonSecundario} onClick={exportar}>
-          Exportar en texto
-        </button>
+      <div className="grid gap-3">
+        <h3 className="text-guia">Llévate tu diario</h3>
+        <div className="grid grid-cols-2 gap-2.5">
+          <button type="button" className={salida} onClick={copiarSemana}>
+            <Icono trazo="M9 9h11v11H9zM5 15H4V4h11v1" />
+            Copiar 7 días
+          </button>
+          <button type="button" className={salida} onClick={exportar}>
+            <Icono trazo="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16" />
+            Exportar todo
+          </button>
+        </div>
         <p className="text-menor text-suave">
-          El fichero no va cifrado: cualquiera que lo abra puede leerlo. Guárdalo en un sitio solo tuyo y bórralo cuando
-          ya no lo necesites.
+          Lo que copies o exportes sale sin cifrar: cualquiera que lo abra puede leerlo. Guárdalo en un sitio solo tuyo y
+          bórralo cuando ya no lo necesites.
         </p>
       </div>
+
+      <EnlaceBorrar onClick={() => setBorrando(true)} />
+      <PieFijo>{registrar}</PieFijo>
+
+      {borrando && (
+        <Borrar
+          momentos={registros.length}
+          onCerrar={() => setBorrando(false)}
+          onBorrar={() => {
+            setBorrando(false)
+            onBorrarTodo()
+          }}
+        />
+      )}
     </section>
   )
 }

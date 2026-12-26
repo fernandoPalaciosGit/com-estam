@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import App from './App'
 import { diarioLocal } from './diario/repo'
+import { cerrar, iniciar } from './registro/flujo'
 
 let n = 0
 const repo = () => diarioLocal(`app-${n++}`)
@@ -40,9 +41,42 @@ describe('App', () => {
     expect(await r.listar()).toHaveLength(1)
     expect(await r.leerBorradores()).toEqual({})
 
-    await u.click(screen.getByRole('button', { name: 'Ir al diario' }))
+    await u.click(screen.getByRole('button', { name: 'Diario' }))
     const momentos = screen.getByRole('heading', { name: 'Momentos' }).parentElement!
     expect(within(momentos).getByText('Exposición')).toBeInTheDocument()
+  })
+
+  it('borra todo el diario solo tras confirmarlo, también lo que está a medias', async () => {
+    const u = userEvent.setup()
+    const r = repo()
+    const b = { ...iniciar().borrador, hecho: 'Llegué tarde', tono: 'mal', impulso: ['huir'], juego: ['visto'], familia: 'miedo' as const, luego: 'dije' }
+    await r.guardar(cerrar(b, 1, () => 'a'))
+    await r.guardarBorrador({ paso: 0, borrador: { ...iniciar().borrador, hecho: 'A medias' } })
+    history.replaceState(null, '', '#/diario')
+    render(<App repo={r} />)
+
+    expect(await screen.findByRole('button', { name: 'Seguir con el registro' })).toBeInTheDocument()
+    await u.click(await screen.findByRole('button', { name: 'Borrar mis datos' }))
+    await u.click(screen.getByRole('button', { name: 'Cancelar' }))
+    expect(await r.listar()).toHaveLength(1)
+
+    await u.click(screen.getByRole('button', { name: 'Borrar mis datos' }))
+    await u.click(screen.getByRole('button', { name: 'Sí, borrar' }))
+    expect(await screen.findByRole('heading', { name: 'Aún no hay momentos' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Registrar un momento' })).toBeInTheDocument()
+    expect(await r.listar()).toEqual([])
+    expect(await r.leerBorradores()).toEqual({})
+  })
+
+  it('si toca pedir ayuda, registrar otro momento no compite con el aviso', async () => {
+    const r = repo()
+    const b = { ...iniciar().borrador, hecho: 'h', tono: 'mal', impulso: ['aliviar'], juego: ['visto'], familia: 'miedo' as const, n: 9, luego: 'dije' }
+    const m = cerrar({ ...b, n2: 9 }, 1, () => 'a')
+    await r.guardar(m)
+    history.replaceState({ i: 0, ruta: { vista: 'hecho', id: 'a' } }, '', '#/hecho')
+    render(<App repo={r} />)
+    expect(await screen.findByText(/persona de apoyo/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Registrar otro momento' }).parentElement).not.toHaveClass('sticky')
   })
 
   it('lleva al registro lo que se señaló en la rueda', async () => {

@@ -67,10 +67,10 @@ export function useRuta(alLlegar: (r: Ruta) => boolean) {
 
   const abrir = useCallback(
     (ruta: Ruta) => {
-      const { i, tramo } = aqui.current
+      const { i, tramo, ruta: de } = aqui.current
       alturas.current.set(i, scrollY)
       alturas.current.delete(i + 1)
-      poner({ ruta, i: i + 1, ...(ruta.vista === 'registro' && { tramo: tramo ?? i + 1 }) }, 'pushState')
+      poner({ ruta, i: i + 1, antes: de.vista, ...(ruta.vista === 'registro' && { tramo: tramo ?? i + 1 }) }, 'pushState')
     },
     [poner],
   )
@@ -78,8 +78,8 @@ export function useRuta(alLlegar: (r: Ruta) => boolean) {
   /** Cambia la pantalla actual sin añadir un paso atrás. */
   const reemplazar = useCallback(
     (ruta: Ruta) => {
-      const { i, tramo } = aqui.current
-      poner({ ruta, i, ...(ruta.vista === 'registro' && { tramo: tramo ?? i }) }, 'replaceState')
+      const { i, tramo, antes } = aqui.current
+      poner({ ruta, i, antes, ...(ruta.vista === 'registro' && { tramo: tramo ?? i }) }, 'replaceState')
     },
     [poner],
   )
@@ -92,6 +92,12 @@ export function useRuta(alLlegar: (r: Ruta) => boolean) {
     } else reemplazar(madre(aqui.current.ruta))
   }, [reemplazar])
 
+  /** Abre una pantalla; si es la anterior, vuelve a ella para no repetirla en el historial. */
+  const irA = useCallback(
+    (ruta: Ruta) => (aqui.current.antes === ruta.vista ? volver() : abrir(ruta)),
+    [abrir, volver],
+  )
+
   /** Sale de todos los pasos del registro a la vez y, si se indica, abre otra pantalla en su lugar. */
   const salirDelRegistro = useCallback(
     (destino?: Ruta) => {
@@ -102,7 +108,12 @@ export function useRuta(alLlegar: (r: Ruta) => boolean) {
         // Se entró por la dirección de un paso: no había pantalla anterior a la que volver.
         if (tramo === 0) reemplazar(INICIO)
         else setEntrada(aqui.current)
-        if (destino) abrir(destino)
+        if (!destino) return
+        // Un momento guardado ocupa el sitio del anterior: volver no los recorre uno a uno.
+        if (aqui.current.ruta.vista === destino.vista) {
+          alturas.current.delete(aqui.current.i)
+          reemplazar(destino)
+        } else abrir(destino)
       }
       if (i === origen) return terminar()
       saltando.current = true
@@ -117,5 +128,5 @@ export function useRuta(alLlegar: (r: Ruta) => boolean) {
     [abrir, reemplazar],
   )
 
-  return { ruta: entrada.ruta, abrir, reemplazar, volver, salirDelRegistro }
+  return { ruta: entrada.ruta, abrir, irA, reemplazar, volver, salirDelRegistro }
 }
