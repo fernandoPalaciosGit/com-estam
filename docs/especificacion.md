@@ -43,6 +43,7 @@ El objetivo es que sea más fácil empezar una conversación. La app no la susti
 | 2026-12-29 | El centro de la rueda ofrece varias hojas para imprimir y se elige una antes de bajarla o compartirla (`FORMATOS`, en `src/papel/entrega.ts`). Se suma «Para la nevera»: seis cajas con tres caritas cada una, para señalar con un imán. La genera `scripts/generar-nevera.mjs`. |
 | 2026-12-29 | En la hoja de la nevera, las seis emociones las pone el mismo personaje, para que ninguna parezca tocarle a alguien concreto de la familia. Sus seis cajas no son las ocho familias de la app: es un vocabulario aparte, más corto. |
 | 2026-12-29 | Cada rama se despliega en una dirección propia de `workers.dev` para revisarla antes de publicar (`preview_urls` y `previews` en `wrangler.jsonc`). Tiene otro origen: no ve el diario de `comestam.estoyenello.app`. |
+| 2026-12-29 | La rueda en papel deja de ser copia literal de la hoja del grupo. Se corrigen tres malas traducciones («loco» → «enfadado», «revoltoso» → «asqueado», «abstinencia» → «evitación») y se cambian tres juicios sobre uno mismo por lo que se siente («inferior» → «cohibido», «inútil» → «intimidado», «insignificante» → «empequeñecido»). La app cita las palabras nuevas; el diario no guarda ninguna de ellas. |
 
 ## Punto de partida
 

@@ -16,14 +16,18 @@ export function Papel({ onCerrar }: { onCerrar: () => void }) {
   const opciones = opcionesHoja()
 
   const pedir = useCallback((f: Formato) => {
-    const pedida = pedidas.current.get(f.id) ?? pedirHoja(f)
+    const previa = pedidas.current.get(f.id)
+    if (previa) return previa
+    const pedida = pedirHoja(f)
     pedidas.current.set(f.id, pedida)
+    // Si falla, el siguiente intento la vuelve a pedir.
+    pedida.catch(() => pedidas.current.delete(f.id))
     return pedida
   }, [])
 
   // Se pide al elegirla: Safari solo deja abrir el menú de compartir justo después del toque.
   useEffect(() => {
-    if (opciones.compartir) pedir(formato).catch(() => {})
+    if (opciones.compartir) void pedir(formato)
   }, [opciones.compartir, pedir, formato])
 
   const elegir = (f: Formato) => {
@@ -37,8 +41,6 @@ export function Papel({ onCerrar }: { onCerrar: () => void }) {
       if (await compartir(await pedir(formato))) onCerrar()
     } catch {
       setError(true)
-      // El siguiente intento la vuelve a pedir.
-      pedidas.current.delete(formato.id)
     }
   }
 

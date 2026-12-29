@@ -33,6 +33,15 @@ it('se baja y se comparte la hoja elegida', async () => {
   await vi.waitFor(() => expect(share).toHaveBeenCalledWith({ files: [expect.objectContaining({ name: 'emociones-para-la-nevera.pdf' })] }))
 })
 
+it('si una hoja no llega, el siguiente intento la vuelve a pedir', async () => {
+  const { share } = abrir({})
+  vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 503 }))
+  await userEvent.click(screen.getByRole('radio', { name: 'Para la nevera' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Compartir' }))
+  await userEvent.click(screen.getByRole('button', { name: 'Compartir' }))
+  await vi.waitFor(() => expect(share).toHaveBeenCalledWith({ files: [expect.objectContaining({ name: 'emociones-para-la-nevera.pdf' })] }))
+})
+
 it('cada formato tiene su PDF publicado', () => {
   for (const f of FORMATOS) expect(PDFS).toContain(`../../public/${f.archivo}`)
 })
