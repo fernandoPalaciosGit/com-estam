@@ -9,7 +9,7 @@ export interface RuedaProps {
   onFamilia: (f: FamiliaId) => void
   /** Con null, el centro: se vuelve a la emoción general. */
   onPalabra: (p: string | null) => void
-  /** Si está, el centro de la rueda entera ofrece la hoja de papel. */
+  /** Si está, el centro de la rueda entera ofrece las hojas para imprimir. */
   onHoja?: () => void
 }
 
@@ -103,7 +103,7 @@ export function Rueda({ familia, palabra, onFamilia, onPalabra, onHoja }: RuedaP
       <>
         {familias}
         {onHoja && (
-          <Boton etiqueta="La rueda en papel" onActivar={onHoja}>
+          <Boton etiqueta="Hojas para imprimir" onActivar={onHoja}>
             <circle cx={200} cy={200} r={29} fill="#fff" stroke={PLUM} className={trazo} />
             <IconoHoja />
           </Boton>

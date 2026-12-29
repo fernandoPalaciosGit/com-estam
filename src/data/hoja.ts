@@ -1,5 +1,6 @@
 // Las palabras de la hoja de papel, en su mismo orden: en sentido horario y de dentro afuera.
-// Se transcriben tal cual para que el PDF y la hoja repartida en el grupo coincidan.
+// Parten de la hoja repartida en el grupo, con seis correcciones: tres palabras mal traducidas
+// y tres que juzgaban a la persona en vez de nombrar lo que siente (ver `docs/especificacion.md`).
 
 import type { FamiliaId } from './emociones'
 
@@ -56,8 +57,8 @@ export const HOJA: readonly SectorHoja[] = [
     ramas: [
       ['Asustado', 'Aterrado', 'Espantado'],
       ['Ansioso', 'Agobiado', 'Preocupado'],
-      ['Inseguro', 'Insuficiente', 'Inferior'],
-      ['Sumiso', 'Inútil', 'Insignificante'],
+      ['Inseguro', 'Insuficiente', 'Cohibido'],
+      ['Sumiso', 'Intimidado', 'Empequeñecido'],
       ['Rechazado', 'Marginado', 'Alienado'],
       ['Humillado', 'Irrespetado', 'Ridiculizado'],
     ],
@@ -69,7 +70,7 @@ export const HOJA: readonly SectorHoja[] = [
       ['Herido', 'Apenado', 'Devastado'],
       ['Amenazado', 'Atacado', 'Celoso'],
       ['Lleno de odio', 'Resentido', 'Ultrajado'],
-      ['Loco', 'Furioso', 'Rabioso'],
+      ['Enfadado', 'Furioso', 'Rabioso'],
       ['Agresivo', 'Provocador', 'Hostil'],
       ['Frustrado', 'Enfurecido', 'Irritado'],
       ['Distante', 'Introvertido', 'Desconfiado'],
@@ -81,9 +82,9 @@ export const HOJA: readonly SectorHoja[] = [
     familia: 'rechazo',
     ramas: [
       ['Disconforme', 'Moralista', 'Reacio'],
-      ['Decepcionado', 'Repugnante', 'Revoltoso'],
+      ['Decepcionado', 'Repugnante', 'Asqueado'],
       ['Horrible', 'Asco', 'Odioso'],
-      ['Abstinencia', 'Aversión', 'Vacilante'],
+      ['Evitación', 'Aversión', 'Vacilante'],
     ],
   },
 ]

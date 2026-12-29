@@ -72,7 +72,7 @@ export const FAMILIAS: Record<FamiliaId, Familia> = {
     pide: 'decir en voz alta qué temo que pase',
     ramas: [
       { nombre: 'Inquietud', definicion: 'Anticipo algo que aún no ha ocurrido.', matices: ['Preocupación', 'Nervios'], hoja: ['ansioso', 'preocupado'] },
-      { nombre: 'Inseguridad', definicion: 'Dudo de si estoy a la altura.', matices: ['Duda', 'Inferioridad'], hoja: ['inseguro', 'insuficiente', 'inferior', 'inútil'] },
+      { nombre: 'Inseguridad', definicion: 'Dudo de si estoy a la altura.', matices: ['Duda', 'Inferioridad'], hoja: ['inseguro', 'insuficiente', 'cohibido'] },
       { nombre: 'Peligro', definicion: 'Percibo una amenaza cercana.', matices: ['Alarma', 'Pánico'], hoja: ['asustado', 'amenazado', 'aterrado'] },
     ],
   },
@@ -105,7 +105,7 @@ export const FAMILIAS: Record<FamiliaId, Familia> = {
     pide: 'contárselo a alguien de confianza en vez de esconderlo',
     ramas: [
       { nombre: 'Exposición', definicion: 'Me han visto como no quería.', matices: ['Apuro', 'Ridículo'], hoja: ['ridiculizado', 'vulnerable'] },
-      { nombre: 'Indignidad', definicion: 'Siento que el fallo soy yo.', matices: ['Humillación', 'Autodesprecio'], hoja: ['humillado', 'rechazado', 'insignificante'] },
+      { nombre: 'Indignidad', definicion: 'Siento que el fallo soy yo.', matices: ['Humillación', 'Autodesprecio'], hoja: ['humillado', 'rechazado', 'empequeñecido'] },
       { nombre: 'Culpa', definicion: 'Hice, o no hice, algo que me pesa.', matices: ['Pesar', 'Mala conciencia'], hoja: ['culpable', 'arrepentido', 'avergonzado'] },
     ],
   },

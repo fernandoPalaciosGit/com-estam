@@ -3,5 +3,8 @@
   "name": "com-estam",
   "compatibility_date": "2026-12-25",
   "assets": { "directory": "./dist" },
-  "routes": [{ "pattern": "comestam.estoyenello.app", "custom_domain": true }]
+  "routes": [{ "pattern": "comestam.estoyenello.app", "custom_domain": true }],
+  // Cada rama se despliega aparte para revisarla, en una dirección de workers.dev con su propio origen.
+  "preview_urls": true,
+  "previews": {}
 }

@@ -189,7 +189,7 @@ describe('navegación', () => {
     history.back()
     await waitFor(() => expect(boton('Nervios')).toHaveAttribute('aria-pressed', 'true'))
     await u.click(boton('Volver'))
-    await u.click(await screen.findByRole('button', { name: 'La rueda en papel' }))
+    await u.click(await screen.findByRole('button', { name: 'Hojas para imprimir' }))
     expect(screen.getByRole('dialog')).toBeInTheDocument()
     history.back()
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())

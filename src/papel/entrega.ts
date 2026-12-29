@@ -1,17 +1,36 @@
 import { desdeInicio, sePuedeCompartir } from '../ui/compartir'
 
-export const HOJA = '/rueda-de-las-emociones.pdf'
+/** Las hojas que se ofrecen, en orden. Para añadir otra: su PDF en `public/`, una línea aquí y su `Miniatura`. */
+export const FORMATOS = [
+  {
+    id: 'rueda',
+    nombre: 'La rueda completa',
+    uso: 'Más de cien palabras y sitio para escribir. Para pararte un rato o llevarla al grupo.',
+    archivo: 'rueda-de-las-emociones.pdf',
+  },
+  {
+    id: 'nevera',
+    nombre: 'Para la nevera',
+    uso: 'Dieciocho caritas para elegir con un imán, de paso y en familia.',
+    archivo: 'emociones-para-la-nevera.pdf',
+  },
+] as const
 
-const fichero = (contenido: BlobPart) => new File([contenido], HOJA.slice(1), { type: 'application/pdf' })
+export type Formato = (typeof FORMATOS)[number]
+export type FormatoId = Formato['id']
 
-/** Qué se puede hacer con la hoja en este dispositivo. Siempre hay al menos una opción. */
+export const direccion = (f: Formato) => `/${f.archivo}`
+
+const fichero = (contenido: BlobPart, nombre: string) => new File([contenido], nombre, { type: 'application/pdf' })
+
+/** Qué se puede hacer con una hoja en este dispositivo. Siempre hay al menos una opción. */
 export function opcionesHoja() {
-  const compartir = sePuedeCompartir(fichero(''))
+  const compartir = sePuedeCompartir(fichero('', FORMATOS[0].archivo))
   return { compartir, descargar: !compartir || !desdeInicio() }
 }
 
-export async function pedirHoja(): Promise<File> {
-  const r = await fetch(HOJA)
+export async function pedirHoja(f: Formato): Promise<File> {
+  const r = await fetch(direccion(f))
   if (!r.ok) throw new Error(`La hoja ha respondido ${r.status}`)
-  return fichero(await r.blob())
+  return fichero(await r.blob(), f.archivo)
 }

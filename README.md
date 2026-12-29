@@ -16,6 +16,15 @@ pnpm dev
 pnpm test && pnpm lint && pnpm build
 ```
 
+## Hojas para imprimir
+
+Los PDF de `public/` se generan con Chrome y se suben al repositorio. Al cambiar sus palabras o su dibujo, hay que volver a generarlos:
+
+```sh
+node scripts/generar-hoja.mjs    # la rueda completa
+node scripts/generar-nevera.mjs  # la de la nevera
+```
+
 ## Buscadores y asistentes de IA
 
 Al compilar, `src/prerender.tsx` escribe `src/Entrada.tsx` en el HTML, porque muchos robots no ejecutan JavaScript. Título, descripción y datos estructurados están en `index.html`; los permisos, en `public/robots.txt`; las páginas, en `public/sitemap.xml`; el resumen para asistentes, en `public/llms.txt`.
