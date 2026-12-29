@@ -25,6 +25,10 @@ node scripts/generar-hoja.mjs    # la rueda completa
 node scripts/generar-nevera.mjs  # la de la nevera
 ```
 
+## Compartir la app
+
+`src/compartir/` es la pegatina de la esquina, que se despega y enseña el QR. Es la misma que en parada, pobles, barris y mi-rueda: un arreglo hay que llevarlo a todas. De cada app son solo `qr.ts`, los textos y los colores.
+
 ## Buscadores y asistentes de IA
 
 Al compilar, `src/prerender.tsx` escribe `src/Entrada.tsx` en el HTML, porque muchos robots no ejecutan JavaScript. Título, descripción y datos estructurados están en `index.html`; los permisos, en `public/robots.txt`; las páginas, en `public/sitemap.xml`; el resumen para asistentes, en `public/llms.txt`.

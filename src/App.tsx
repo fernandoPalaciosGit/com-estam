@@ -7,6 +7,8 @@ import { cerrar, claveDe, estaVacio, flujo as avanzar, haCambiado, iniciar, NUEV
 import { pideAyudaAhora } from './domain/emocion'
 import { AvisoAyuda, Cadena, FraseParaDecir, Nombre } from './registro/Proceso'
 import { Registro } from './registro/Registro'
+import { Pegatina } from './compartir/Pegatina'
+import { QR } from './compartir/qr'
 import { INICIO, type Ruta } from './navegacion/ruta'
 import { useDeslizarAtras } from './navegacion/useDeslizarAtras'
 import { useRuta } from './navegacion/useRuta'
@@ -20,6 +22,10 @@ import { PieFijo } from './ui/PieFijo'
 import { botonClaro, botonPrincipal, botonSecundario } from './ui/estilos'
 
 const TITULOS = { rueda: 'Què tens?', hoja: 'Què tens?', registro: 'Nuevo momento', hecho: 'Tu momento', diario: 'Diario' } as const
+
+const APP = { title: 'Com estam?', text: 'Ponle nombre a lo que sientes.', url: 'https://comestam.estoyenello.app/' }
+/** Los de las familias de la rueda. */
+const COLORES = ['#8fd6bf', '#ffd23f', '#ffa45c', '#ff7a66', '#ff9ac4', '#82b8f0']
 
 /** El mismo título que `index.html`: es el que enseñan los buscadores. */
 const TITULO_WEB = 'Rueda de las emociones interactiva – Com estam?'
@@ -193,7 +199,8 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
   const accionCabecera = 'min-h-11 rounded-xl px-3.5 py-2 font-semibold text-lila'
 
   return (
-    <>
+    // Solo en la portada: en medio de un registro no se interrumpe con otra cosa.
+    <Pegatina visible={vista === 'rueda' && !inicio.familia} app={APP} qr={QR} tinta="#33133b" colores={COLORES}>
       <Cabecera titulo={flujo?.borrador.id ? 'Editar momento' : TITULOS[vista]} onVolver={atras}>
         {(vista === 'rueda' || vista === 'hoja') && (
           <button type="button" className={accionCabecera} onClick={() => abrir({ vista: 'diario' })}>
@@ -298,6 +305,6 @@ export default function App({ repo: repoInicial }: { repo?: DiarioRepo }) {
 
       {vista === 'hoja' && <Papel onCerrar={volver} />}
       <Aviso aviso={aviso} sobrePie={vista === 'registro' || vista === 'hecho' || vista === 'diario'} onCerrar={cerrarAviso} />
-    </>
+    </Pegatina>
   )
 }

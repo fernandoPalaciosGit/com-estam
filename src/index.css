@@ -44,6 +44,12 @@ body {
   overflow-x: clip;
 }
 
+/* La página se despega entera al compartir: con fondo propio no se transparenta lo de debajo. */
+.cp-pagina {
+  min-height: 100dvh;
+  background: var(--color-fondo);
+}
+
 h1,
 h2,
 h3 {
