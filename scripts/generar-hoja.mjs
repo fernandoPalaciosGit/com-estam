@@ -1,22 +1,9 @@
 // Genera public/rueda-de-las-emociones.pdf a partir de src/data/hoja.ts.
 // Uso: CHROME=/ruta/a/chrome node scripts/generar-hoja.mjs
-import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
 import { FAMILIAS } from '../src/data/emociones.ts'
 import { HOJA, INICIO_HOJA } from '../src/data/hoja.ts'
+import { imprimir, letra, TINTA } from './pdf.mjs'
 
-const raiz = fileURLToPath(new URL('..', import.meta.url))
-const salida = join(raiz, 'public/rueda-de-las-emociones.pdf')
-
-const letra = (familia, peso) => {
-  const datos = readFileSync(join(raiz, `node_modules/@fontsource/${familia}/files/${familia}-latin-${peso}-normal.woff2`))
-  return `@font-face{font-family:${familia};font-weight:${peso};src:url(data:font/woff2;base64,${datos.toString('base64')})}`
-}
-
-const TINTA = '#2a1230'
 const [R0, R1, R2] = [27, 61, 95]
 const punto = (r, a) => {
   const t = ((a - 90) * Math.PI) / 180
@@ -76,15 +63,4 @@ footer{margin-top:auto;padding:0 5mm;font-size:8.5pt;color:#6a5570}
 <footer>Basada en la rueda de los sentimientos que Gloria Willcox publicó en 1982. Ayuda a mirar, no diagnostica.</footer>
 </body></html>`
 
-const tmp = mkdtempSync(join(tmpdir(), 'hoja-'))
-const pagina = join(tmp, 'hoja.html')
-writeFileSync(pagina, html)
-try {
-  execFileSync(
-    process.env.CHROME ?? 'google-chrome',
-    ['--headless', '--no-sandbox', '--no-pdf-header-footer', `--print-to-pdf=${salida}`, pathToFileURL(pagina).href],
-    { stdio: 'ignore' },
-  )
-} finally {
-  rmSync(tmp, { recursive: true })
-}
+imprimir(html, 'rueda-de-las-emociones.pdf')

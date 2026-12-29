@@ -89,10 +89,10 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: '¿Qué pasó?' })).toBeInTheDocument()
   })
 
-  it('ofrece la hoja de papel desde el centro de la rueda', async () => {
+  it('ofrece las hojas para imprimir desde el centro de la rueda', async () => {
     const u = userEvent.setup()
     render(<App repo={repo()} />)
-    await u.click(screen.getByRole('button', { name: 'La rueda en papel' }))
+    await u.click(screen.getByRole('button', { name: 'Hojas para imprimir' }))
     const enlace = screen.getByRole('link', { name: 'Descargar' })
     expect(enlace).toHaveAttribute('href', '/rueda-de-las-emociones.pdf')
     expect(enlace).toHaveAttribute('download')

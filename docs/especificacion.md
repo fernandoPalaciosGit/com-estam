@@ -40,6 +40,8 @@ El objetivo es que sea más fácil empezar una conversación. La app no la susti
 | 2026-12-26 | Copiar y exportar van juntos bajo «Llévate tu diario», con un único aviso de que salen sin cifrar. «Borrar mis datos», abajo a la izquierda y en rojo como en la Rueda de la vida, pide confirmación y borra también lo que está a medias. Desde la pantalla de inicio del iPhone, exportar abre el menú del sistema en vez de descargar, como la hoja. |
 | 2026-12-26 | Miedo pasa de lila a gris pizarra y Rechazo de verde lima a oliva, también en el icono y en la hoja. El miedo se asocia sobre todo con el negro, que se perdería sobre el fondo berenjena; el oliva se acerca al amarillo oscuro y al marrón del asco. El nombre va siempre junto al color. |
 | 2026-12-26 | Un momento nuevo empieza siempre en la rueda: «Registrar un momento» (diario) y «Registrar otro momento» (tras guardar) llevan a ella sin nada señalado, no a la primera pregunta. «Seguir con el registro» retoma el que está a medias en su paso, sin pasar por la rueda. |
+| 2026-12-29 | El centro de la rueda ofrece varias hojas para imprimir y se elige una antes de bajarla o compartirla (`FORMATOS`, en `src/papel/entrega.ts`). Se suma «Para la nevera»: seis cajas con tres caritas cada una, para señalar con un imán. La genera `scripts/generar-nevera.mjs`. |
+| 2026-12-29 | En la hoja de la nevera, las seis emociones las pone el mismo personaje, para que ninguna parezca tocarle a alguien concreto de la familia. Sus seis cajas no son las ocho familias de la app: es un vocabulario aparte, más corto. |
 
 ## Punto de partida
 

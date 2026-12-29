@@ -1,7 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, expect, it, vi } from 'vitest'
+import { FORMATOS } from './entrega'
 import { Papel } from './Papel'
+
+const PDFS = Object.keys(import.meta.glob('../../public/*.pdf', { query: '?url' }))
 
 afterEach(() => vi.unstubAllGlobals())
 
@@ -19,6 +22,19 @@ it('compartir abre el menú con el PDF; descargar es un enlace aparte', async ()
   await userEvent.click(screen.getByRole('button', { name: 'Compartir' }))
   await vi.waitFor(() => expect(onCerrar).toHaveBeenCalledOnce())
   expect(share).toHaveBeenCalledWith({ files: [expect.objectContaining({ name: 'rueda-de-las-emociones.pdf', type: 'application/pdf' })] })
+})
+
+it('se baja y se comparte la hoja elegida', async () => {
+  const { share } = abrir({})
+  expect(screen.getByRole('radio', { name: 'La rueda completa' })).toBeChecked()
+  await userEvent.click(screen.getByRole('radio', { name: 'Para la nevera' }))
+  expect(screen.getByRole('link', { name: 'Descargar' })).toHaveAttribute('href', '/emociones-para-la-nevera.pdf')
+  await userEvent.click(screen.getByRole('button', { name: 'Compartir' }))
+  await vi.waitFor(() => expect(share).toHaveBeenCalledWith({ files: [expect.objectContaining({ name: 'emociones-para-la-nevera.pdf' })] }))
+})
+
+it('cada formato tiene su PDF publicado', () => {
+  for (const f of FORMATOS) expect(PDFS).toContain(`../../public/${f.archivo}`)
 })
 
 it('si el navegador no comparte archivos, solo se descarga', () => {

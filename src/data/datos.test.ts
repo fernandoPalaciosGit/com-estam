@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { DESCRIPCIONES } from './descripciones'
 import { FAMILIAS, FAMILIAS_IDS } from './emociones'
 import { HOJA } from './hoja'
+import { NEVERA } from './nevera'
 import { ordenar, PREGUNTAS } from './preguntas'
 
 describe('datos de la rueda', () => {
@@ -64,6 +65,13 @@ describe('hoja de papel', () => {
     const enHoja = palabras.map((p) => p.toLowerCase())
     for (const c of citadas) expect(enHoja).toContain(c)
     expect(new Set(citadas).size).toBe(citadas.length)
+  })
+})
+
+describe('hoja de la nevera', () => {
+  it('tiene 6 cajas y 18 sentimientos distintos', () => {
+    expect(NEVERA).toHaveLength(6)
+    expect(new Set(NEVERA.flatMap((c) => c.sentimientos)).size).toBe(18)
   })
 })
 
