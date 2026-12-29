@@ -42,6 +42,7 @@ El objetivo es que sea más fácil empezar una conversación. La app no la susti
 | 2026-12-26 | Un momento nuevo empieza siempre en la rueda: «Registrar un momento» (diario) y «Registrar otro momento» (tras guardar) llevan a ella sin nada señalado, no a la primera pregunta. «Seguir con el registro» retoma el que está a medias en su paso, sin pasar por la rueda. |
 | 2026-12-29 | El centro de la rueda ofrece varias hojas para imprimir y se elige una antes de bajarla o compartirla (`FORMATOS`, en `src/papel/entrega.ts`). Se suma «Para la nevera»: seis cajas con tres caritas cada una, para señalar con un imán. La genera `scripts/generar-nevera.mjs`. |
 | 2026-12-29 | En la hoja de la nevera, las seis emociones las pone el mismo personaje, para que ninguna parezca tocarle a alguien concreto de la familia. Sus seis cajas no son las ocho familias de la app: es un vocabulario aparte, más corto. |
+| 2026-12-29 | Cada rama se despliega en una dirección propia de `workers.dev` para revisarla antes de publicar (`preview_urls` y `previews` en `wrangler.jsonc`). Tiene otro origen: no ve el diario de `comestam.estoyenello.app`. |
 
 ## Punto de partida
 
